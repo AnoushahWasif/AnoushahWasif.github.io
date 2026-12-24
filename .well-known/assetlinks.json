@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.anoushahwasif.twopots",
+      "sha256_cert_fingerprints": ["70:06:C1:F5:17:6F:FB:62:C5:BD:97:AB:1E:B1:64:3C:33:3D:26:06:37:AB:6C:B9:3B:76:91:B9:69:BD:74:A8"]
+    }
+  }
+]
