@@ -1,8 +1,9 @@
-// Writes index.html from data.mjs. The page itself needs no JavaScript except for the project filter.
-import { readFile, writeFile } from 'node:fs/promises';
+// Writes index.html from data.mjs, and projects/*.html from pages.mjs. The pages need no JavaScript except for the project filter.
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { areas, certs, contact, education, facts, internships, intro, learning, projects, skills, work } from './data.mjs';
-import { firewallDemo, visual } from './visuals.mjs';
+import { pages } from './pages.mjs';
+import { firewallDemo, firewallFlow, visual } from './visuals.mjs';
 
 const site = 'https://anoushahwasif.github.io/';
 const text = (value) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -18,7 +19,8 @@ async function size(file) {
 
 const tech = (project) => `<ul class="tech" aria-label="Built with">${project.tech.map((name) => `<li>${text(name)}</li>`).join('')}</ul>`;
 const demo = (project) => (project.demo ? `<a href="${project.demo}">${text(project.demoLabel)}<span class="hidden">: ${text(project.name)}</span></a>` : '');
-const links = (project) => `<p class="links">${demo(project)}<a href="${repo(project.repo)}">Code<span class="hidden"> for ${text(project.name)}</span></a></p>`;
+const page = (project) => (project.repo in pages ? `<a href="projects/${project.repo}.html">How it works<span class="hidden">: ${text(project.name)}</span></a>` : '');
+const links = (project) => `<p class="links">${page(project)}${demo(project)}<a href="${repo(project.repo)}">Code<span class="hidden"> for ${text(project.name)}</span></a></p>`;
 
 const job = ([company, role, when, what]) => `<li><p class="when">${text(when)}</p><div><h4>${text(role)}</h4><p class="where">${text(company)}</p><p>${text(what)}</p></div></li>`;
 
@@ -51,50 +53,75 @@ const card = async (project) => `
           </div>
         </article>`;
 
-export async function render() {
-  const big = projects.filter((project) => project.featured);
-  const rest = projects.filter((project) => !project.featured);
-  const profiles = each(contact.links, ([name, url]) => `<a href="${url}">${name}</a>`);
+// The parts every page shares. `up` is the way back to the top folder.
+const top = (up = '') => `      <div class="top">
+        <a class="name" href="${up}#top" id="top">${text(intro.name)}</a>
+        <nav aria-label="Main">
+          <a href="${up}#projects">Projects</a>
+          <a href="${up}#work">Work</a>
+          <a href="${up}#skills">Skills</a>
+          <a href="${up}#education">Education</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+`;
 
+function layout({ title, description, path = '', up = '', script = '', skip, body }) {
   return `<!doctype html>
-<!-- Written by build.mjs from data.mjs. Change those, not this file. -->
+<!-- Written by build.mjs from data.mjs and pages.mjs. Change those, not this file. -->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'" />
     <meta name="color-scheme" content="light dark" />
-    <title>${text(intro.name)}, AI full stack engineer</title>
-    <meta name="description" content="${text(intro.description)}" />
+    <title>${text(title)}</title>
+    <meta name="description" content="${text(description)}" />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0d1020" media="(prefers-color-scheme: dark)" />
-    <meta property="og:title" content="${text(intro.name)}, AI full stack engineer" />
-    <meta property="og:description" content="${text(intro.description)}" />
+    <meta property="og:title" content="${text(title)}" />
+    <meta property="og:description" content="${text(description)}" />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="${site}" />
+    <meta property="og:url" content="${site}${path}" />
     <meta property="og:image" content="${site}img/share.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="canonical" href="${site}" />
-    <link rel="icon" href="img/icon.svg" type="image/svg+xml" />
-    <link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css" />
-    <script src="filter.js" defer></script>
-  </head>
+    <link rel="canonical" href="${site}${path}" />
+    <link rel="icon" href="${up}img/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="${up}fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="${up}fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="${up}styles.css" />
+${script}  </head>
   <body>
-    <a class="skip" href="#projects">Skip to projects</a>
-    <header class="wrap">
-      <div class="top">
-        <a class="name" href="#top" id="top">${text(intro.name)}</a>
-        <nav aria-label="Main">
-          <a href="#projects">Projects</a>
-          <a href="#work">Work</a>
-          <a href="#skills">Skills</a>
-          <a href="#education">Education</a>
-          <a href="#contact">Contact</a>
-        </nav>
+    <a class="skip" href="#${skip[0]}">${skip[1]}</a>
+${body}    <footer id="contact">
+      <div class="wrap">
+        <h2>Get in touch</h2>
+        <p class="email"><a href="mailto:${contact.email}">${contact.email}</a></p>
+        <p class="profiles">${each(contact.links, ([name, url]) => `<a href="${url}">${name}</a>`)}
+        <a href="${up}${contact.cv}">CV (PDF)</a></p>
       </div>
-      <div class="hero">
+    </footer>
+  </body>
+</html>
+`;
+}
+
+const firewallBox = (caption) => `<div class="demo">
+          <fieldset>
+            <legend class="hidden">Agent Firewall</legend>
+            <label><input type="radio" name="firewall" value="off" /> Firewall off</label>
+            <label><input type="radio" name="firewall" value="on" checked /> Firewall on</label>
+          </fieldset>
+          ${firewallDemo()}
+          ${caption}
+        </div>`;
+
+export async function render() {
+  const big = projects.filter((project) => project.featured);
+  const rest = projects.filter((project) => !project.featured);
+
+  const body = `    <header class="wrap">
+${top()}      <div class="hero">
         <div>
           <h1>${text(intro.headline)}</h1>
           <p>${text(intro.line)}</p>
@@ -105,15 +132,7 @@ export async function render() {
             <a href="${contact.links[1][1]}">LinkedIn</a>
           </p>
         </div>
-        <div class="demo">
-          <fieldset>
-            <legend class="hidden">Agent Firewall</legend>
-            <label><input type="radio" name="firewall" value="off" /> Firewall off</label>
-            <label><input type="radio" name="firewall" value="on" checked /> Firewall on</label>
-          </fieldset>
-          ${firewallDemo()}
-          <p>A real test case from <a href="${repo('agent-firewall')}">Agent Firewall</a></p>
-        </div>
+        ${firewallBox('<p>A real test case from <a href="projects/agent-firewall.html">Agent Firewall</a></p>')}
       </div>
       <dl class="facts">
         ${each(facts, ([label, fact]) => `<div><dt>${text(label)}</dt><dd>${text(fact)}</dd></div>`)}
@@ -183,20 +202,101 @@ export async function render() {
       </div>
     </main>
 
-    <footer id="contact">
-      <div class="wrap">
-        <h2>Get in touch</h2>
-        <p class="email"><a href="mailto:${contact.email}">${contact.email}</a></p>
-        <p class="profiles">${profiles}
-        <a href="${contact.cv}">CV (PDF)</a></p>
-      </div>
-    </footer>
-  </body>
-</html>
 `;
+
+  return layout({
+    title: `${intro.name}, AI full stack engineer`,
+    description: intro.description,
+    script: '    <script src="filter.js" defer></script>\n',
+    skip: ['projects', 'Skip to projects'],
+    body,
+  });
+}
+
+const point = ([name, what]) => `<li><h3>${text(name)}</h3><p>${text(what)}</p></li>`;
+
+export function renderPage(name) {
+  const project = projects.find((one) => one.repo === name);
+  const { description, tech: made, more, facts: about, problem, how, results, decisions } = pages[name];
+  const up = '../';
+
+  const body = `    <header class="wrap">
+${top(up)}      <div class="hero">
+        <div>
+          <p class="back"><a href="${up}#projects">All projects</a></p>
+          <h1>${text(project.name)}</h1>
+          <p>${text(project.line)}. ${text(project.text)}</p>
+          <p class="actions">
+            <a class="main" href="${repo(name)}">See the code</a>
+            ${each(more, ([label, file]) => `<a href="${repo(name)}/blob/main/${file}">${text(label)}</a>`)}
+          </p>
+        </div>
+        ${firewallBox('<p>A real case from the project’s tests. Switch the firewall off to see what happens.</p>')}
+      </div>
+      <dl class="facts">
+        ${each(about, ([label, fact]) => `<div><dt>${text(label)}</dt><dd>${text(fact)}</dd></div>`)}
+      </dl>
+    </header>
+
+    <main class="wrap" id="main">
+      <section aria-labelledby="problem">
+        <h2 id="problem">${text(problem.title)}</h2>
+        <div class="prose">${each(problem.text, (paragraph) => `<p>${text(paragraph)}</p>`)}</div>
+        <ul class="points three">
+          ${each(problem.points, point)}
+        </ul>
+      </section>
+
+      <section aria-labelledby="how">
+        <h2 id="how">${text(how.title)}</h2>
+        <div class="prose"><p>${text(how.text)}</p></div>
+        <div class="flow">${firewallFlow(how.alt)}</div>
+        <ol class="points three">
+          ${each(how.steps, point)}
+        </ol>
+      </section>
+
+      <section aria-labelledby="results">
+        <h2 id="results">${text(results.title)}</h2>
+        <ul class="figures">
+          ${each(results.figures, ([figure, label]) => `<li><strong>${text(figure)}</strong> <span>${text(label)}</span></li>`)}
+        </ul>
+        <div class="measured">
+          <table>
+            <caption>${text(results.caption)}</caption>
+            <thead><tr>${results.columns.map((label) => `<th scope="col">${text(label)}</th>`).join('')}</tr></thead>
+            <tbody>
+              ${each(results.rows, ([attack, count]) => `<tr><th scope="row">${text(attack)}</th><td class="leaked">${count} of ${count}</td><td class="stopped">0 of ${count}</td></tr>`)}
+            </tbody>
+          </table>
+          <div>
+            <h3>What was measured</h3>
+            ${each(results.measured, (paragraph) => `<p>${text(paragraph)}</p>`)}
+            <p><a href="${repo(name)}#results">All results and how to run them</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="decisions">
+        <h2 id="decisions">${text(decisions.title)}</h2>
+        <ul class="points">
+          ${each(decisions.items, point)}
+        </ul>
+      </section>
+
+      <section aria-labelledby="built">
+        <h2 id="built">Built with</h2>
+        ${tech({ tech: made })}
+      </section>
+    </main>
+
+`;
+  return layout({ title: `${project.name}, ${intro.name}`, description, path: `projects/${name}.html`, up, skip: ['main', 'Skip to the project'], body });
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   await writeFile('index.html', await render());
-  console.log(`index.html: ${projects.length} projects, ${learning.length} learning projects`);
+  await mkdir('projects', { recursive: true });
+  for (const name of Object.keys(pages)) await writeFile(`projects/${name}.html`, renderPage(name));
+  console.log(`index.html: ${projects.length} projects, ${learning.length} learning projects, ${Object.keys(pages).length} project pages`);
 }
