@@ -28,16 +28,16 @@ async function picture(project) {
 }
 
 const featured = async (project) => `
-        <article class="feature">
+        <article class="card feature">
+          <div class="picture">${await picture(project)}</div>
           <div class="words">
             <h3>${text(project.name)}</h3>
             <p class="line">${text(project.line)}</p>
             <p>${text(project.text)}</p>
-            <p class="result"><strong>${text(project.result.figure)}</strong> ${text(project.result.label)}</p>
+            <p class="result"><strong>${text(project.result.figure)}</strong> <span>${text(project.result.label)}</span></p>
             ${tech(project)}
             ${links(project)}
           </div>
-          <div class="picture">${await picture(project)}</div>
         </article>`;
 
 const card = async (project) => `
