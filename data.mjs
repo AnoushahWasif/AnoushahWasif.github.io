@@ -73,10 +73,10 @@ export const projects = [
   {
     repo: 'islamabad-open-world', name: 'Islamabad Open World', areas: ['web', 'other'], featured: true,
     line: 'A driving game in my city, built from real map data',
-    text: 'Drive from Blue Area to the Margalla Hills by day, night or rain, and collect postcards of eight landmarks. Runs in the browser, on a phone too.',
-    result: { figure: '3,808', label: 'real roads and 4,560 buildings, on real terrain heights' },
+    text: 'Drive from Blue Area to the Margalla Hills by day, night or rain, find postcards of eight landmarks and race three time trials. Runs in the browser, on a phone too.',
+    result: { figure: '3,808', label: 'real roads and 4,560 real buildings, with invented ones filling the gaps' },
     tech: ['TypeScript', 'three.js', 'OpenStreetMap'],
-    image: 'islamabad.webp', alt: 'The game’s map of Islamabad: main roads in gold, side streets in blue, and four of the landmarks marked', demo: 'https://anoushahwasif.github.io/islamabad-open-world/', demoLabel: 'Play it',
+    image: 'islamabad.webp', alt: 'Driving down a Blue Area street at night, between office blocks with lit windows and shopfronts', demo: 'https://anoushahwasif.github.io/islamabad-open-world/', demoLabel: 'Play it',
   },
   {
     repo: 'two-pots', name: 'Two Pots', areas: ['web'], featured: true,
