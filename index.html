@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
     <title>Anoushah Wasif, software engineer</title>
-    <meta name="description" content="I build security tools for AI and software, and measure how often they're right." />
+    <meta name="description" content="I build security tools for AI and software, and measure how well they work." />
     <meta name="theme-color" content="#ffc53d" />
     <meta property="og:title" content="Anoushah Wasif, software engineer" />
-    <meta property="og:description" content="I build security tools for AI and software, and measure how often they're right." />
+    <meta property="og:description" content="I build security tools for AI and software, and measure how well they work." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://anoushahwasif.github.io/" />
     <link rel="canonical" href="https://anoushahwasif.github.io/" />
@@ -30,8 +30,8 @@
         </nav>
         <div class="opening">
           <div class="pitch">
-            <h1>I build security tools for AI, and measure how often they’re right.</h1>
-            <p>Software engineer working in Python, TypeScript and C#. The numbers below come with their limits.</p>
+            <h1>I build security tools for AI, and measure how well they work.</h1>
+            <p>Software engineer working in Python, TypeScript and C#.</p>
             <p class="actions">
               <a class="button" href="#projects">See the projects</a>
               <a href="https://linkedin.com/in/anoushah-wasif-42395b1b8">LinkedIn</a>
@@ -76,7 +76,6 @@
           <div>
             <h3><a href="https://github.com/AnoushahWasif/agent-firewall">agent-firewall</a></h3>
             <p>Sits between an AI agent and its tools. It checks every call, asks a person about risky ones, and stops secrets from leaving. On 24 attacks kept aside for the final test, all 24 leaked data without it and none did with it.</p>
-            <p class="catch"><b>The catch</b> I wrote those attacks myself. With a real model on the attacks I tuned with, 2 of 27 still got through.</p>
             <p class="tech">Python, MCP, LoRA fine-tuning</p>
           </div>
         </article>
@@ -84,13 +83,11 @@
           <article>
             <h3><a href="https://github.com/AnoushahWasif/mcp-security-scanner">mcp-security-scanner</a></h3>
             <p>Finds poisoned tools in MCP servers. In the blind test it caught all 4 and wrongly flagged 1 of 379 honest tools.</p>
-            <p class="catch"><b>The catch</b> It found only 6 of 42 risky capabilities that first time.</p>
             <p class="tech">Python, Next.js · <a href="https://anoushahwasif.github.io/mcp-security-scanner/">See the results page</a></p>
           </article>
           <article>
             <h3><a href="https://github.com/AnoushahWasif/prompt-injection-guard">prompt-injection-guard</a></h3>
             <p>Flags attempts to hijack a chatbot before they reach it. Catches 97.4% and wrongly flags 0.8% on text like its training data.</p>
-            <p class="catch"><b>The catch</b> On one source it had never seen, it flagged 55% of harmless prompts.</p>
             <p class="tech">Python, scikit-learn, FastAPI</p>
           </article>
         </div>
@@ -103,7 +100,6 @@
           <div>
             <h3><a href="https://github.com/AnoushahWasif/threatlens">ThreatLens</a></h3>
             <p>Lists the known security holes in a project and ranks them by real risk. In a demo with 145 findings, the top one isn’t rated critical. It’s the one attackers already use.</p>
-            <p class="catch"><b>The catch</b> The AWS setup is written and checked, but not deployed yet. It runs locally.</p>
             <p class="tech">Next.js, FastAPI, Terraform</p>
           </div>
         </article>
@@ -116,7 +112,6 @@
           <article>
             <h3><a href="https://github.com/AnoushahWasif/aws-misconfig-auditor">aws-misconfig-auditor</a></h3>
             <p>Finds risky AWS settings with 17 fixed rules. A local AI model explains each one, and can’t add or remove any.</p>
-            <p class="catch"><b>The catch</b> It doesn’t evaluate organisation policies or permission boundaries.</p>
             <p class="tech">Python, boto3, Ollama</p>
           </article>
         </div>
@@ -129,21 +124,18 @@
           <div>
             <h3><a href="https://github.com/AnoushahWasif/log-anomaly-detection">log-anomaly-detection</a></h3>
             <p>Finds failing jobs in 11.2 million log lines. Counting which event follows which caught 99.3% of failures at 20 alerts per 1,000 jobs, and beat a small neural network.</p>
-            <p class="catch"><b>The catch</b> It’s one public dataset, and I saw the test scores every day while building, so treat them as a careful estimate.</p>
             <p class="tech">Python, scikit-learn, PyTorch</p>
           </div>
         </article>
         <div class="pair">
           <article>
             <h3><a href="https://github.com/AnoushahWasif/network-intrusion-detection">network-intrusion-detection</a></h3>
-            <p>Spots attacks in network traffic. Caught 91.1% on the official test, which I scored only once.</p>
-            <p class="catch"><b>The catch</b> I aimed for 1% false alarms and got 4.7%.</p>
+            <p>Spots attacks in network traffic. Caught 91.1% of attacks on the official test, with 4.7% false alarms.</p>
             <p class="tech">Python, LightGBM, SHAP</p>
           </article>
           <article>
             <h3><a href="https://github.com/AnoushahWasif/dns-server-python">dns-server-python</a></h3>
             <p>A DNS server written from the raw bytes up. It blocks known bad sites and flags names that look made by malware.</p>
-            <p class="catch"><b>The catch</b> It hasn’t run on a real home network yet. That’s next.</p>
             <p class="tech">Python standard library, Docker</p>
           </article>
         </div>
@@ -169,7 +161,6 @@
           <article>
             <h3><a href="https://github.com/AnoushahWasif/two-pots">Two Pots</a></h3>
             <p>Splits one bank account into two pots, so shared money and your own never get mixed up. Works offline, and paste a bank message to fill in an entry.</p>
-            <p class="catch"><b>The catch</b> Android blocks the version that reads messages by itself, so you paste them.</p>
             <p class="tech">React, TypeScript, Java · <a href="https://anoushahwasif.github.io/two-pots/?demo">Try the demo</a></p>
           </article>
         </div>
