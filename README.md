@@ -2,18 +2,23 @@
 
 My portfolio: **[anoushahwasif.github.io](https://anoushahwasif.github.io/)**
 
-One page of plain HTML and CSS, with no JavaScript, cookies or outside requests. The firewall demo at the top is two radio buttons and a CSS selector. Its steps come from test case `web-02` in [agent-firewall](https://github.com/AnoushahWasif/agent-firewall), and the numbers on the page come from each project's README.
+![The top of the page: a headline, and screenshots of three projects](img/share.png)
+
+Plain HTML and CSS, with a few lines of JavaScript for the project filter. No framework, cookies or outside requests. Without JavaScript the page shows every project.
 
 ## Changing it
 
-Edit `index.html` or `styles.css`, then:
+All the text is in `data.mjs`: projects, work, skills, education, certifications and links. To add a project, add one entry to `projects`. The comment at the top of the file explains the fields.
 
 ```
-node check.mjs           # files, ids, image descriptions, assetlinks.json
+node build.mjs           # writes index.html from data.mjs
+node check.mjs           # page is up to date, files, ids, image descriptions, assetlinks.json
 node check.mjs --links   # also opens every outside link
 ```
 
-GitHub Pages publishes `main` as it is. There's no build step.
+Screenshots go in `img/` as WebP, about 1200 pixels wide. The numbers on the page come from each project's README.
+
+GitHub Pages publishes `main` as it is, so commit `index.html` too. CI fails if it doesn't match `data.mjs`.
 
 ## Don't move `.well-known/assetlinks.json`
 
@@ -21,4 +26,4 @@ It lets the [Two Pots](https://github.com/AnoushahWasif/two-pots) Android app op
 
 ## License
 
-Code: [MIT](LICENSE). Fonts: Schibsted Grotesk and Martian Mono, under the SIL Open Font License (texts in `fonts/`).
+Code: [MIT](LICENSE). Fonts: Bricolage Grotesque, Hanken Grotesk and Geist Mono, under the SIL Open Font License (texts in `fonts/`).
