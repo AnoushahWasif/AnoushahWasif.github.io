@@ -47,24 +47,22 @@ const wide = {
     ${text(40, 246, 'Firewall on', 'soft')}${text(600, 246, '0 of 24 leaked', 'end bold good')}
     ${dots({ x: 54, y: 284, total: 24, columns: 12, gap: 48, r: 15, lit: 24 })}`,
   threatlens: () => `
-    ${text(40, 60, 'Fix these first', 'bold big')}${text(600, 60, 'risk, 0 to 100', 'end soft')}
+    ${text(40, 60, 'Package', 'soft')}${text(600, 60, 'Risk', 'end soft')}
     ${[['pillow 8.1.0', 75, 'bad'], ['django 3.2.0', 44, 'warn'], ['pyyaml 5.3', 6.2, 'accent'], ['requests 2.19.0', 5.2, 'accent'], ['werkzeug 2.2.2', 4, 'accent']]
       .map(([name, risk, look], i) => {
-        const y = 92 + i * 58;
-        return text(40, y + 25, name, 'mono') + box(270, y + 6, 260, 24, 'dim', 6) + box(270, y + 6, (260 * risk) / 100, 24, look, 6) + text(600, y + 26, risk, 'end bold');
+        const y = 80 + i * 58;
+        return line(40, y, 600, y, 'wire thin') + text(40, y + 36, name, 'mono') + box(350, y + 24, 180, 10, 'dim', 5) + box(350, y + 24, 1.8 * risk, 10, look, 5) + text(600, y + 36, risk, 'end bold');
       })
       .join('')}
-    ${text(282, 116, 'Exploited now', 'bold on-colour')}`,
+    ${box(200, 92, 124, 34, 'tint-bad', 17)}${text(262, 116, 'Exploited', 'mid bad')}`,
   'access-review': () => `
-    ${box(86, 24, 468, 60, 'panel faint')}${box(62, 42, 516, 60, 'panel')}
-    ${box(38, 62, 564, 214, 'panel lit')}
-    <circle cx="86" cy="112" r="26" class="accent"/>${text(86, 120, 'EY', 'mid bold on-colour')}
-    ${text(128, 106, 'Elif Yilmaz', 'bold')}${text(128, 136, 'Service Agent on Salesforce', 'soft')}
-    ${tag(60, 154, 310, 'No sign-in for 248 days', 'warn')}
-    ${box(60, 210, 130, 46, 'panel', 10)}${text(125, 241, 'Keep', 'mid bold')}
-    ${box(204, 210, 140, 46, 'bad', 10)}${text(274, 241, 'Revoke', 'mid bold on-colour')}
-    ${line(80, 330, 560, 330, 'line-good')}
-    ${[[80, 'Revoked'], [320, 'Sync: gone'], [560, 'Evidence']].map(([x, name]) => `<circle cx="${x}" cy="330" r="17" class="good"/>${tick(x - 1, 330, 'line-dark')}${text(x, 378, name, 'mid soft')}`).join('')}`,
+    ${box(40, 40, 560, 220, 'panel')}
+    <circle cx="92" cy="92" r="26" class="accent"/>${text(92, 99, 'EY', 'mid bold on-colour')}
+    ${text(134, 88, 'Elif Yilmaz', 'bold')}${text(134, 116, 'Service Agent on Salesforce', 'soft')}
+    ${text(66, 164, 'No sign-in for 248 days', 'warn')}
+    ${box(66, 190, 116, 44, 'dim', 8)}${text(124, 219, 'Keep', 'mid')}${box(194, 190, 116, 44, 'bad', 8)}${text(252, 219, 'Revoke', 'mid bold on-colour')}
+    ${line(104, 312, 536, 312, 'line-good thin')}
+    ${[[104, 'Revoked'], [320, 'Confirmed gone'], [536, 'In evidence']].map(([x, name]) => `<circle cx="${x}" cy="312" r="14" class="good"/>${tick(x - 1, 312, 'line-dark thin')}${text(x, 358, name, 'mid soft')}`).join('')}`,
   'mcp-security-scanner': () => `
     ${box(28, 26, 584, 148)}${text(50, 60, 'What the AI reads in a tool’s description', 'soft')}
     ${box(44, 76, 552, 82, 'tint-bad', 8)}
@@ -102,7 +100,7 @@ const small = {
     ${text(36, 324, 'Each dot is 1% of the attacks')}`,
   'log-anomaly-detection': () => `
     ${range(9, (i) => (i === 4 ? '' : box(36, 34 + i * 33, [430, 510, 380, 470, 0, 450, 350, 520, 410][i], 14, 'dim', 7)))}
-    ${box(24, 148, 592, 62, 'tint-warn box-warn')}${text(42, 187, 'Receiving empty packet for block', 'mono warn')}
+    ${box(24, 149, 592, 46, 'tint-warn box-warn')}${text(42, 179, 'Receiving empty packet for block', 'mono warn')}
     ${text(604, 336, '1 line of 11.2 million', 'end bold')}`,
   'dns-server-python': () => `
     ${[[70, 'docs.example.test', 'Answered', 'good'], [180, 'known bad site', 'Blocked', 'bad'], [290, 'malware-made name', 'Flagged', 'warn']]
@@ -144,7 +142,7 @@ const small = {
     ${box(28, 40, 584, 130)}
     ${range(46, (i) => { const cut = (i > 11 && i < 18) || (i > 30 && i < 35); const h = cut ? 8 : 26 + Math.abs(Math.sin(i * 1.7) * 62); return box(44 + i * 12.1, 105 - h / 2, 7, h, cut ? 'bad' : 'accent', 3); })}
     ${box(184, 50, 82, 110, 'tint-bad box-bad', 8)}${box(413, 50, 56, 110, 'tint-bad box-bad', 8)}
-    ${text(36, 222, 'So the first step is')}<text x="256" y="222" class="bad strike">um,</text>${text(306, 222, 'to load the data.')}
+    ${text(36, 222, 'So the first step is')}<text x="218" y="222" class="bad strike">um,</text>${text(260, 222, 'to load the data.')}
     ${tag(36, 262, 190, 'Silence, cut', 'bad')}${tag(242, 262, 170, '“um”, cut', 'bad')}${text(604, 289, 'You decide', 'end bold good')}`,
   'text-to-print': () => `
     ${box(28, 34, 400, 56, 'panel', 28)}${text(54, 70, 'a desk tray 120 x 80 mm', 'mono')}
