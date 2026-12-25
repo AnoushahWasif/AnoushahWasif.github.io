@@ -39,6 +39,38 @@ export function firewallDemo() {
   </svg>`;
 }
 
+// The same flow twice: left to right for wide screens, top to bottom for phones. The stylesheet shows one.
+export function firewallFlow(alt) {
+  const arrow = (x1, y1, x2, y2, look = 'wire') => {
+    const [dx, dy] = [Math.sign(x2 - x1), Math.sign(y2 - y1)];
+    return line(x1, y1, x2, y2, look) + path(`M${x2 - 8 * dx - 7 * dy} ${y2 - 8 * dy - 7 * dx}L${x2} ${y2}L${x2 - 8 * dx + 7 * dy} ${y2 - 8 * dy + 7 * dx}`, look);
+  };
+  const step = (x, y, w, name, note, look = 'gate') => box(x, y, w, 84, look) + text(x + w / 2, y + 36, name, 'mid bold') + text(x + w / 2, y + 64, note, 'mid soft note');
+  const checks = [['Tool scanner', 'Is it unchanged?'], ['Policy', 'Is it allowed?'], ['Leak check', 'Any secrets?'], ['A person', 'Risky calls only']];
+  const label = `class="visual NAME" role="img" aria-label="${esc(alt)}"`;
+
+  const across = `
+    ${box(196, 28, 752, 364, 'panel', 18)}${text(220, 66, 'Agent Firewall', 'bold good')}
+    ${box(24, 92, 116, 212, 'panel lit')}${text(82, 192, 'AI', 'mid bold big')}${text(82, 222, 'agent', 'mid soft')}
+    ${box(1004, 92, 116, 212, 'panel lit')}${text(1062, 192, 'Tools', 'mid bold')}${text(1062, 222, 'web, files', 'mid soft note')}
+    ${checks.map(([name, note], i) => step(220 + i * 180, 92, 164, name, note, i === 3 ? 'tint-warn box-warn' : 'gate') + (i ? line(204 + i * 180, 134, 220 + i * 180, 134) : '')).join('')}
+    ${arrow(140, 134, 218, 134)}${arrow(924, 134, 1002, 134)}
+    ${arrow(1004, 262, 666, 262)}${step(480, 220, 184, 'Result scanner', 'Any hidden orders?')}${arrow(480, 262, 142, 262)}
+    ${text(800, 250, 'The answer', 'mid soft note')}${text(310, 250, 'Marked or held back', 'mid soft note')}
+    ${line(220, 334, 924, 334, 'wire thin')}${text(572, 370, 'Every decision goes into a log that shows if it was edited', 'mid soft')}`;
+
+  const down = `
+    ${box(20, 20, 360, 62, 'panel lit')}${text(200, 58, 'AI agent', 'mid bold')}
+    ${box(8, 124, 384, 526, 'panel', 18)}${text(202, 160, 'Agent Firewall', 'mid bold good')}
+    ${checks.map(([name, note], i) => step(24, 180 + i * 102, 172, name, note, i === 3 ? 'tint-warn box-warn' : 'gate') + (i ? line(110, 162 + i * 102, 110, 180 + i * 102) : '')).join('')}
+    ${arrow(110, 82, 110, 178)}${arrow(110, 570, 110, 690)}
+    ${line(294, 692, 294, 418)}${arrow(294, 334, 294, 84)}${step(208, 334, 172, 'Result scanner', 'Hidden orders?')}
+    ${text(202, 606, 'Every decision', 'mid soft')}${text(202, 632, 'is logged', 'mid soft')}
+    ${box(20, 692, 360, 62, 'panel lit')}${text(200, 730, 'Tools: web, files, email', 'mid bold')}`;
+
+  return `<svg viewBox="0 0 1144 420" ${label.replace('NAME', 'across')}>${across}</svg><svg viewBox="0 0 400 774" ${label.replace('NAME', 'down')}>${down}</svg>`.replace(/\n\s*/g, '');
+}
+
 const wide = {
   'agent-firewall': () => `
     ${text(40, 62, 'Firewall off', 'soft')}${text(600, 62, '24 of 24 leaked', 'end bold bad')}
