@@ -1,7 +1,8 @@
 // Writes index.html from data.mjs. The page itself needs no JavaScript except for the project filter.
 import { readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
-import { areas, certs, contact, education, internships, intro, learning, projects, skills, work } from './data.mjs';
+import { areas, certs, contact, education, facts, internships, intro, learning, projects, skills, work } from './data.mjs';
+import { firewallDemo, visual } from './visuals.mjs';
 
 const site = 'https://anoushahwasif.github.io/';
 const text = (value) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -21,9 +22,9 @@ const links = (project) => `<p class="links">${demo(project)}<a href="${repo(pro
 
 const job = ([company, role, when, what]) => `<li><p class="when">${text(when)}</p><div><h4>${text(role)}</h4><p class="where">${text(company)}</p><p>${text(what)}</p></div></li>`;
 
-async function picture(project, loading = ' loading="lazy"') {
-  if (project.terminal) return `<pre class="terminal">${text(project.terminal)}</pre>`;
-  return `<img src="img/${project.image}" ${await size(project.image)}${loading} alt="${text(project.alt)}" />`;
+async function picture(project) {
+  if (!project.image) return visual(project.repo, project.alt);
+  return `<img src="img/${project.image}" ${await size(project.image)} loading="lazy" alt="${text(project.alt)}" />`;
 }
 
 const featured = async (project) => `
@@ -53,7 +54,6 @@ const card = async (project) => `
 export async function render() {
   const big = projects.filter((project) => project.featured);
   const rest = projects.filter((project) => !project.featured);
-  const find = (name) => projects.find((project) => project.repo === name);
   const profiles = each(contact.links, ([name, url]) => `<a href="${url}">${name}</a>`);
 
   return `<!doctype html>
@@ -88,9 +88,8 @@ export async function render() {
         <a class="name" href="#top" id="top">${text(intro.name)}</a>
         <nav aria-label="Main">
           <a href="#projects">Projects</a>
-          <a href="#about">About</a>
-          <a href="#skills">Skills</a>
           <a href="#work">Work</a>
+          <a href="#skills">Skills</a>
           <a href="#education">Education</a>
           <a href="#contact">Contact</a>
         </nav>
@@ -103,14 +102,22 @@ export async function render() {
             <a class="main" href="#projects">See my projects</a>
             <a href="${contact.cv}">Download CV</a>
             <a href="${contact.links[0][1]}">GitHub</a>
+            <a href="${contact.links[1][1]}">LinkedIn</a>
           </p>
         </div>
-        <div class="stack" aria-hidden="true">
-          ${(await picture(find('threatlens'), '')).replace(/alt="[^"]*"/, 'alt=""')}
-          ${(await picture(find('two-pots'), '')).replace(/alt="[^"]*"/, 'alt=""')}
-          ${await picture(find('agent-firewall'))}
+        <div class="demo">
+          <fieldset>
+            <legend class="hidden">Agent Firewall</legend>
+            <label><input type="radio" name="firewall" value="off" /> Firewall off</label>
+            <label><input type="radio" name="firewall" value="on" checked /> Firewall on</label>
+          </fieldset>
+          ${firewallDemo()}
+          <p>A real test case from <a href="${repo('agent-firewall')}">Agent Firewall</a></p>
         </div>
       </div>
+      <dl class="facts">
+        ${each(facts, ([label, fact]) => `<div><dt>${text(label)}</dt><dd>${text(fact)}</dd></div>`)}
+      </dl>
     </header>
 
     <main class="wrap">
@@ -118,6 +125,18 @@ export async function render() {
         <h2 id="projects-title">Featured projects</h2>
         <div class="features">${(await Promise.all(big.map(featured))).join('')}
         </div>
+      </section>
+
+      <section id="work" aria-labelledby="work-title">
+        <h2 id="work-title">Work experience</h2>
+        <h3 class="hidden">Jobs</h3>
+        <ol class="jobs">
+          ${each(work, job)}
+        </ol>
+        <h3 class="small">Internships</h3>
+        <ol class="jobs">
+          ${each(internships, job)}
+        </ol>
       </section>
 
       <section id="more" aria-labelledby="more-title">
@@ -147,18 +166,6 @@ export async function render() {
           </dl>
         </section>
       </div>
-
-      <section id="work" aria-labelledby="work-title">
-        <h2 id="work-title">Work experience</h2>
-        <h3 class="hidden">Jobs</h3>
-        <ol class="jobs">
-          ${each(work, job)}
-        </ol>
-        <h3 class="small">Internships</h3>
-        <ol class="jobs">
-          ${each(internships, job)}
-        </ol>
-      </section>
 
       <div class="two">
         <section id="education" aria-labelledby="education-title">
