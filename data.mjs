@@ -82,7 +82,7 @@ export const projects = [
     repo: 'two-pots', name: 'Two Pots', areas: ['web'], featured: true,
     line: 'One bank account, split into two clear balances',
     text: 'Keeps my money and family money apart inside one account. Works offline, syncs phone and laptop through a Google Sheet, and has an Android app.',
-    result: { figure: '116', label: 'web tests, covering two devices in sync and changes made offline' },
+    result: { figure: '144', label: 'web tests, covering two devices in sync and changes made offline' },
     tech: ['React', 'TypeScript', 'Java', 'Apps Script'],
     image: 'two-pots.webp', alt: 'Home screen with two drawn pots and made-up demo balances', demo: 'https://anoushahwasif.github.io/two-pots/?demo', demoLabel: 'Try the demo',
   },
@@ -114,7 +114,7 @@ export const projects = [
   },
   {
     repo: 'log-anomaly-detection', name: 'Log Anomaly Detection', areas: ['ml'],
-    text: 'Finds failing jobs in 11.2 million log lines. Catches 99.3% of failing HDFS test blocks at 20 alerts per 1,000, without labels.',
+    text: 'Finds failing jobs in 11.2 million log lines. Catches 97.9% of failing HDFS test blocks at 20 alerts per 1,000, with no labels in training.',
     tech: ['Python', 'PyTorch', 'scikit-learn'],
     alt: 'One highlighted log line among many: Receiving empty packet for block',
   },
