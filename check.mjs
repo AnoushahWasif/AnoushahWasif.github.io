@@ -32,6 +32,8 @@ const files = new Set([...css.matchAll(/url\(([^)]+)\)/g)].map((match) => match[
 for (const [file, { html, ids }] of Object.entries(site)) {
   for (const [, link] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     if (link.startsWith('mailto:')) continue;
+    // A new page's own address only opens after it's merged, and its file is already compared above.
+    if (link === `https://anoushahwasif.github.io/${file}`) continue;
     if (link.startsWith('http')) {
       outside.add(link);
       continue;
