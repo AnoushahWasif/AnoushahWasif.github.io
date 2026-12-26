@@ -76,8 +76,54 @@ function firewallFlow(alt) {
   return bothWays(alt, across, down);
 }
 
-export const demos = { 'agent-firewall': firewallDemo };
-export const flows = { 'agent-firewall': firewallFlow };
+// The same scan sorted two ways. Severity alone only says "critical" 16 times, so those are drawn as 16 equal boxes.
+function threatlensDemo() {
+  const bySeverity = `
+    ${range(16, (i) => box(28 + (i % 4) * 148, 28 + Math.floor(i / 4) * 52, 140, 44, 'tint-bad', 8) + text(98 + (i % 4) * 148, 57 + Math.floor(i / 4) * 52, 'Critical', 'mid bad'))}
+    ${box(28, 248, 584, 64, 'tint-warn box-warn')}${text(50, 288, 'High', 'warn bold')}${text(122, 288, 'pillow 8.1.0', 'mono')}${text(590, 288, 'Already exploited', 'end bold warn')}
+    ${text(28, 360, 'The one in real attacks waits behind 16 others.', 'bold bad')}`;
+  const byRisk = `
+    ${[['75', 'pillow 8.1.0', 'Already exploited', 'warn'], ['44', 'django 3.2.0', 'Critical', 'bad'], ['21', 'django 3.2.0', 'Critical', 'bad'], ['19', 'django 3.2.0', 'Critical', 'bad']]
+      .map(([risk, name, why, look], i) => box(28, 28 + i * 72, 584, 64, i ? 'panel' : 'tint-warn box-warn') + text(50, 69 + i * 72, risk, 'bold big') + text(122, 68 + i * 72, name, 'mono') + text(590, 68 + i * 72, why, `end ${look}${i ? '' : ' bold'}`))
+      .join('')}
+    ${text(28, 360, 'The one in real attacks comes first.', 'bold good')}`;
+  return `<svg viewBox="0 0 640 392" class="visual" role="img" aria-label="Sorted by severity, a pillow bug that is already used in attacks sits below 16 critical ones. Sorted by risk it comes first with a score of 75.">
+    <g class="scene-off">${bySeverity}</g><g class="scene-on">${byRisk}</g>
+  </svg>`;
+}
+
+function threatlensFlow(alt) {
+  const scan = [['Read the file', 'Names, versions'], ['Find the bugs', 'OSV database'], ['Add the danger', 'EPSS and KEV'], ['Score the risk', 'Worst comes first']];
+
+  const across = `
+    ${box(196, 28, 752, 364, 'panel', 18)}${text(220, 66, 'ThreatLens', 'bold good')}
+    ${box(24, 92, 116, 84, 'panel lit')}${text(82, 128, 'Lockfile', 'mid bold')}${text(82, 156, 'or repo', 'mid soft note')}
+    ${box(1004, 92, 116, 84, 'panel lit')}${text(1062, 128, 'Fix list', 'mid bold')}${text(1062, 156, 'in order', 'mid soft note')}
+    ${scan.map(([name, note], i) => step(220 + i * 180, 92, 164, name, note) + (i ? line(204 + i * 180, 134, 220 + i * 180, 134) : '')).join('')}
+    ${arrow(140, 134, 218, 134)}${arrow(924, 134, 1002, 134)}
+    ${line(220, 212, 924, 212, 'wire thin')}
+    ${box(24, 248, 116, 84, 'panel lit')}${text(82, 284, 'Design', 'mid bold')}${text(82, 312, 'in words', 'mid soft note')}
+    ${box(1004, 248, 116, 84, 'panel lit')}${text(1062, 284, 'Threats', 'mid bold')}${text(1062, 312, 'to handle', 'mid soft note')}
+    ${step(220, 248, 344, 'AI writes a draft', 'What could go wrong with this design?')}${step(580, 248, 344, 'A person decides', 'Accept, edit or reject each threat', 'tint-warn box-warn')}
+    ${line(564, 290, 580, 290)}${arrow(140, 290, 218, 290)}${arrow(924, 290, 1002, 290)}
+    ${text(572, 370, 'Nothing the AI writes counts until a person accepts it', 'mid soft')}`;
+
+  const down = `
+    ${box(20, 20, 176, 84, 'panel lit')}${text(108, 56, 'Lockfile', 'mid bold')}${text(108, 84, 'or repo', 'mid soft note')}
+    ${box(204, 20, 176, 84, 'panel lit')}${text(292, 56, 'Design', 'mid bold')}${text(292, 84, 'in words', 'mid soft note')}
+    ${box(8, 146, 384, 482, 'panel', 18)}${text(200, 182, 'ThreatLens', 'mid bold good')}
+    ${scan.map(([name, note], i) => step(24, 202 + i * 104, 168, name, note) + (i ? line(108, 182 + i * 104, 108, 202 + i * 104) : '')).join('')}
+    ${step(208, 254, 168, 'AI drafts', 'Possible threats')}${step(208, 462, 168, 'A person', 'Accepts or rejects', 'tint-warn box-warn')}
+    ${line(292, 338, 292, 462)}
+    ${arrow(108, 104, 108, 200)}${arrow(292, 104, 292, 252)}${arrow(108, 598, 108, 668)}${arrow(292, 546, 292, 668)}
+    ${box(20, 670, 176, 84, 'panel lit')}${text(108, 706, 'Fix list', 'mid bold')}${text(108, 734, 'in order', 'mid soft note')}
+    ${box(204, 670, 176, 84, 'panel lit')}${text(292, 706, 'Threats', 'mid bold')}${text(292, 734, 'to handle', 'mid soft note')}`;
+
+  return bothWays(alt, across, down);
+}
+
+export const demos = { 'agent-firewall': firewallDemo, threatlens: threatlensDemo };
+export const flows = { 'agent-firewall': firewallFlow, threatlens: threatlensFlow };
 
 const wide = {
   'agent-firewall': () => `
