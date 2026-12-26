@@ -4,7 +4,7 @@ My portfolio: **[anoushahwasif.github.io](https://anoushahwasif.github.io/)**
 
 ![The top of the page: a headline, and a demo of an AI agent with its firewall on](img/share.png)
 
-Plain HTML and CSS, with a few lines of JavaScript for the project filter. No framework, cookies or outside requests. Without JavaScript the page shows every project.
+Plain HTML and CSS, with a few lines of JavaScript for the project filter and the Dark button. No framework, cookies or outside requests. Without JavaScript the page shows every project, in light colours.
 
 ## Changing it
 
