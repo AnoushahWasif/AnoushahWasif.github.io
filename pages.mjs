@@ -137,4 +137,72 @@ export const pages = {
       ],
     },
   },
+  'access-review': {
+    description: 'An app for regular access reviews: managers keep or revoke each person’s access, and the next sync checks that revoked access is really gone.',
+    tech: ['C#', '.NET 10', 'ASP.NET Core', 'EF Core', 'PostgreSQL', 'React', 'TypeScript', 'Tailwind CSS', 'Docker', 'xUnit', 'Playwright', 'GitHub Actions', 'Semgrep', 'Trivy'],
+    more: [['Case study', 'docs/CASE_STUDY.md']],
+    demo: { off: 'Access still there', on: 'Access gone', caption: 'The owner said it was done. Switch between the two things the next check can find. Elif is made up.' },
+    facts: [
+      ['Made for', 'Companies of 20 to 200 people'],
+      ['Helps with', 'SOC 2 and ISO 27001 reviews'],
+      ['Reads from', 'GitHub and CSV exports'],
+      ['Automated tests', 'More than 770'],
+    ],
+    problem: {
+      title: 'The problem',
+      text: [
+        'People change teams and leave, but their access often stays. Security standards like SOC 2 and ISO 27001 ask companies to check regularly who can still get into what.',
+        'In a small company that usually means emailing a spreadsheet to every manager. Three things go wrong:',
+      ],
+      points: [
+        ['Everything gets a yes', 'Keeping all access takes one click, so nobody looks at the rows that matter.'],
+        ['Nobody checks the removal', 'Someone says the access was removed. No one opens the system again to see.'],
+        ['The proof is weak', 'Auditors get screenshots, and they have no way to check them.'],
+      ],
+    },
+    how: {
+      title: 'How it works',
+      text: 'An admin starts a review, and each manager goes through the access of their own people. The app only reads from other systems. A person removes the access, and the app checks.',
+      alt: 'Access data comes from GitHub and CSV files. The app takes a copy, the manager keeps or revokes each item with the help of risk hints, the owner removes the access, and the next sync checks that it is gone. If it is still there, it goes back to the owner. Auditors get the evidence. Every decision is logged.',
+      steps: [
+        ['Take a copy', 'The review works on a fixed copy, so an auditor later sees exactly what the manager saw.'],
+        ['Risk hints', 'Flags such as “No sign-in for 248 days” or “Left the company”. Each one says why it’s there.'],
+        ['The manager decides', 'Keep or revoke. Keeping flagged access needs a written reason, and nobody can review their own.'],
+        ['The owner removes it', 'Each revoke becomes a task for the person who runs that system, due in 14 days.'],
+        ['The next sync checks', 'If the access is gone, the task is confirmed. If it’s still there, the task opens again.'],
+        ['Evidence for auditors', 'One ZIP with the decisions, removals and log. A small script can check that nothing in it was changed.'],
+      ],
+    },
+    results: {
+      title: 'Results',
+      figures: [
+        ['317', 'access grants for 120 made-up people, loaded and ready to review in about a minute'],
+        ['593', 'server tests pass on a real PostgreSQL database, plus 185 for the web app'],
+        ['0', 'serious accessibility problems found by axe on the 12 pages it checks'],
+      ],
+      caption: 'The demo company',
+      columns: ['System', 'Access grants', 'Accounts matched'],
+      rows: [
+        ['Okta', '123', '120 of 121'],
+        ['Jira', '63', '62 of 62'],
+        ['AWS', '62', '57 of 59'],
+        ['Salesforce', '44', '42 of 43'],
+        ['Payroll', '25', '25 of 25'],
+      ],
+      measured: [
+        'The company is made up and loaded through the app’s own API, the way an admin would do it. “Matched” means the account was linked to a person by email.',
+        'The four accounts without a person are bots and a partner’s integration. They’re in the data on purpose, because real companies have them too.',
+        'Test numbers are from the automatic run on 17 December 2026. One test tries every address of the API as seven kinds of user and checks who gets in.',
+      ],
+    },
+    decisions: {
+      title: 'Decisions that mattered',
+      items: [
+        ['It can only read', 'An app that can remove people holds a key that can remove everyone. This one asks a person to do it, then checks that it happened.'],
+        ['Rules, not an AI score', 'A manager can’t do much with “anomaly 0.83”. “2 of 14 in Engineering have this” is something they can check.'],
+        ['The database says no', 'A closed review can’t be changed and the log can’t be edited by the app. The database refuses, even if the app has a bug.'],
+        ['Silence isn’t a yes', 'If a manager never answers, the access is recorded as “not reviewed”. It’s never counted as approved.'],
+      ],
+    },
+  },
 };
