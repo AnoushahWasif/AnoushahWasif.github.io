@@ -122,8 +122,51 @@ function threatlensFlow(alt) {
   return bothWays(alt, across, down);
 }
 
-export const demos = { 'agent-firewall': firewallDemo, threatlens: threatlensDemo };
-export const flows = { 'agent-firewall': firewallFlow, threatlens: threatlensFlow };
+// One revoked grant after the owner says it's done. The next sync either still finds it or doesn't.
+function accessReviewDemo() {
+  const done = (y, who, what) => `<circle cx="54" cy="${y}" r="14" class="good"/>${tick(53, y, 'line-dark thin')}${text(86, y + 7, who, 'soft')}${text(612, y + 7, what, 'end bold')}`;
+  const scene = (gone) => `<g class="scene-${gone ? 'on' : 'off'}">
+    ${box(28, 258, 584, 64, gone ? 'gate' : 'tint-bad box-bad')}
+    ${text(50, 298, 'Next sync', 'soft')}${text(590, 298, gone ? 'Not in Salesforce' : 'Still in Salesforce', `end bold ${gone ? 'good' : 'bad'}`)}
+    ${text(28, 366, gone ? 'Confirmed: the access is really gone.' : 'Reopened: “done” wasn’t true.', `bold ${gone ? 'good' : 'bad'}`)}
+  </g>`;
+  return `<svg viewBox="0 0 640 398" class="visual" role="img" aria-label="A manager revokes Elif’s Salesforce access and the owner marks it done. If the next sync still finds the access, the task is reopened. If not, the removal is confirmed.">
+    ${box(28, 28, 584, 96)}<circle cx="78" cy="76" r="26" class="accent"/>${text(78, 83, 'EY', 'mid bold on-colour')}
+    ${text(120, 70, 'Elif, Service Agent on Salesforce', 'bold')}${text(120, 100, 'No sign-in for 248 days', 'warn')}
+    ${line(54, 162, 54, 258)}${done(162, 'Manager', 'Revoke it')}${done(214, 'System owner', '“It’s done”')}
+    ${scene(false)}${scene(true)}
+  </svg>`;
+}
+
+function accessReviewFlow(alt) {
+  const people = 'tint-warn box-warn';
+  const steps = [['Take a copy', 'Who has what'], ['Manager', 'Keep or revoke', people], ['Owner', 'Removes it', people], ['Next sync', 'Is it gone?']];
+
+  const across = `
+    ${box(196, 28, 752, 364, 'panel', 18)}${text(220, 66, 'Access Review', 'bold good')}
+    ${box(24, 92, 116, 84, 'panel lit')}${text(82, 128, 'GitHub', 'mid bold')}${text(82, 156, 'or CSV files', 'mid soft note')}
+    ${box(1004, 92, 116, 84, 'panel lit')}${text(1062, 128, 'Evidence', 'mid bold')}${text(1062, 156, 'for auditors', 'mid soft note')}
+    ${steps.map(([name, note, look], i) => step(220 + i * 180, 92, 164, name, note, look) + (i ? line(204 + i * 180, 134, 220 + i * 180, 134) : '')).join('')}
+    ${arrow(140, 134, 218, 134)}${arrow(924, 134, 1002, 134)}
+    ${step(400, 226, 164, 'Risk hints', 'With the reason')}${arrow(482, 226, 482, 178)}
+    ${line(842, 176, 842, 234)}${line(842, 234, 662, 234)}${arrow(662, 234, 662, 178)}${text(752, 266, 'Still there? Back to the owner', 'mid soft note')}
+    ${line(220, 334, 924, 334, 'wire thin')}${text(572, 370, 'Every decision goes into a log that shows if it was edited', 'mid soft')}`;
+
+  const down = `
+    ${box(20, 20, 360, 62, 'panel lit')}${text(200, 58, 'GitHub and CSV files', 'mid bold')}
+    ${box(8, 124, 384, 526, 'panel', 18)}${text(290, 160, 'Access Review', 'mid bold good')}
+    ${steps.map(([name, note, look], i) => step(24, 180 + i * 102, 160, name, note, look) + (i ? line(104, 162 + i * 102, 104, 180 + i * 102) : '')).join('')}
+    ${arrow(104, 82, 104, 178)}${arrow(104, 570, 104, 690)}
+    ${step(224, 282, 156, 'Risk hints', 'With the reason')}${arrow(224, 324, 186, 324)}
+    ${line(184, 528, 224, 528)}${line(224, 528, 224, 426)}${arrow(224, 426, 186, 426)}${text(240, 470, 'Still there?', 'bold')}${text(240, 498, 'Back to the', 'soft note')}${text(240, 522, 'owner', 'soft note')}
+    ${text(252, 606, 'Every decision', 'mid soft')}${text(252, 632, 'is logged', 'mid soft')}
+    ${box(20, 692, 360, 62, 'panel lit')}${text(200, 730, 'Evidence for auditors', 'mid bold')}`;
+
+  return bothWays(alt, across, down);
+}
+
+export const demos = { 'agent-firewall': firewallDemo, threatlens: threatlensDemo, 'access-review': accessReviewDemo };
+export const flows = { 'agent-firewall': firewallFlow, threatlens: threatlensFlow, 'access-review': accessReviewFlow };
 
 const wide = {
   'agent-firewall': () => `
