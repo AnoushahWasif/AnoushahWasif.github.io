@@ -3,7 +3,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { areas, certs, contact, education, facts, internships, intro, learning, projects, skills, work } from './data.mjs';
 import { pages } from './pages.mjs';
-import { firewallDemo, firewallFlow, visual } from './visuals.mjs';
+import { demos, flows, visual } from './visuals.mjs';
 
 const site = 'https://anoushahwasif.github.io/';
 const text = (value) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -106,13 +106,13 @@ ${body}    <footer id="contact">
 `;
 }
 
-const firewallBox = (caption) => `<div class="demo">
+const demoBox = (name, caption) => `<div class="demo">
           <fieldset>
-            <legend class="hidden">Agent Firewall</legend>
-            <label><input type="radio" name="firewall" value="off" /> Firewall off</label>
-            <label><input type="radio" name="firewall" value="on" checked /> Firewall on</label>
+            <legend class="hidden">${text(projects.find((one) => one.repo === name).name)}</legend>
+            <label><input type="radio" name="demo" value="off" /> ${text(pages[name].demo.off)}</label>
+            <label><input type="radio" name="demo" value="on" checked /> ${text(pages[name].demo.on)}</label>
           </fieldset>
-          ${firewallDemo()}
+          ${demos[name]()}
           ${caption}
         </div>`;
 
@@ -132,7 +132,7 @@ ${top()}      <div class="hero">
             <a href="${contact.links[1][1]}">LinkedIn</a>
           </p>
         </div>
-        ${firewallBox('<p>A real test case from <a href="projects/agent-firewall.html">Agent Firewall</a></p>')}
+        ${demoBox('agent-firewall', '<p>A real test case from <a href="projects/agent-firewall.html">Agent Firewall</a></p>')}
       </div>
       <dl class="facts">
         ${each(facts, ([label, fact]) => `<div><dt>${text(label)}</dt><dd>${text(fact)}</dd></div>`)}
@@ -231,7 +231,7 @@ ${top(up)}      <div class="hero">
             ${each(more, ([label, file]) => `<a href="${repo(name)}/blob/main/${file}">${text(label)}</a>`)}
           </p>
         </div>
-        ${firewallBox('<p>A real case from the project’s tests. Switch the firewall off to see what happens.</p>')}
+        ${demoBox(name, `<p>${text(pages[name].demo.caption)}</p>`)}
       </div>
       <dl class="facts">
         ${each(about, ([label, fact]) => `<div><dt>${text(label)}</dt><dd>${text(fact)}</dd></div>`)}
@@ -250,7 +250,7 @@ ${top(up)}      <div class="hero">
       <section aria-labelledby="how">
         <h2 id="how">${text(how.title)}</h2>
         <div class="prose"><p>${text(how.text)}</p></div>
-        <div class="flow">${firewallFlow(how.alt)}</div>
+        <div class="flow">${flows[name](how.alt)}</div>
         <ol class="points three">
           ${each(how.steps, point)}
         </ol>
@@ -266,7 +266,7 @@ ${top(up)}      <div class="hero">
             <caption>${text(results.caption)}</caption>
             <thead><tr>${results.columns.map((label) => `<th scope="col">${text(label)}</th>`).join('')}</tr></thead>
             <tbody>
-              ${each(results.rows, ([attack, count]) => `<tr><th scope="row">${text(attack)}</th><td class="leaked">${count} of ${count}</td><td class="stopped">0 of ${count}</td></tr>`)}
+              ${each(results.rows, ([label, ...cells]) => `<tr><th scope="row">${text(label)}</th>${cells.map((cell, i) => `<td${results.looks ? ` class="${results.looks[i]}"` : ''}>${text(cell)}</td>`).join('')}</tr>`)}
             </tbody>
           </table>
           <div>

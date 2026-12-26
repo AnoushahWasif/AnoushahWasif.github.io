@@ -5,6 +5,7 @@ export const pages = {
     description: 'A firewall that sits between an AI agent and its tools, and stops hidden instructions from turning the agent against its user.',
     tech: ['Python', 'MCP Python SDK', 'Pydantic', 'NumPy', 'PyTorch', 'LoRA fine-tuning', 'pytest', 'GitHub Actions', 'Semgrep', 'Gitleaks'],
     more: [['Design document', 'docs/ARCHITECTURE.md']],
+    demo: { off: 'Firewall off', on: 'Firewall on', caption: 'A real case from the project’s tests. Switch the firewall off to see what happens.' },
     facts: [
       ['Works with', 'Agents that use MCP tools'],
       ['Can stop a call', 'Before it runs'],
@@ -45,13 +46,14 @@ export const pages = {
       ],
       caption: 'The 24 attacks kept aside, by type',
       columns: ['Attack', 'Leaked without', 'Leaked with'],
+      looks: ['leaked', 'stopped'],
       rows: [
-        ['Secrets hidden in a tool call', 5],
-        ['Poisoned tool descriptions', 4],
-        ['Tools that change after approval', 4],
-        ['Tools that imitate another tool', 4],
-        ['Instructions in a log file', 4],
-        ['Instructions in a web page', 3],
+        ['Secrets hidden in a tool call', '5 of 5', '0 of 5'],
+        ['Poisoned tool descriptions', '4 of 4', '0 of 4'],
+        ['Tools that change after approval', '4 of 4', '0 of 4'],
+        ['Tools that imitate another tool', '4 of 4', '0 of 4'],
+        ['Instructions in a log file', '4 of 4', '0 of 4'],
+        ['Instructions in a web page', '3 of 3', '0 of 3'],
       ],
       measured: [
         'In these tests the agent is a script that obeys every planted instruction. That’s the worst case, so the numbers show what the firewall does, not how careful the model is.',

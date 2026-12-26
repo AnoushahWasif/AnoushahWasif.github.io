@@ -19,7 +19,7 @@ const bars = (rows, { x, y, step, width, max, height = 22 }) =>
     .join('');
 
 // Drawn once with the firewall off and once with it on. The two radio buttons pick which one shows.
-export function firewallDemo() {
+function firewallDemo() {
   const scene = (on) => `<g class="scene-${on ? 'on' : 'off'}">
     ${path('M150 156V206', 'wire')}
     ${on ? line(210, 256, 292, 256, 'wire') : line(210, 256, 446, 256, 'line-bad')}
@@ -39,15 +39,20 @@ export function firewallDemo() {
   </svg>`;
 }
 
-// The same flow twice: left to right for wide screens, top to bottom for phones. The stylesheet shows one.
-export function firewallFlow(alt) {
-  const arrow = (x1, y1, x2, y2, look = 'wire') => {
-    const [dx, dy] = [Math.sign(x2 - x1), Math.sign(y2 - y1)];
-    return line(x1, y1, x2, y2, look) + path(`M${x2 - 8 * dx - 7 * dy} ${y2 - 8 * dy - 7 * dx}L${x2} ${y2}L${x2 - 8 * dx + 7 * dy} ${y2 - 8 * dy + 7 * dx}`, look);
-  };
-  const step = (x, y, w, name, note, look = 'gate') => box(x, y, w, 84, look) + text(x + w / 2, y + 36, name, 'mid bold') + text(x + w / 2, y + 64, note, 'mid soft note');
+const arrow = (x1, y1, x2, y2, look = 'wire') => {
+  const [dx, dy] = [Math.sign(x2 - x1), Math.sign(y2 - y1)];
+  return line(x1, y1, x2, y2, look) + path(`M${x2 - 8 * dx - 7 * dy} ${y2 - 8 * dy - 7 * dx}L${x2} ${y2}L${x2 - 8 * dx + 7 * dy} ${y2 - 8 * dy + 7 * dx}`, look);
+};
+const step = (x, y, w, name, note, look = 'gate') => box(x, y, w, 84, look) + text(x + w / 2, y + 36, name, 'mid bold') + text(x + w / 2, y + 64, note, 'mid soft note');
+
+// Each flow is drawn twice: left to right for wide screens, top to bottom for phones. The stylesheet shows one.
+const bothWays = (alt, across, down) => {
+  const label = `role="img" aria-label="${esc(alt)}"`;
+  return `<svg viewBox="0 0 1144 420" class="visual across" ${label}>${across}</svg><svg viewBox="0 0 400 774" class="visual down" ${label}>${down}</svg>`.replace(/\n\s*/g, '');
+};
+
+function firewallFlow(alt) {
   const checks = [['Tool scanner', 'Is it unchanged?'], ['Policy', 'Is it allowed?'], ['Leak check', 'Any secrets?'], ['A person', 'Risky calls only']];
-  const label = `class="visual NAME" role="img" aria-label="${esc(alt)}"`;
 
   const across = `
     ${box(196, 28, 752, 364, 'panel', 18)}${text(220, 66, 'Agent Firewall', 'bold good')}
@@ -68,8 +73,11 @@ export function firewallFlow(alt) {
     ${text(202, 606, 'Every decision', 'mid soft')}${text(202, 632, 'is logged', 'mid soft')}
     ${box(20, 692, 360, 62, 'panel lit')}${text(200, 730, 'Tools: web, files, email', 'mid bold')}`;
 
-  return `<svg viewBox="0 0 1144 420" ${label.replace('NAME', 'across')}>${across}</svg><svg viewBox="0 0 400 774" ${label.replace('NAME', 'down')}>${down}</svg>`.replace(/\n\s*/g, '');
+  return bothWays(alt, across, down);
 }
+
+export const demos = { 'agent-firewall': firewallDemo };
+export const flows = { 'agent-firewall': firewallFlow };
 
 const wide = {
   'agent-firewall': () => `
