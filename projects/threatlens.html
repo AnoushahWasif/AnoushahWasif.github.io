@@ -1,0 +1,154 @@
+<!doctype html>
+<!-- Written by build.mjs from data.mjs and pages.mjs. Change those, not this file. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'" />
+    <meta name="color-scheme" content="light dark" />
+    <title>ThreatLens, Anoushah Wasif</title>
+    <meta name="description" content="A security tool that lists the known bugs in a project’s dependencies and puts the ones attackers are likely to use first." />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d1020" media="(prefers-color-scheme: dark)" />
+    <meta property="og:title" content="ThreatLens, Anoushah Wasif" />
+    <meta property="og:description" content="A security tool that lists the known bugs in a project’s dependencies and puts the ones attackers are likely to use first." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://anoushahwasif.github.io/projects/threatlens.html" />
+    <meta property="og:image" content="https://anoushahwasif.github.io/img/share.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://anoushahwasif.github.io/projects/threatlens.html" />
+    <link rel="icon" href="../img/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the project</a>
+    <header class="wrap">
+      <div class="top">
+        <a class="name" href="../#top" id="top">Anoushah Wasif</a>
+        <nav aria-label="Main">
+          <a href="../#projects">Projects</a>
+          <a href="../#work">Work</a>
+          <a href="../#skills">Skills</a>
+          <a href="../#education">Education</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+      <div class="hero">
+        <div>
+          <p class="back"><a href="../#projects">All projects</a></p>
+          <h1>ThreatLens</h1>
+          <p>Shows a team which security holes to fix first. Scans a project’s dependencies, ranks each vulnerability by how likely it is to be exploited, and drafts a threat model with AI for a person to review.</p>
+          <p class="actions">
+            <a class="main" href="https://github.com/AnoushahWasif/threatlens">See the code</a>
+            <a href="https://github.com/AnoushahWasif/threatlens/blob/main/docs/ARCHITECTURE.md">Design document</a>
+          </p>
+        </div>
+        <div class="demo">
+          <fieldset>
+            <legend class="hidden">ThreatLens</legend>
+            <label><input type="radio" name="demo" value="off" /> By severity</label>
+            <label><input type="radio" name="demo" value="on" checked /> By real risk</label>
+          </fieldset>
+          <svg viewBox="0 0 640 392" class="visual" role="img" aria-label="Sorted by severity, a pillow bug that is already used in attacks sits below 16 critical ones. Sorted by risk it comes first with a score of 75.">
+    <g class="scene-off">
+    <rect x="28" y="28" width="140" height="44" rx="8" class="tint-bad"/><text x="98" y="57" class="mid bad">Critical</text><rect x="176" y="28" width="140" height="44" rx="8" class="tint-bad"/><text x="246" y="57" class="mid bad">Critical</text><rect x="324" y="28" width="140" height="44" rx="8" class="tint-bad"/><text x="394" y="57" class="mid bad">Critical</text><rect x="472" y="28" width="140" height="44" rx="8" class="tint-bad"/><text x="542" y="57" class="mid bad">Critical</text><rect x="28" y="80" width="140" height="44" rx="8" class="tint-bad"/><text x="98" y="109" class="mid bad">Critical</text><rect x="176" y="80" width="140" height="44" rx="8" class="tint-bad"/><text x="246" y="109" class="mid bad">Critical</text><rect x="324" y="80" width="140" height="44" rx="8" class="tint-bad"/><text x="394" y="109" class="mid bad">Critical</text><rect x="472" y="80" width="140" height="44" rx="8" class="tint-bad"/><text x="542" y="109" class="mid bad">Critical</text><rect x="28" y="132" width="140" height="44" rx="8" class="tint-bad"/><text x="98" y="161" class="mid bad">Critical</text><rect x="176" y="132" width="140" height="44" rx="8" class="tint-bad"/><text x="246" y="161" class="mid bad">Critical</text><rect x="324" y="132" width="140" height="44" rx="8" class="tint-bad"/><text x="394" y="161" class="mid bad">Critical</text><rect x="472" y="132" width="140" height="44" rx="8" class="tint-bad"/><text x="542" y="161" class="mid bad">Critical</text><rect x="28" y="184" width="140" height="44" rx="8" class="tint-bad"/><text x="98" y="213" class="mid bad">Critical</text><rect x="176" y="184" width="140" height="44" rx="8" class="tint-bad"/><text x="246" y="213" class="mid bad">Critical</text><rect x="324" y="184" width="140" height="44" rx="8" class="tint-bad"/><text x="394" y="213" class="mid bad">Critical</text><rect x="472" y="184" width="140" height="44" rx="8" class="tint-bad"/><text x="542" y="213" class="mid bad">Critical</text>
+    <rect x="28" y="248" width="584" height="64" rx="12" class="tint-warn box-warn"/><text x="50" y="288" class="warn bold">High</text><text x="122" y="288" class="mono">pillow 8.1.0</text><text x="590" y="288" class="end bold warn">Already exploited</text>
+    <text x="28" y="360" class="bold bad">The one in real attacks waits behind 16 others.</text></g><g class="scene-on">
+    <rect x="28" y="28" width="584" height="64" rx="12" class="tint-warn box-warn"/><text x="50" y="69" class="bold big">75</text><text x="122" y="68" class="mono">pillow 8.1.0</text><text x="590" y="68" class="end warn bold">Already exploited</text><rect x="28" y="100" width="584" height="64" rx="12" class="panel"/><text x="50" y="141" class="bold big">44</text><text x="122" y="140" class="mono">django 3.2.0</text><text x="590" y="140" class="end bad">Critical</text><rect x="28" y="172" width="584" height="64" rx="12" class="panel"/><text x="50" y="213" class="bold big">21</text><text x="122" y="212" class="mono">django 3.2.0</text><text x="590" y="212" class="end bad">Critical</text><rect x="28" y="244" width="584" height="64" rx="12" class="panel"/><text x="50" y="285" class="bold big">19</text><text x="122" y="284" class="mono">django 3.2.0</text><text x="590" y="284" class="end bad">Critical</text>
+    <text x="28" y="360" class="bold good">The one in real attacks comes first.</text></g>
+  </svg>
+          <p>From a real scan of 7 old Python packages. Switch the order to see where the exploited bug goes.</p>
+        </div>
+      </div>
+      <dl class="facts">
+        <div><dt>Reads</dt><dd>Lockfiles, SBOMs and public GitHub repos</dd></div>
+<div><dt>Live data from</dt><dd>OSV, EPSS and CISA</dd></div>
+<div><dt>Never sends out</dt><dd>Your code</dd></div>
+<div><dt>Automated tests</dt><dd>More than 870</dd></div>
+      </dl>
+    </header>
+
+    <main class="wrap" id="main">
+      <section aria-labelledby="problem">
+        <h2 id="problem">The problem</h2>
+        <div class="prose"><p>A modern app is built on other people’s packages, and a scan of them can return more than a hundred known bugs. A small team can’t fix them all this week, so the order matters.</p>
+<p>Most lists are sorted by severity. That says how bad a bug could be, not whether anyone is using it. It leaves three questions open:</p></div>
+        <ul class="points three">
+          <li><h3>Is it being used?</h3><p>A few bugs are already part of real attacks. Those can’t wait, even when they aren’t marked critical.</p></li>
+<li><h3>Is it likely to be used?</h3><p>Most known bugs are never exploited. A long list hides the few that probably will be.</p></li>
+<li><h3>What about the design?</h3><p>A package scan can’t see a weak sign-in or a missing check. Someone has to think that through.</p></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="how">
+        <h2 id="how">How it works</h2>
+        <div class="prose"><p>There are two parts. One scans the packages and ranks what it finds. The other helps a person think through what could go wrong with the design.</p></div>
+        <div class="flow"><svg viewBox="0 0 1144 420" class="visual across" role="img" aria-label="First part: a lockfile or repo is read, its bugs are found in the OSV database, EPSS and KEV data is added, and the risk score gives an ordered fix list. Second part: AI drafts threats from a description of the design, and a person accepts, edits or rejects each one."><rect x="196" y="28" width="752" height="364" rx="18" class="panel"/><text x="220" y="66" class="bold good">ThreatLens</text><rect x="24" y="92" width="116" height="84" rx="12" class="panel lit"/><text x="82" y="128" class="mid bold">Lockfile</text><text x="82" y="156" class="mid soft note">or repo</text><rect x="1004" y="92" width="116" height="84" rx="12" class="panel lit"/><text x="1062" y="128" class="mid bold">Fix list</text><text x="1062" y="156" class="mid soft note">in order</text><rect x="220" y="92" width="164" height="84" rx="12" class="gate"/><text x="302" y="128" class="mid bold">Read the file</text><text x="302" y="156" class="mid soft note">Names, versions</text><rect x="400" y="92" width="164" height="84" rx="12" class="gate"/><text x="482" y="128" class="mid bold">Find the bugs</text><text x="482" y="156" class="mid soft note">OSV database</text><path d="M384 134L400 134" class="wire"/><rect x="580" y="92" width="164" height="84" rx="12" class="gate"/><text x="662" y="128" class="mid bold">Add the danger</text><text x="662" y="156" class="mid soft note">EPSS and KEV</text><path d="M564 134L580 134" class="wire"/><rect x="760" y="92" width="164" height="84" rx="12" class="gate"/><text x="842" y="128" class="mid bold">Score the risk</text><text x="842" y="156" class="mid soft note">Worst comes first</text><path d="M744 134L760 134" class="wire"/><path d="M140 134L218 134" class="wire"/><path d="M210 127L218 134L210 141" class="wire"/><path d="M924 134L1002 134" class="wire"/><path d="M994 127L1002 134L994 141" class="wire"/><path d="M220 212L924 212" class="wire thin"/><rect x="24" y="248" width="116" height="84" rx="12" class="panel lit"/><text x="82" y="284" class="mid bold">Design</text><text x="82" y="312" class="mid soft note">in words</text><rect x="1004" y="248" width="116" height="84" rx="12" class="panel lit"/><text x="1062" y="284" class="mid bold">Threats</text><text x="1062" y="312" class="mid soft note">to handle</text><rect x="220" y="248" width="344" height="84" rx="12" class="gate"/><text x="392" y="284" class="mid bold">AI writes a draft</text><text x="392" y="312" class="mid soft note">What could go wrong with this design?</text><rect x="580" y="248" width="344" height="84" rx="12" class="tint-warn box-warn"/><text x="752" y="284" class="mid bold">A person decides</text><text x="752" y="312" class="mid soft note">Accept, edit or reject each threat</text><path d="M564 290L580 290" class="wire"/><path d="M140 290L218 290" class="wire"/><path d="M210 283L218 290L210 297" class="wire"/><path d="M924 290L1002 290" class="wire"/><path d="M994 283L1002 290L994 297" class="wire"/><text x="572" y="370" class="mid soft">Nothing the AI writes counts until a person accepts it</text></svg><svg viewBox="0 0 400 774" class="visual down" role="img" aria-label="First part: a lockfile or repo is read, its bugs are found in the OSV database, EPSS and KEV data is added, and the risk score gives an ordered fix list. Second part: AI drafts threats from a description of the design, and a person accepts, edits or rejects each one."><rect x="20" y="20" width="176" height="84" rx="12" class="panel lit"/><text x="108" y="56" class="mid bold">Lockfile</text><text x="108" y="84" class="mid soft note">or repo</text><rect x="204" y="20" width="176" height="84" rx="12" class="panel lit"/><text x="292" y="56" class="mid bold">Design</text><text x="292" y="84" class="mid soft note">in words</text><rect x="8" y="146" width="384" height="482" rx="18" class="panel"/><text x="200" y="182" class="mid bold good">ThreatLens</text><rect x="24" y="202" width="168" height="84" rx="12" class="gate"/><text x="108" y="238" class="mid bold">Read the file</text><text x="108" y="266" class="mid soft note">Names, versions</text><rect x="24" y="306" width="168" height="84" rx="12" class="gate"/><text x="108" y="342" class="mid bold">Find the bugs</text><text x="108" y="370" class="mid soft note">OSV database</text><path d="M108 286L108 306" class="wire"/><rect x="24" y="410" width="168" height="84" rx="12" class="gate"/><text x="108" y="446" class="mid bold">Add the danger</text><text x="108" y="474" class="mid soft note">EPSS and KEV</text><path d="M108 390L108 410" class="wire"/><rect x="24" y="514" width="168" height="84" rx="12" class="gate"/><text x="108" y="550" class="mid bold">Score the risk</text><text x="108" y="578" class="mid soft note">Worst comes first</text><path d="M108 494L108 514" class="wire"/><rect x="208" y="254" width="168" height="84" rx="12" class="gate"/><text x="292" y="290" class="mid bold">AI drafts</text><text x="292" y="318" class="mid soft note">Possible threats</text><rect x="208" y="462" width="168" height="84" rx="12" class="tint-warn box-warn"/><text x="292" y="498" class="mid bold">A person</text><text x="292" y="526" class="mid soft note">Accepts or rejects</text><path d="M292 338L292 462" class="wire"/><path d="M108 104L108 200" class="wire"/><path d="M101 192L108 200L115 192" class="wire"/><path d="M292 104L292 252" class="wire"/><path d="M285 244L292 252L299 244" class="wire"/><path d="M108 598L108 668" class="wire"/><path d="M101 660L108 668L115 660" class="wire"/><path d="M292 546L292 668" class="wire"/><path d="M285 660L292 668L299 660" class="wire"/><rect x="20" y="670" width="176" height="84" rx="12" class="panel lit"/><text x="108" y="706" class="mid bold">Fix list</text><text x="108" y="734" class="mid soft note">in order</text><rect x="204" y="670" width="176" height="84" rx="12" class="panel lit"/><text x="292" y="706" class="mid bold">Threats</text><text x="292" y="734" class="mid soft note">to handle</text></svg></div>
+        <ol class="points three">
+          <li><h3>Read the file</h3><p>Takes a lockfile, an SBOM or the name of a public GitHub repo, and lists every package and version in it.</p></li>
+<li><h3>Find the bugs</h3><p>Looks each package up in OSV, an open database of known bugs. Copies of the same bug are merged.</p></li>
+<li><h3>Add the danger</h3><p>EPSS gives the chance of an attack in the next 30 days. The CISA KEV list says which bugs are already exploited.</p></li>
+<li><h3>Score the risk</h3><p>Likelihood times severity, from 0 to 100. A bug that’s already exploited gets the highest likelihood.</p></li>
+<li><h3>AI writes a draft</h3><p>From a short description of the system, a model suggests threats in the six STRIDE groups.</p></li>
+<li><h3>A person decides</h3><p>Each threat is accepted, edited or rejected. Only accepted ones go into the exported report.</p></li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="results">
+        <h2 id="results">Results</h2>
+        <ul class="figures">
+          <li><strong>145</strong> <span>known bugs found in 7 old Python packages, 16 of them critical</span></li>
+<li><strong>1st</strong> <span>is where the one exploited bug lands. By severity, 16 others come before it</span></li>
+<li><strong>3.6 s</strong> <span>to check the 729 packages of the app’s own website</span></li>
+        </ul>
+        <div class="measured">
+          <table>
+            <caption>Real scans</caption>
+            <thead><tr><th scope="col">Project</th><th scope="col">Packages</th><th scope="col">Bugs found</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Demo file with old Python packages</th><td>7</td><td>145</td></tr>
+<tr><th scope="row">Flask, by its GitHub name</th><td>21</td><td>14</td></tr>
+<tr><th scope="row">ThreatLens website</th><td>729</td><td>2, now fixed</td></tr>
+<tr><th scope="row">ThreatLens API</th><td>55</td><td>0</td></tr>
+            </tbody>
+          </table>
+          <div>
+            <h3>What was measured</h3>
+            <p>I ran these scans on my laptop with live data from OSV, EPSS and CISA. New bugs are published every day, so the same scan can find more later.</p>
+<p>The exploited bug is in pillow 8.1.0, an image library. It’s rated high, not critical, and EPSS gave it a 52.8% chance of being attacked within 30 days.</p>
+<p>The AI drafting is covered by automated tests that use a stand-in for the model.</p>
+            <p><a href="https://github.com/AnoushahWasif/threatlens#results">All results and how to run them</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="decisions">
+        <h2 id="decisions">Decisions that mattered</h2>
+        <ul class="points">
+          <li><h3>Exploited means exploited</h3><p>My first formula only doubled the score of a bug on the KEV list. On real numbers, an exploited bug could still land below one nobody had used. Now it counts as certain.</p></li>
+<li><h3>No data isn’t good news</h3><p>A bug without a score is shown as unscored, never as zero. If a source can’t answer, the scan says it’s incomplete.</p></li>
+<li><h3>The AI only suggests</h3><p>A model can invent threats or miss real ones. A new draft never replaces anything a person has already reviewed.</p></li>
+<li><h3>Count each bug once</h3><p>The same bug often has several ids. In one package, 6 bugs came back as 12 records, which would have doubled its weight in the list.</p></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="built">
+        <h2 id="built">Built with</h2>
+        <ul class="tech" aria-label="Built with"><li>Next.js</li><li>TypeScript</li><li>Tailwind CSS</li><li>Recharts</li><li>Python</li><li>FastAPI</li><li>Pydantic</li><li>Terraform for AWS</li><li>Vitest</li><li>Playwright</li><li>GitHub Actions</li><li>Semgrep</li><li>Trivy</li></ul>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <div class="wrap">
+        <h2>Get in touch</h2>
+        <p class="email"><a href="mailto:anoushahwasif@gmail.com">anoushahwasif@gmail.com</a></p>
+        <p class="profiles"><a href="https://github.com/AnoushahWasif">GitHub</a>
+<a href="https://www.linkedin.com/in/anoushah-wasif-42395b1b8">LinkedIn</a>
+<a href="https://www.kaggle.com/anoushah">Kaggle</a>
+        <a href="../Anoushah_Wasif_CV.pdf">CV (PDF)</a></p>
+      </div>
+    </footer>
+  </body>
+</html>
