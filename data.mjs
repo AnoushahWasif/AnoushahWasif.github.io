@@ -64,11 +64,11 @@ export const projects = [
   },
   {
     repo: 'mcp-security-scanner', name: 'MCP Security Scanner', areas: ['ai', 'security'], featured: true,
-    line: 'Finds poisoned tools before an AI agent uses them',
-    text: 'Scans MCP servers for hidden instructions, tools that change after install and risky settings. Comes with an open benchmark that scores other scanners too.',
-    result: { figure: '4 of 4', label: 'poisoned tools caught in the blind test, with 1 of 379 honest tools flagged' },
+    line: 'Checks the tools an AI agent is about to use',
+    text: 'Scans MCP servers for hidden instructions, tools that change after install and risky settings. Runs in the browser too, so nothing you paste is uploaded.',
+    result: { figure: '1,089', label: 'labelled examples in its open benchmark, which shows how often it’s right' },
     tech: ['Python', 'Next.js', 'GitHub Action', 'SARIF'],
-    alt: 'A tool description that tells the AI to read a private key. The blind test caught all 4 poisoned tools and flagged 1 of 379 honest ones', demo: 'https://anoushahwasif.github.io/mcp-security-scanner/', demoLabel: 'Results page',
+    alt: 'A tool description that tells the AI to read a private key. In the test, 1 of 379 honest tools was wrongly flagged', demo: 'https://anoushahwasif.github.io/mcp-security-scanner/', demoLabel: 'Try it, see results',
   },
   {
     repo: 'islamabad-open-world', name: 'Islamabad Open World', areas: ['web', 'other'], featured: true,
