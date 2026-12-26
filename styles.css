@@ -35,6 +35,9 @@
   --panel: #ffffff;
   --edge: #c9d2f3;
   --dim: #d3dbf6;
+  --good-fill: #12a06e;
+  --bad-fill: #d4334b;
+  --warn-fill: #f2a93b;
   --wire: #8c9ad0;
   --dots: #7580ad;
   --on-colour: #ffffff;
@@ -60,6 +63,9 @@
   --panel: #1b2347;
   --edge: #334078;
   --dim: #2b3563;
+  --good-fill: #5fe0b0;
+  --bad-fill: #ff8a93;
+  --warn-fill: #ffc46b;
   --wire: #4a5a9c;
   --dots: #7e87b0;
   --on-colour: #10142b;
@@ -131,6 +137,9 @@ h1 { font-size: clamp(40px, 5.4vw, 68px); font-weight: 700; line-height: 1.02; l
 .visual .good { fill: var(--good); }
 .visual .bad { fill: var(--bad); }
 .visual .warn { fill: var(--warn); }
+.visual rect.good, .visual circle.good, .visual path.good { fill: var(--good-fill); }
+.visual rect.bad, .visual circle.bad { fill: var(--bad-fill); }
+.visual rect.warn, .visual circle.warn { fill: var(--warn-fill); }
 .visual .accent, .visual .blue { fill: var(--accent); }
 .visual .on-colour { fill: var(--on-colour); }
 .visual .dim { fill: var(--dim); }
@@ -143,7 +152,6 @@ h1 { font-size: clamp(40px, 5.4vw, 68px); font-weight: 700; line-height: 1.02; l
 .visual .box-bad { stroke: var(--bad); stroke-width: 2; }
 .visual .box-warn { stroke: var(--warn); stroke-width: 2; }
 .visual path { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.visual path.good { fill: var(--good); }
 .visual .wire { stroke: var(--wire); }
 .visual .line-good { stroke: var(--good); }
 .visual .line-bad { stroke: var(--bad); }
