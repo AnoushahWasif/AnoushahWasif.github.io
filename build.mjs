@@ -1,4 +1,4 @@
-// Writes index.html from data.mjs, and projects/*.html from pages.mjs. The pages need no JavaScript except for the project filter.
+// Writes index.html from data.mjs, and projects/*.html from pages.mjs. The pages need no JavaScript except for the project filter and the Dark button.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { areas, certs, contact, education, facts, internships, intro, learning, projects, skills, work } from './data.mjs';
@@ -63,6 +63,7 @@ const top = (up = '') => `      <div class="top">
           <a href="${up}#education">Education</a>
           <a href="#contact">Contact</a>
         </nav>
+        <button class="theme" type="button" hidden></button>
       </div>
 `;
 
@@ -74,11 +75,9 @@ function layout({ title, description, path = '', up = '', script = '', skip, bod
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'" />
-    <meta name="color-scheme" content="light dark" />
     <title>${text(title)}</title>
     <meta name="description" content="${text(description)}" />
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0d1020" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" />
     <meta property="og:title" content="${text(title)}" />
     <meta property="og:description" content="${text(description)}" />
     <meta property="og:type" content="website" />
@@ -90,6 +89,7 @@ function layout({ title, description, path = '', up = '', script = '', skip, bod
     <link rel="preload" href="${up}fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="${up}fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="${up}styles.css" />
+    <script src="${up}theme.js"></script>
 ${script}  </head>
   <body>
     <a class="skip" href="#${skip[0]}">${skip[1]}</a>
