@@ -8,8 +8,10 @@
 //   demo      a live page, with `demoLabel` for the link
 export const intro = {
   name: 'Anoushah Wasif',
+  role: 'AI full stack engineer',
+  photo: 'anoushah.webp',
   headline: 'I build security tools for AI and software.',
-  line: 'I’m Anoushah, an AI full stack engineer. I make AI agents, web apps and cloud accounts harder to attack.',
+  line: 'I make AI agents, web apps and cloud accounts harder to attack.',
   about: [
     'I’m an AI full stack engineer with five years of software experience. At work I build LLM systems that people use every day. In my own projects I build tools that find, rank and explain security risks.',
     'I test my models on data they haven’t seen, and each number here says what it was measured on.',

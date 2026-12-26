@@ -123,6 +123,7 @@ export async function render() {
   const body = `    <header class="wrap">
 ${top()}      <div class="hero">
         <div>
+          <p class="person"><img src="img/${intro.photo}" ${await size(intro.photo)} alt="Photo of ${text(intro.name)}" /><span><strong>${text(intro.name)}</strong> ${text(intro.role)}</span></p>
           <h1>${text(intro.headline)}</h1>
           <p>${text(intro.line)}</p>
           <p class="actions">
