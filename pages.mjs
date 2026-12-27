@@ -1078,4 +1078,72 @@ export const pages = {
       ],
     },
   },
+  'customer-churn-prediction': {
+    description: 'Predicts which telecom customers will leave, with a cut-off chosen by cost. Catches 335 of 374 leavers in the test set.',
+    tech: ['Python', 'pandas', 'scikit-learn', 'matplotlib', 'uv', 'pytest', 'GitHub Actions', 'Gitleaks'],
+    more: [['The design', 'docs/ARCHITECTURE.md']],
+    demo: { off: 'Usual cut-off', on: 'Chosen by cost', caption: 'The same model on the same 1,409 test customers. An offer costs 1 and a lost customer costs 5.' },
+    facts: [
+      ['Made for', 'Teams that keep customers'],
+      ['Data', '7,043 telecom customers'],
+      ['Runs as', 'A command-line tool'],
+      ['Automated tests', '102'],
+    ],
+    problem: {
+      title: 'The problem',
+      text: [
+        'Keeping a customer is cheaper than finding a new one, so companies offer a discount to people who might leave. The question is who gets it.',
+        'A model can help, but only if it’s set up for that choice:',
+      ],
+      points: [
+        ['Accuracy misleads', 'Saying “nobody leaves” is right 73.5% of the time, and useless.'],
+        ['Mistakes aren’t equal', 'Losing a customer costs much more than one discount that wasn’t needed.'],
+        ['50% is only a habit', 'Most tools cut at 50% risk. Nothing about the business says that’s right.'],
+      ],
+    },
+    how: {
+      title: 'How it works',
+      text: 'Give it a file of customers. Each one gets a score for how likely they are to leave, and a yes or no for the discount.',
+      alt: 'A file of customers goes in. The tool checks the file, scores each customer from 0 to 1, compares the score with a cut-off worked out from costs, and decides who gets an offer. The result is a list for the team.',
+      steps: [
+        ['Check the file', 'Missing columns and wrong values are named with their line, and nothing is written.'],
+        ['Score', 'A logistic regression model turns 19 facts about a customer into one number.'],
+        ['Work out the cut-off', 'It tries every cut-off on training customers the model hadn’t seen, and keeps the cheapest.'],
+        ['Decide', 'Above the cut-off, the customer gets an offer.'],
+        ['Change the costs', 'Two options set what an offer and a lost customer cost. The cut-off follows.'],
+        ['Safe to open', 'Names that a spreadsheet would run as a formula are made harmless.'],
+      ],
+    },
+    results: {
+      title: 'Results',
+      figures: [
+        ['335 of 374', 'leavers caught in the test'],
+        ['937', 'total cost, down from 1,147 with the usual cut-off'],
+        ['A third', 'cheaper than giving everyone a discount'],
+      ],
+      caption: 'Total cost on 1,409 test customers',
+      columns: ['Who gets an offer', 'Caught', 'Cost'],
+      rows: [
+        ['Nobody', '0', '1,870'],
+        ['Everybody', '374', '1,409'],
+        ['Decision tree', '317', '975'],
+        ['Balanced logistic', '334', '935'],
+        ['Logistic, in use', '335', '937'],
+      ],
+      measured: [
+        'Lower is better. An offer costs 1 and a lost customer costs 5. Those two are my assumptions, and it also assumes that an offer always works.',
+        'The data is IBM’s public sample of 7,043 telecom customers. The test customers weren’t used to train the model or to pick the cut-off.',
+        'All three models miss the same 31 leavers. They look like loyal customers, so finding them would take other data, such as support calls.',
+      ],
+    },
+    decisions: {
+      title: 'Decisions that mattered',
+      items: [
+        ['Costs first, then the model', 'Once the cut-off came from costs, two versions of the model gave almost the same result.'],
+        ['The simple model won', 'It costs about the same as the best one, and its score can be read as a real chance.'],
+        ['Never pick on the test', 'The cut-off comes from training data only. The test just reports how it did.'],
+        ['Check before loading', 'A model file can run code when it’s opened, so its fingerprint is checked first.'],
+      ],
+    },
+  },
 };
