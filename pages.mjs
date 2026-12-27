@@ -349,7 +349,7 @@ export const pages = {
       ['Made for', 'Me and my family'],
       ['Runs on', 'Phone, laptop and Android app'],
       ['Data lives in', 'A Google Sheet I own'],
-      ['Web tests', '181'],
+      ['Web tests', '192'],
     ],
     problem: {
       title: 'The problem',
@@ -379,7 +379,7 @@ export const pages = {
     results: {
       title: 'Results',
       figures: [
-        ['181', 'web tests pass, on 27 December 2026'],
+        ['192', 'web tests pass, on 27 December 2026'],
         ['200', 'recent syncs the sheet remembers, so nothing is added twice after a lost reply'],
         ['0', 'servers to run or pay for'],
       ],
