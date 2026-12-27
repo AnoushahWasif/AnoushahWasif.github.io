@@ -728,8 +728,31 @@ const authFlow = pipeline({
   footLines: ['Scripts can’t read', 'the long token'],
 });
 
-export const demos = { 'agent-firewall': firewallDemo, threatlens: threatlensDemo, 'access-review': accessReviewDemo, 'mcp-security-scanner': scannerDemo, 'islamabad-open-world': islamabadDemo, 'two-pots': twoPotsDemo, 'vuln-triage': vulnTriageDemo, 'aws-misconfig-auditor': awsAuditorDemo, 'prompt-injection-guard': promptGuardDemo, 'phishing-url-detector': phishingDemo, 'network-intrusion-detection': intrusionDemo, 'log-anomaly-detection': logAnomalyDemo, 'dns-server-python': dnsServerDemo, 'home-security-lab': homeLabDemo, 'secure-fastapi-template': secureApiDemo, 'fraud-detection-pipeline': fraudDemo, 'customer-churn-prediction': churnDemo, 'demand-forecasting': demandDemo, 'review-sentiment-insights': sentimentDemo, 'nba-match-predictor': nbaDemo, 'video-auto-editor': vidcutDemo, 'text-to-print': textPrintDemo, 'auth-system': authDemo };
-export const flows = { 'agent-firewall': firewallFlow, threatlens: threatlensFlow, 'access-review': accessReviewFlow, 'mcp-security-scanner': scannerFlow, 'islamabad-open-world': islamabadFlow, 'two-pots': twoPotsFlow, 'vuln-triage': vulnTriageFlow, 'aws-misconfig-auditor': awsAuditorFlow, 'prompt-injection-guard': promptGuardFlow, 'phishing-url-detector': phishingFlow, 'network-intrusion-detection': intrusionFlow, 'log-anomaly-detection': logAnomalyFlow, 'dns-server-python': dnsServerFlow, 'home-security-lab': homeLabFlow, 'secure-fastapi-template': secureApiFlow, 'fraud-detection-pipeline': fraudFlow, 'customer-churn-prediction': churnFlow, 'demand-forecasting': demandFlow, 'review-sentiment-insights': sentimentFlow, 'nba-match-predictor': nbaFlow, 'video-auto-editor': vidcutFlow, 'text-to-print': textPrintFlow, 'auth-system': authFlow };
+// The first line and the exam tip of "Resiliency" in domain 1 of the notes.
+function csslpDemo() {
+  const off = `
+    ${box(28, 66, 584, 130)}${text(50, 116, 'Resiliency', 'bold big')}${text(50, 158, 'Domain 1: Secure Software Concepts', 'soft')}
+    ${text(28, 246, 'One of 615 terms. What does it mean?', 'bold')}`;
+  const on = `
+    ${box(28, 66, 584, 130, 'tint-good box-good')}${text(50, 116, 'Withstanding and recovering', 'bold good')}${text(50, 152, 'from faults and attacks', 'bold good')}
+    ${text(28, 246, 'The clue in a question: “keeps operating', 'bold')}${text(28, 276, 'even when a component fails”.', 'bold')}`;
+  return `<svg viewBox="0 0 640 308" class="visual" role="img" aria-label="The term resiliency from domain 1. The notes explain it as withstanding and recovering from faults and attacks, with a clue for exam questions: keeps operating even when a component fails.">
+    <g class="scene-off">${text(28, 50, 'A term', 'soft')}${off}</g><g class="scene-on">${text(28, 50, 'Resiliency', 'soft')}${on}</g>
+  </svg>`;
+}
+
+const csslpFlow = pipeline({
+  title: 'CSSLP Study Notes',
+  from: ['Topics', 'from ISC2'],
+  steps: [['Study a term', 'One lesson'], ['Write it down', 'In plain words'], ['Quick check', 'My questions'], ['Rate myself', 'Honestly']],
+  to: ['Notes', 'by domain'],
+  side: { at: 2, name: 'Review list', note: 'Unsure terms come back', short: ['Review list', 'Unsure terms'] },
+  foot: 'A script builds all the pages from my study tracker',
+  footLines: ['A script builds', 'the pages'],
+});
+
+export const demos = { 'agent-firewall': firewallDemo, threatlens: threatlensDemo, 'access-review': accessReviewDemo, 'mcp-security-scanner': scannerDemo, 'islamabad-open-world': islamabadDemo, 'two-pots': twoPotsDemo, 'vuln-triage': vulnTriageDemo, 'aws-misconfig-auditor': awsAuditorDemo, 'prompt-injection-guard': promptGuardDemo, 'phishing-url-detector': phishingDemo, 'network-intrusion-detection': intrusionDemo, 'log-anomaly-detection': logAnomalyDemo, 'dns-server-python': dnsServerDemo, 'home-security-lab': homeLabDemo, 'secure-fastapi-template': secureApiDemo, 'fraud-detection-pipeline': fraudDemo, 'customer-churn-prediction': churnDemo, 'demand-forecasting': demandDemo, 'review-sentiment-insights': sentimentDemo, 'nba-match-predictor': nbaDemo, 'video-auto-editor': vidcutDemo, 'text-to-print': textPrintDemo, 'auth-system': authDemo, 'csslp-notes': csslpDemo };
+export const flows = { 'agent-firewall': firewallFlow, threatlens: threatlensFlow, 'access-review': accessReviewFlow, 'mcp-security-scanner': scannerFlow, 'islamabad-open-world': islamabadFlow, 'two-pots': twoPotsFlow, 'vuln-triage': vulnTriageFlow, 'aws-misconfig-auditor': awsAuditorFlow, 'prompt-injection-guard': promptGuardFlow, 'phishing-url-detector': phishingFlow, 'network-intrusion-detection': intrusionFlow, 'log-anomaly-detection': logAnomalyFlow, 'dns-server-python': dnsServerFlow, 'home-security-lab': homeLabFlow, 'secure-fastapi-template': secureApiFlow, 'fraud-detection-pipeline': fraudFlow, 'customer-churn-prediction': churnFlow, 'demand-forecasting': demandFlow, 'review-sentiment-insights': sentimentFlow, 'nba-match-predictor': nbaFlow, 'video-auto-editor': vidcutFlow, 'text-to-print': textPrintFlow, 'auth-system': authFlow, 'csslp-notes': csslpFlow };
 
 const wide = {
   'agent-firewall': () => `
