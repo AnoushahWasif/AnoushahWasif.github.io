@@ -243,8 +243,60 @@ function islamabadFlow(alt) {
   return bothWays(alt, across, down);
 }
 
-export const demos = { 'agent-firewall': firewallDemo, threatlens: threatlensDemo, 'access-review': accessReviewDemo, 'mcp-security-scanner': scannerDemo, 'islamabad-open-world': islamabadDemo };
-export const flows = { 'agent-firewall': firewallFlow, threatlens: threatlensFlow, 'access-review': accessReviewFlow, 'mcp-security-scanner': scannerFlow, 'islamabad-open-world': islamabadFlow };
+// Most pages have the same kind of flow: something comes in, four steps, something goes out, and one part on the side.
+// `side.at` is the step the side part feeds, 1 or 2.
+const pipeline = ({ title, from, steps, to, side, foot, footLines }) => (alt) => {
+  const people = 'tint-warn box-warn';
+  const across = `
+    ${box(196, 28, 752, 364, 'panel', 18)}${text(220, 66, title, 'bold good')}
+    ${box(24, 92, 116, 84, 'panel lit')}${text(82, 128, from[0], 'mid bold')}${text(82, 156, from[1], 'mid soft note')}
+    ${box(1004, 92, 116, 84, 'panel lit')}${text(1062, 128, to[0], 'mid bold')}${text(1062, 156, to[1], 'mid soft note')}
+    ${steps.map(([name, note, person], i) => step(220 + i * 180, 92, 164, name, note, person ? people : 'gate') + (i ? line(204 + i * 180, 134, 220 + i * 180, 134) : '')).join('')}
+    ${arrow(140, 134, 218, 134)}${arrow(924, 134, 1002, 134)}
+    ${step(400, 226, 344, side.name, side.note, side.person ? people : 'panel lit')}${arrow(302 + side.at * 180, 226, 302 + side.at * 180, 178)}
+    ${line(220, 334, 924, 334, 'wire thin')}${text(572, 370, foot, 'mid soft')}`;
+
+  const down = `
+    ${box(20, 20, 360, 62, 'panel lit')}${text(200, 58, from.join(' '), 'mid bold')}
+    ${box(8, 124, 384, 526, 'panel', 18)}${text(376, 160, title, 'end bold good')}
+    ${steps.map(([name, note, person], i) => step(24, 180 + i * 102, 172, name, note, person ? people : 'gate') + (i ? line(110, 162 + i * 102, 110, 180 + i * 102) : '')).join('')}
+    ${arrow(110, 82, 110, 178)}${arrow(110, 570, 110, 690)}
+    ${step(216, 180 + side.at * 102, 160, ...side.short, side.person ? people : 'panel lit')}${arrow(216, 222 + side.at * 102, 198, 222 + side.at * 102)}
+    ${footLines.map((words, i) => text(256, 606 + i * 26, words, 'mid soft')).join('')}
+    ${box(20, 692, 360, 62, 'panel lit')}${text(200, 730, to.join(' '), 'mid bold')}`;
+
+  return bothWays(alt, across, down);
+};
+
+// The numbers are the made-up ones in the app's demo.
+function twoPotsDemo() {
+  const jar = (x, share, look) => `${box(x + 62, 34, 116, 26, 'dim', 10)}${box(x, 60, 240, 170, 'panel', 44)}${box(x + 8, 222 - share, 224, share, look, 36)}`;
+  const off = `
+    ${box(28, 28, 584, 250)}${text(320, 92, 'In the bank', 'mid soft')}${text(320, 170, 'Rs 273,400', 'mid figure')}
+    ${text(320, 232, 'One number, two people’s money', 'mid soft')}
+    ${text(28, 340, 'How much of it can I spend? The bank can’t say.', 'bold')}`;
+  const on = `
+    ${jar(48, 84, 'good')}${jar(352, 128, 'warn')}
+    ${text(168, 268, 'Mine', 'mid soft')}${text(168, 302, 'Rs 102,150', 'mid bold big')}
+    ${text(472, 268, 'Family', 'mid soft')}${text(472, 302, 'Rs 171,250', 'mid bold big')}
+    ${text(28, 350, 'Together they always make Rs 273,400.', 'bold good')}`;
+  return `<svg viewBox="0 0 640 380" class="visual" role="img" aria-label="The bank shows one number, 273,400 rupees. Two Pots splits it into 102,150 that is mine and 171,250 that is the family’s.">
+    <g class="scene-off">${off}</g><g class="scene-on">${on}</g>
+  </svg>`;
+}
+
+const twoPotsFlow = pipeline({
+  title: 'Two Pots',
+  from: ['Payment', 'or bank SMS'],
+  steps: [['Read it', 'Who, how much'], ['Pick a pot', 'I decide', true], ['Save it', 'Works offline'], ['Sync', 'When online']],
+  to: ['Sheet', 'in my Google'],
+  side: { at: 2, name: 'Match with bank', note: 'Is any payment missing?', short: ['Match', 'with the bank'] },
+  foot: 'The two pots always add up to the bank balance',
+  footLines: ['The pots add up', 'to the balance'],
+});
+
+export const demos = { 'agent-firewall': firewallDemo, threatlens: threatlensDemo, 'access-review': accessReviewDemo, 'mcp-security-scanner': scannerDemo, 'islamabad-open-world': islamabadDemo, 'two-pots': twoPotsDemo };
+export const flows = { 'agent-firewall': firewallFlow, threatlens: threatlensFlow, 'access-review': accessReviewFlow, 'mcp-security-scanner': scannerFlow, 'islamabad-open-world': islamabadFlow, 'two-pots': twoPotsFlow };
 
 const wide = {
   'agent-firewall': () => `
