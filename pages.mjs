@@ -875,4 +875,72 @@ export const pages = {
       ],
     },
   },
+  'home-security-lab': {
+    description: 'Turns what attackers do in an SSH honeypot into incidents tagged with MITRE ATT&CK techniques, with the evidence for each tag.',
+    tech: ['Python', 'Cowrie', 'MITRE ATT&CK', 'Terraform', 'AWS', 'uv', 'pytest', 'GitHub Actions'],
+    more: [['The design', 'docs/ARCHITECTURE.md']],
+    demo: { off: 'The commands', on: 'The incident', caption: 'A made-up session from the project’s test logs, shortened. No real attacker is shown.' },
+    facts: [
+      ['Made for', 'Learning how attacks look'],
+      ['Reads', 'Cowrie honeypot logs'],
+      ['Knows', '16 ATT&CK techniques'],
+      ['Automated tests', 'More than 510'],
+    ],
+    problem: {
+      title: 'The problem',
+      text: [
+        'Any server with SSH open to the internet gets attacked within hours. A honeypot is a fake one that lets attackers in and writes down what they do.',
+        'The writing down is the easy part. The logs are hard to use:',
+      ],
+      points: [
+        ['Too much, too raw', 'Every login, command and download is its own line. The story is spread over many of them.'],
+        ['Labels need proof', 'Saying “this is a miner” is easy. Showing which command proves it is harder.'],
+        ['Sharing can leak', 'A report can give away addresses, or carry a live link to malware.'],
+      ],
+    },
+    how: {
+      title: 'How it works',
+      text: 'A fake shell records what attackers do. The pipeline puts each visit together, tags it with known techniques and writes a report that’s safe to share.',
+      alt: 'An attacker connects over SSH to a fake shell that records everything. The pipeline sorts the lines into sessions, tags each one with up to 16 known techniques using rules that need evidence, and groups sessions into campaigns. The result is a report with no attacker addresses.',
+      steps: [
+        ['Record', 'Cowrie plays a real server. Downloaded files are never run, and only their fingerprints are kept.'],
+        ['Sort into sessions', 'Logins, commands and downloads from one visit become one story, in order.'],
+        ['Tag', '16 rules match MITRE ATT&CK techniques. Each tag points at the login or command behind it.'],
+        ['Group', 'Visits that share a key, a file or the same commands are linked into one campaign.'],
+        ['Describe', 'Each session gets a sentence or two in plain words, from fixed templates.'],
+        ['Check and share', 'The report is one web page. If a live address would be in it, nothing is written.'],
+      ],
+    },
+    results: {
+      title: 'Results so far',
+      figures: [
+        ['16', 'ATT&CK techniques found by rule, each with its evidence'],
+        ['160', 'made-up sessions in the sample report, sorted and tagged from start to end'],
+        ['2 of 2', 'planted campaigns found in it, one by its file and one by its SSH key'],
+      ],
+      caption: 'What the sample report shows',
+      columns: ['Technique', 'Sessions'],
+      rows: [
+        ['Used a working login', '65 of 160'],
+        ['Asked what machine it is', '65 of 160'],
+        ['Guessed passwords', '41 of 160'],
+        ['Downloaded a program', '38 of 160'],
+        ['Added an SSH key', '27 of 160'],
+      ],
+      measured: [
+        'These counts come from logs I generated, so they show that the pipeline works, not how real attackers behave.',
+        'The cloud part is written in Terraform and checked in CI. Putting it online is the next step, and real numbers will replace these.',
+        'Tests also run every command over logs full of addresses, and fail if a live one gets out.',
+      ],
+    },
+    decisions: {
+      title: 'Decisions that mattered',
+      items: [
+        ['Rules before AI', 'A tag that names its evidence can be checked by anyone. A guess from a model can’t.'],
+        ['Attacks can’t go back out', 'The server’s network rules only allow what the honeypot needs, so it can’t be used against others.'],
+        ['No address leaves', 'Links and addresses are written so they can’t be clicked, and lookups happen offline.'],
+        ['Any writer is untrusted', 'If an AI model writes the summaries later, made-up ids or addresses get its text thrown away.'],
+      ],
+    },
+  },
 };
