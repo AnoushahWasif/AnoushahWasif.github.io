@@ -340,4 +340,70 @@ export const pages = {
       ],
     },
   },
+  'two-pots': {
+    description: 'A money app that splits one bank account into two clear balances. It works offline and keeps a phone and a laptop in sync.',
+    tech: ['React', 'TypeScript', 'Vite', 'zod', 'Java', 'Google Apps Script', 'Google Sheets', 'Vitest', 'GitHub Actions'],
+    more: [['The design', 'docs/ARCHITECTURE.md']],
+    demo: { off: 'The bank', on: 'Two Pots', caption: 'These numbers are made up. They’re the ones in the demo.' },
+    facts: [
+      ['Made for', 'Me and my family'],
+      ['Runs on', 'Phone, laptop and Android app'],
+      ['Data lives in', 'A Google Sheet I own'],
+      ['Web tests', '181'],
+    ],
+    problem: {
+      title: 'The problem',
+      text: [
+        'My bank account holds my own money and money I look after for my family. The bank shows one number for both.',
+        'So neither side knows what’s left. Three things make it harder:',
+      ],
+      points: [
+        ['Whose money is it?', 'After a few payments, nobody can say how much of the balance is mine.'],
+        ['Borrowing gets lost', 'Money moves from one side to the other “until payday”, and then everyone forgets.'],
+        ['Typing gets boring', 'If every payment has to be typed in, people stop using the app.'],
+      ],
+    },
+    how: {
+      title: 'How it works',
+      text: 'I paste a bank message or type a payment, and tap whose money it was. The app does the sums and keeps every device the same.',
+      alt: 'A payment or a bank SMS comes in. The app reads who and how much, I pick the pot, it is saved on the device even without internet, and it syncs to a Google Sheet I own when online. Matching with the real bank balance shows if anything is missing. The two pots always add up to the bank balance.',
+      steps: [
+        ['Read it', 'Paste one bank message or a whole chat of old ones. The app finds who, how much and when.'],
+        ['Pick a pot', 'A bank message doesn’t say whose money it was, so the app never guesses. I tap the pot.'],
+        ['Save it', 'The change shows at once and waits on the device if there’s no internet.'],
+        ['Sync', 'Changes go to the sheet when the phone is online. If one is sent twice, it only counts once.'],
+        ['Match with bank', 'I type the real balance, and the app shows if a payment is missing.'],
+        ['Look back', 'See what came in and went out between any two dates, for one pot or both.'],
+      ],
+    },
+    results: {
+      title: 'Results',
+      figures: [
+        ['181', 'web tests pass, on 27 December 2026'],
+        ['200', 'recent syncs the sheet remembers, so nothing is added twice after a lost reply'],
+        ['0', 'servers to run or pay for'],
+      ],
+      caption: 'What the tests cover',
+      columns: ['Part', 'Tests'],
+      rows: [
+        ['Money rules and reading messages', '118'],
+        ['Sync between devices', '33'],
+        ['Screens, from tap to saved entry', '30'],
+      ],
+      measured: [
+        'The sync tests run the real sheet script against a stand-in for Google Sheets. They cover two devices, changes made offline, the same change sent twice, and rows someone edited by hand.',
+        'The Android app has its own check: a test phone gets a text message, and the app has to notice it and open the right screen.',
+        'All names and amounts in the tests and the demo are made up.',
+      ],
+    },
+    decisions: {
+      title: 'Decisions that mattered',
+      items: [
+        ['A Google Sheet as the database', 'It’s free, and I can read, fix and download my data without the app. For one household, that’s enough.'],
+        ['The sums can’t drift', 'Money is counted in whole paisa, and a move between pots that doesn’t add up to zero is refused.'],
+        ['Old payments don’t change today', 'Adding a payment from last month goes into the history. Today’s balance stays what the bank says.'],
+        ['The app holds no secrets', 'The code is public and has no keys in it. Each device gets its key once, and one change locks out a lost phone.'],
+      ],
+    },
+  },
 };
