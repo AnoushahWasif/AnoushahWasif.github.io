@@ -9,7 +9,7 @@
 export const intro = {
   name: 'Anoushah Wasif',
   role: 'AI full stack engineer',
-  photo: 'anoushah.webp',
+  photo: 'anoushah-wasif.webp',
   headline: 'I build security tools for AI and software.',
   line: 'I make AI agents, web apps and cloud accounts harder to attack.',
   about: [
