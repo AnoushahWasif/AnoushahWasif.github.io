@@ -1480,4 +1480,74 @@ export const pages = {
       ],
     },
   },
+  'auth-system': {
+    description: 'Email and password sign-in for Node.js, with bcrypt hashing, short-lived tokens, rate limits and security headers.',
+    tech: ['Node.js', 'Express', 'JavaScript', 'bcrypt', 'JWT', 'Helmet', 'Winston', 'HTML', 'CSS'],
+    more: [['Security notes', 'SECURITY.md']],
+    demo: { off: 'Wrong email', on: 'Wrong password', caption: 'The message is the one from the code. The accounts are made up.' },
+    facts: [
+      ['Made for', 'Learning sign-in properly'],
+      ['Kind', 'A practice project'],
+      ['Server', 'Node.js and Express'],
+      ['Pages', 'Sign up, sign in, dashboard'],
+    ],
+    problem: {
+      title: 'The problem',
+      text: [
+        'Almost every app needs a sign-in, and it’s one of the easiest things to get wrong. I built one by hand to understand each part.',
+        'It’s built around three questions:',
+      ],
+      points: [
+        ['What if the data leaks?', 'Passwords must be useless to someone who steals them.'],
+        ['What if a token leaks?', 'A stolen sign-in should stop working soon.'],
+        ['What does an error give away?', 'The wrong message tells an attacker which emails have an account.'],
+      ],
+    },
+    how: {
+      title: 'How it works',
+      text: 'After a correct password, the server gives out two tokens. A short one opens pages for 15 minutes, and a long one gets a new short one.',
+      alt: 'A browser signs in. The server limits how often it can try, checks the form against strict rules, checks the password against a bcrypt hash, and gives out a short and a long token. The dashboard then opens for 15 minutes at a time.',
+      steps: [
+        ['Limit the tries', 'One address gets 100 requests in 15 minutes.'],
+        ['Check the form', 'The email must be valid, and the password needs 8 characters of four kinds.'],
+        ['Check the password', 'Only a bcrypt hash is stored. It’s slow on purpose, so guessing takes long.'],
+        ['Give two tokens', 'The short one lasts 15 minutes and the long one 7 days. Each has its own secret.'],
+        ['Guard the page', 'Security headers limit what the browser may load, and only one site may call the API.'],
+        ['Keep a record', 'Sign-ins, failed tries and bad tokens are written to a log.'],
+      ],
+    },
+    results: {
+      title: 'What’s in it',
+      figures: [
+        ['15 min', 'until the short token stops working'],
+        ['12', 'is the bcrypt cost: 4,096 rounds for each password'],
+        ['10 KB', 'is the largest request the server accepts'],
+      ],
+      heading: 'Good to know',
+      link: ['How to run it', 'run-it'],
+      caption: 'The API',
+      columns: ['Request', 'Needs'],
+      rows: [
+        ['Register', 'Nothing'],
+        ['Sign in', 'Nothing'],
+        ['New short token', 'The long token'],
+        ['Sign out', 'Nothing'],
+        ['Dashboard', 'The short token'],
+      ],
+      measured: [
+        'This is a practice project. Accounts are kept in memory, so they’re gone when the server restarts.',
+        'For a real app I’d add a database, tokens that can be cancelled, a stricter limit on sign-in and automated tests. The README explains each one.',
+        'My Secure FastAPI Template is the next step from here, with sign-in tokens checked on every route and tests for it.',
+      ],
+    },
+    decisions: {
+      title: 'Decisions that mattered',
+      items: [
+        ['One message for both', 'A wrong email and a wrong password get the same answer.'],
+        ['Two tokens, two secrets', 'Someone who learns one secret still can’t make the other kind of token.'],
+        ['A cookie scripts can’t read', 'The long token is out of reach for code that runs in the page.'],
+        ['Write down what’s missing', 'The README lists what it would need before real use, with the fix for each.'],
+      ],
+    },
+  },
 };
