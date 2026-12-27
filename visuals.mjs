@@ -677,8 +677,36 @@ const vidcutFlow = pipeline({
   footLines: ['No render before', 'you’ve checked'],
 });
 
-export const demos = { 'agent-firewall': firewallDemo, threatlens: threatlensDemo, 'access-review': accessReviewDemo, 'mcp-security-scanner': scannerDemo, 'islamabad-open-world': islamabadDemo, 'two-pots': twoPotsDemo, 'vuln-triage': vulnTriageDemo, 'aws-misconfig-auditor': awsAuditorDemo, 'prompt-injection-guard': promptGuardDemo, 'phishing-url-detector': phishingDemo, 'network-intrusion-detection': intrusionDemo, 'log-anomaly-detection': logAnomalyDemo, 'dns-server-python': dnsServerDemo, 'home-security-lab': homeLabDemo, 'secure-fastapi-template': secureApiDemo, 'fraud-detection-pipeline': fraudDemo, 'customer-churn-prediction': churnDemo, 'demand-forecasting': demandDemo, 'review-sentiment-insights': sentimentDemo, 'nba-match-predictor': nbaDemo, 'video-auto-editor': vidcutDemo };
-export const flows = { 'agent-firewall': firewallFlow, threatlens: threatlensFlow, 'access-review': accessReviewFlow, 'mcp-security-scanner': scannerFlow, 'islamabad-open-world': islamabadFlow, 'two-pots': twoPotsFlow, 'vuln-triage': vulnTriageFlow, 'aws-misconfig-auditor': awsAuditorFlow, 'prompt-injection-guard': promptGuardFlow, 'phishing-url-detector': phishingFlow, 'network-intrusion-detection': intrusionFlow, 'log-anomaly-detection': logAnomalyFlow, 'dns-server-python': dnsServerFlow, 'home-security-lab': homeLabFlow, 'secure-fastapi-template': secureApiFlow, 'fraud-detection-pipeline': fraudFlow, 'customer-churn-prediction': churnFlow, 'demand-forecasting': demandFlow, 'review-sentiment-insights': sentimentFlow, 'nba-match-predictor': nbaFlow, 'video-auto-editor': vidcutFlow };
+// The README's quick-start description, and the kind of report it gets back.
+function textPrintDemo() {
+  const checks = ['Closed all around', 'One single part', 'Flat on the bed', 'Fits the printer'];
+  const off = `
+    ${text(28, 50, 'What you type', 'soft')}${box(28, 66, 584, 116)}${text(50, 114, '“An open box 40 x 30 x 15 mm', 'bold')}${text(50, 150, 'with 2 mm walls”', 'bold')}
+    ${text(28, 232, 'What a printer needs', 'soft')}${box(28, 248, 584, 72)}${text(50, 292, 'A 3D file with no holes or loose parts')}
+    ${text(28, 370, 'Words on one side, a real object on the other.', 'bold')}`;
+  const edge = (points, look) => `<path d="${points}" class="${look}"/>`;
+  const on = `
+    ${text(28, 50, 'The part, and what was checked', 'soft')}${box(28, 66, 250, 254)}
+    ${edge('M58 170 L153 122 L248 170 L153 218 Z', 'panel lit')}${edge('M76 170 L153 131 L230 170 L153 209 Z', 'tint-good lit')}${edge('M58 170 L153 218 L153 274 L58 226 Z', 'panel lit')}${edge('M248 170 L153 218 L153 274 L248 226 Z', 'panel lit')}
+    ${checks.map((name, i) => box(294, 66 + i * 65, 318, 56, 'tint-good box-good') + text(314, 101 + i * 65, name, 'bold good')).join('')}
+    ${text(28, 370, 'Then a person looks at it before printing.', 'bold good')}`;
+  return `<svg viewBox="0 0 640 402" class="visual" role="img" aria-label="A sentence describes an open box, 40 by 30 by 15 millimetres. The tool turns it into a 3D part and checks that it is closed, one single part, flat on the bed and fits the printer.">
+    <g class="scene-off">${off}</g><g class="scene-on">${on}</g>
+  </svg>`;
+}
+
+const textPrintFlow = pipeline({
+  title: 'Text to Print',
+  from: ['Words', 'you type'],
+  steps: [['Write code', 'Local AI'], ['Check the code', 'No file access'], ['Build it', 'In a sandbox'], ['Check the part', 'Seven checks']],
+  to: ['3D file', 'and report'],
+  side: { at: 1, name: 'What it may not do', note: 'Read files, or run for too long', short: ['Not allowed', 'Reading files'] },
+  foot: 'The AI’s code is treated as if an attacker wrote it',
+  footLines: ['The AI’s code', 'isn’t trusted'],
+});
+
+export const demos = { 'agent-firewall': firewallDemo, threatlens: threatlensDemo, 'access-review': accessReviewDemo, 'mcp-security-scanner': scannerDemo, 'islamabad-open-world': islamabadDemo, 'two-pots': twoPotsDemo, 'vuln-triage': vulnTriageDemo, 'aws-misconfig-auditor': awsAuditorDemo, 'prompt-injection-guard': promptGuardDemo, 'phishing-url-detector': phishingDemo, 'network-intrusion-detection': intrusionDemo, 'log-anomaly-detection': logAnomalyDemo, 'dns-server-python': dnsServerDemo, 'home-security-lab': homeLabDemo, 'secure-fastapi-template': secureApiDemo, 'fraud-detection-pipeline': fraudDemo, 'customer-churn-prediction': churnDemo, 'demand-forecasting': demandDemo, 'review-sentiment-insights': sentimentDemo, 'nba-match-predictor': nbaDemo, 'video-auto-editor': vidcutDemo, 'text-to-print': textPrintDemo };
+export const flows = { 'agent-firewall': firewallFlow, threatlens: threatlensFlow, 'access-review': accessReviewFlow, 'mcp-security-scanner': scannerFlow, 'islamabad-open-world': islamabadFlow, 'two-pots': twoPotsFlow, 'vuln-triage': vulnTriageFlow, 'aws-misconfig-auditor': awsAuditorFlow, 'prompt-injection-guard': promptGuardFlow, 'phishing-url-detector': phishingFlow, 'network-intrusion-detection': intrusionFlow, 'log-anomaly-detection': logAnomalyFlow, 'dns-server-python': dnsServerFlow, 'home-security-lab': homeLabFlow, 'secure-fastapi-template': secureApiFlow, 'fraud-detection-pipeline': fraudFlow, 'customer-churn-prediction': churnFlow, 'demand-forecasting': demandFlow, 'review-sentiment-insights': sentimentFlow, 'nba-match-predictor': nbaFlow, 'video-auto-editor': vidcutFlow, 'text-to-print': textPrintFlow };
 
 const wide = {
   'agent-firewall': () => `

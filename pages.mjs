@@ -1415,4 +1415,69 @@ export const pages = {
       ],
     },
   },
+  'text-to-print': {
+    description: 'Describe an object and a local AI model writes a 3D model of it, rendered in a sandbox and put through seven printability checks.',
+    tech: ['Python', 'OpenSCAD', 'Ollama', 'trimesh', 'NumPy', 'SciPy', 'uv', 'pytest', 'GitHub Actions', 'Gitleaks'],
+    more: [['The design', 'docs/ARCHITECTURE.md']],
+    demo: { off: 'The words', on: 'The part', caption: 'A drawing of how it works, with four of the seven checks. The description is from the README.' },
+    facts: [
+      ['Made for', 'People with a 3D printer'],
+      ['Runs on', 'Your own computer'],
+      ['Checks', '7 for every part'],
+      ['Automated tests', '256'],
+    ],
+    problem: {
+      title: 'The problem',
+      text: [
+        'A 3D printer needs an exact model, and drawing one takes practice. An AI model can write one from a sentence, but that brings new questions.',
+        'This project asks how far a small local model gets:',
+      ],
+      points: [
+        ['Will it print?', 'A part can look fine on screen and still have a hole, a loose piece or walls that are too thin.'],
+        ['Is the code safe?', 'The model writes a program, and that program could read files on the computer.'],
+        ['How often does it work?', 'One nice example proves little. It needs a fair test.'],
+      ],
+    },
+    how: {
+      title: 'How it works',
+      text: 'A local AI model writes a small program that describes the object. The tool checks it, builds the part, tests if it can be printed and writes a report.',
+      alt: 'A description in words goes in. A local AI model writes code, the code is checked and may not touch files, the part is built in a sandbox, and seven checks test it. Problems go back to the AI for up to three more tries. The result is a 3D file and a report.',
+      steps: [
+        ['Describe it', 'One sentence with the sizes you want.'],
+        ['The AI writes code', 'It uses OpenSCAD, a language for 3D shapes. Everything stays on the computer.'],
+        ['Check the code', 'Anything that reads files or could run for too long is refused before it starts.'],
+        ['Build in a sandbox', 'It runs in an empty folder, with limits on time, memory and file size.'],
+        ['Check the part', 'Seven checks: closed, one part, flat, fits, overhangs, wall thickness and more.'],
+        ['Change a size', 'You can set a new width later without asking the AI again.'],
+      ],
+    },
+    results: {
+      title: 'Results',
+      figures: [
+        ['7 of 18', 'test parts passed all seven checks, each on the first answer'],
+        ['17 of 18', 'gave a shape that could be built'],
+        ['144 s', 'for a typical part, on a laptop without a graphics card'],
+      ],
+      caption: 'Choosing the AI model, on 12 other parts',
+      columns: ['Model', 'Passed', 'Time'],
+      rows: [
+        ['qwen2.5-coder 7b, in use', '6 of 12', '204 s'],
+        ['qwen2.5-coder 3b', '4 of 12', '84 s'],
+      ],
+      measured: [
+        'I wrote all 30 descriptions before running any model. 12 were for choosing, and 18 were held back and scored once.',
+        'Passing means that a part can be printed. It doesn’t mean it’s the part you asked for: one name sign passed with no letters on it. So a person looks before printing.',
+        'The parts were checked on the computer, not printed. Sending problems back to these small models rarely helped, which was worth knowing.',
+      ],
+    },
+    decisions: {
+      title: 'Decisions that mattered',
+      items: [
+        ['Two walls, not one', 'The code is checked first and boxed in after. I tested each one with the other switched off.'],
+        ['Test the checks too', 'I made parts with one known fault each, such as a missing triangle, to see that it’s caught.'],
+        ['Write the test first', 'The descriptions were saved in git before any model ran, so I couldn’t pick easy ones.'],
+        ['Say what went wrong', 'A sealed box was first reported as “a floating part”. Now the report names the real fault.'],
+      ],
+    },
+  },
 };
