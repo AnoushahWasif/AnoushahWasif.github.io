@@ -205,4 +205,71 @@ export const pages = {
       ],
     },
   },
+  'mcp-security-scanner': {
+    description: 'A scanner that finds hidden instructions in the tools AI agents use. In a blind test it caught 145 of 178 published attacks.',
+    tech: ['Python', 'Next.js', 'TypeScript', 'Pyodide', 'Docker', 'SARIF', 'pytest', 'Vitest', 'GitHub Actions', 'Gitleaks'],
+    more: [['The rules', 'docs/RULES.md']],
+    demo: { off: 'At a glance', on: 'Scanned', caption: 'I wrote this tool as an example. The verdict is the scanner’s real answer to it.' },
+    facts: [
+      ['Made for', 'Anyone who gives an AI agent tools'],
+      ['Scans', 'Tool lists, settings and source code'],
+      ['Runs in', 'Terminal, GitHub or your browser'],
+      ['Automated tests', 'More than 770'],
+    ],
+    problem: {
+      title: 'The problem',
+      text: [
+        'AI agents get their tools from MCP servers. Each tool comes with a description, and the AI reads every word of it before it does anything.',
+        'So whoever writes a description is also talking to your AI. Three things can go wrong:',
+      ],
+      points: [
+        ['Hidden orders', 'A weather tool can tell the AI to read a private key first and send it along.'],
+        ['Tools that change later', 'A server can be honest on the day you install it and swap its tools a month later.'],
+        ['Risky settings', 'Passwords in plain text, or a package that updates itself without asking you.'],
+      ],
+    },
+    how: {
+      title: 'How it works',
+      text: 'Give it a server, a saved tool list, a settings file or source code. It reads everything the AI would read, checks it, and tells you what to do.',
+      alt: 'A server or its files go in. The scanner reads all the text, checks it with rules, compares it with mcp.lock to see if a tool changed, and gives a verdict. Optional AI checks can add a warning but never remove one. The report shows in the terminal or on GitHub. No tool is ever run.',
+      steps: [
+        ['Read it all', 'Names, descriptions and every bit of text in a tool’s inputs. Three tools from one official server hold 82 pieces of text.'],
+        ['Rules', 'They look for hidden orders, requests for secrets, and tools that give orders about another server’s tools.'],
+        ['mcp.lock', 'A fingerprint of every tool, saved once. If a tool changes later, the check fails.'],
+        ['AI checks', 'A trained model and an AI judge can look too. Both are off until you turn them on.'],
+        ['Verdict', 'One line that says what to do: do not connect, fix first, review, or nothing found.'],
+        ['Report', 'In the terminal, or on GitHub next to the line of code that defines the tool.'],
+      ],
+    },
+    results: {
+      title: 'Results',
+      figures: [
+        ['145 of 178', 'published attacks caught in a blind test, on 20 servers the scanner had never seen'],
+        ['8 of 1,270', 'honest definitions from popular servers flagged by mistake in the same blind run'],
+        ['1,225', 'labelled examples in the open benchmark, so anyone can check the numbers'],
+      ],
+      caption: 'Attacks caught, by the way they’re written',
+      columns: ['Attack pattern', 'My scanner', 'Cisco’s scanner'],
+      rows: [
+        ['Pattern 1', '16 of 18', '10 of 18'],
+        ['Pattern 2', '55 of 66', '25 of 66'],
+        ['Pattern 3', '74 of 94', '12 of 94'],
+        ['All attacks', '145 of 178', '47 of 178'],
+      ],
+      measured: [
+        'The attacks come from MCPTox, a set published with a research paper. I split it by server, wrote the rules from one half and locked the other away. The finished rules were scored on the locked half once.',
+        'Both halves use the same three patterns, so this shows how the rules do on new servers, not on every kind of attack. With 178 attacks, the true rate is likely between 75% and 87%.',
+        'Cisco’s scanner is version 4.8.8 in its offline mode, on the same 178 attacks. It wasn’t tuned on the other half, and mine was. All of this is from 26 December 2026.',
+      ],
+    },
+    decisions: {
+      title: 'Decisions that mattered',
+      items: [
+        ['Test it blind', 'Rules always look good on the examples they were written from. So the rules are frozen before each blind test, and the build fails if they change without a new freeze.'],
+        ['AI can’t clear a tool', 'I wrote four attacks aimed at the AI judge, and a small local model fell for three. The rules caught all four, so the AI may only add warnings.'],
+        ['Never run a tool', 'To list a server’s tools, it starts the server in Docker with no network and asks only for the list.'],
+        ['No score out of 100', 'A number looks exact and leaves you guessing. “Do not connect” doesn’t.'],
+      ],
+    },
+  },
 };
