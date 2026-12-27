@@ -1146,4 +1146,70 @@ export const pages = {
       ],
     },
   },
+  'demand-forecasting': {
+    description: 'Forecasts daily sales of 100 products two weeks ahead. Beat the baseline on all 8 forecast dates of the final 8 weeks.',
+    tech: ['Python', 'pandas', 'LightGBM', 'statsmodels', 'matplotlib', 'uv', 'pytest', 'GitHub Actions', 'Gitleaks'],
+    more: [['All the results', 'docs/RESULTS.md']],
+    demo: { off: 'Whole shop', on: 'Each product', caption: 'From the final test on 8 weeks nobody had looked at. A lower number is better.' },
+    facts: [
+      ['Made for', 'Deciding what to restock'],
+      ['Data', 'Two years of real sales'],
+      ['Forecasts', '100 products, 14 days ahead'],
+      ['Automated tests', 'More than 170'],
+    ],
+    problem: {
+      title: 'The problem',
+      text: [
+        'A shop has to order stock before it knows what will sell. Too much ties up money, and too little loses sales.',
+        'A forecast can look great on paper and still be wrong:',
+      ],
+      points: [
+        ['One lucky test', 'On one date the wrong method looked best. Over 26 dates it clearly wasn’t.'],
+        ['Low error, bad advice', 'The method with the lowest error forecast only half of what was sold.'],
+        ['Peeking at the future', 'It’s easy to let later sales slip into training without noticing.'],
+      ],
+    },
+    how: {
+      title: 'How it works',
+      text: 'It cleans two years of sales, then plays through 26 past dates as if each one were today. The best model makes the real forecast.',
+      alt: 'Two years of sales go in. The project cleans them and matches returns to sales, hides the future at 26 test dates, compares each model with simple baselines, and tests the chosen one once on the last 8 weeks. The result is a forecast for 14 days, each with a range.',
+      steps: [
+        ['Clean the sales', 'Returns are matched to the sale they cancel. Fees and double entries are taken out and counted.'],
+        ['Know when it’s closed', 'Days the shop was shut are left out, so they don’t look like days with no demand.'],
+        ['Replay the past', 'At each of 26 dates, a model only gets the data from before that date.'],
+        ['Compare fairly', 'Every model has to beat simple ones, such as the average of the last 4 same weekdays.'],
+        ['Add a range', 'Each forecast has a low and a high value that should hold 80% of the time.'],
+        ['Test once', 'The last 8 weeks were scored one time. The tool refuses to do it again.'],
+      ],
+    },
+    results: {
+      title: 'Results',
+      figures: [
+        ['8 of 8', 'forecast dates where it beat the simple average, per product'],
+        ['12%', 'less error than the simple average, per product'],
+        ['81%', 'of days fell inside the 80% range'],
+      ],
+      caption: 'Error in the final test',
+      columns: ['Method', 'Each product', 'Whole shop'],
+      rows: [
+        ['LightGBM, in use', '0.79', '0.24'],
+        ['Exponential smoothing', '0.83', '0.22'],
+        ['Average of 4 weeks', '0.90', '0.24'],
+      ],
+      measured: [
+        'The number is the total error divided by the units sold (wMAPE). One product on one day is hard to guess, so 0.79 is high. Added up over a week or two it gets much smaller.',
+        'The final test is 15 October to 9 December 2011, the weeks before Christmas. With only one earlier Christmas to learn from, the forecast ran about 30% low as sales climbed.',
+        'The sales are real, from a UK gift wholesaler, shared by UCI.',
+      ],
+    },
+    decisions: {
+      title: 'Decisions that mattered',
+      items: [
+        ['Always show the lean', 'Next to the error, each result says if it forecasts too much or too little.'],
+        ['Drop the clever feature', '“Weeks to Christmas” looked important, but it had only memorised last year. Dropping it cost nothing.'],
+        ['Test for peeking', 'A test multiplies all later sales by 1,000. If a forecast changes, the model has seen the future.'],
+        ['Say when it’s a tie', 'For the whole shop no method clearly wins, so the page says so.'],
+      ],
+    },
+  },
 };
