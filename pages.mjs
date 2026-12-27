@@ -943,4 +943,71 @@ export const pages = {
       ],
     },
   },
+  'secure-fastapi-template': {
+    description: 'A ready-to-use Python API template whose build fails on a leaked secret, a vulnerable dependency, risky code or an unsafe container.',
+    tech: ['Python', 'FastAPI', 'Pydantic', 'Docker', 'Terraform', 'AWS Lambda', 'DynamoDB', 'Cognito', 'GitHub Actions', 'Semgrep', 'Trivy', 'OWASP ZAP'],
+    more: [['Threat model', 'docs/THREAT_MODEL.md']],
+    demo: { off: 'Alice asks', on: 'Bob asks', caption: 'From the example in the README. Each person only ever sees their own notes.' },
+    facts: [
+      ['Made for', 'Starting a new Python API'],
+      ['Runs on', 'Docker, or AWS Lambda'],
+      ['Build time', 'About 2 minutes'],
+      ['Automated tests', '227, plus 17 for Terraform'],
+    ],
+    problem: {
+      title: 'The problem',
+      text: [
+        'Security checks are easy to plan and easy to postpone. By the time someone adds them, there’s a lot of code to fix.',
+        'New projects usually start without three things:',
+      ],
+      points: [
+        ['Checks that stop you', 'A scanner nobody has to listen to changes nothing. It has to fail the build.'],
+        ['Safe defaults', 'Who can see which data, what goes in the logs, what an error says. Each one is easy to get wrong.'],
+        ['Proof', 'A checklist says a control exists. A test shows that it still works.'],
+      ],
+    },
+    how: {
+      title: 'How it works',
+      text: 'It’s a GitHub template. You press “Use this template” and get a small working API, with every check already running on each change.',
+      alt: 'A change to the code goes through four checks: tests, scans of the code for secrets and bugs, a scan of the container image for known holes, and an attack scan with OWASP ZAP. One finding in any step stops the change. Otherwise it is ready to merge.',
+      steps: [
+        ['Check who’s asking', 'Sign-in tokens are checked for issuer, audience and expiry, with one allowed signing method.'],
+        ['Check what they may do', 'Every route needs a permission. A test fails if someone adds a route without one.'],
+        ['Keep data apart', 'Every query is tied to the signed-in user, so one person can’t reach another’s notes.'],
+        ['Say little in errors', 'An error gives a request number and nothing else. Logs only write fields on a list.'],
+        ['Scan everything', 'Secrets, code, packages, the container and the cloud setup each have their own scanner.'],
+        ['Deploy without keys', 'GitHub gets short-lived access to AWS, only from the main branch and only after a person says yes.'],
+      ],
+    },
+    results: {
+      title: 'Results',
+      figures: [
+        ['20', 'things found when the scanners first ran on my own code, all fixed or explained'],
+        ['100%', 'of the app’s lines are covered by its 227 tests'],
+        ['8', 'CSSLP domains mapped, with where each control is enforced'],
+      ],
+      caption: 'What the first scans found',
+      columns: ['Scanner', 'Looks at', 'Found'],
+      rows: [
+        ['Trivy', 'Container, cloud', '10'],
+        ['Semgrep', 'Code', '8'],
+        ['Gitleaks', 'Secrets', '1'],
+        ['OWASP ZAP', 'Running API', '1'],
+      ],
+      measured: [
+        'Most of the 10 from Trivy were known holes in the base image that already had fixes. The one from Gitleaks was a fake secret in a test. What I accepted has a written reason.',
+        'The AWS part is tested with Terraform against a pretend AWS, so it costs nothing to try. It hasn’t been put in a real account yet.',
+        'I also switched some of the protections off on purpose, and a test failed each time.',
+      ],
+    },
+    decisions: {
+      title: 'Decisions that mattered',
+      items: [
+        ['404, not “not allowed”', 'Someone else’s note looks the same as one that doesn’t exist, so nobody can go looking for ids.'],
+        ['Exceptions run out', 'An ignored image or cloud finding needs an end date. After it, the build fails again.'],
+        ['A small app on purpose', 'It’s only a notes API. The point is what’s around it, so it’s easy to replace.'],
+        ['Check the checker', 'One scan stayed green while it only saw “not allowed” pages. Now it fails if it can’t sign in.'],
+      ],
+    },
+  },
 };

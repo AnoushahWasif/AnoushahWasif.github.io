@@ -1,0 +1,156 @@
+<!doctype html>
+<!-- Written by build.mjs from data.mjs and pages.mjs. Change those, not this file. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'" />
+    <title>Secure FastAPI Template, Anoushah Wasif</title>
+    <meta name="description" content="A ready-to-use Python API template whose build fails on a leaked secret, a vulnerable dependency, risky code or an unsafe container." />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:title" content="Secure FastAPI Template, Anoushah Wasif" />
+    <meta property="og:description" content="A ready-to-use Python API template whose build fails on a leaked secret, a vulnerable dependency, risky code or an unsafe container." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://anoushahwasif.github.io/projects/secure-fastapi-template.html" />
+    <meta property="og:image" content="https://anoushahwasif.github.io/img/share.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://anoushahwasif.github.io/projects/secure-fastapi-template.html" />
+    <link rel="icon" href="../img/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../styles.css" />
+    <script src="../theme.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the project</a>
+    <header class="wrap">
+      <div class="top">
+        <a class="name" href="../#top" id="top">Anoushah Wasif</a>
+        <nav aria-label="Main">
+          <a href="../#projects">Projects</a>
+          <a href="../#work">Work</a>
+          <a href="../#skills">Skills</a>
+          <a href="../#education">Education</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="theme" type="button" hidden></button>
+      </div>
+      <div class="hero">
+        <div>
+          <p class="back"><a href="../#projects">All projects</a></p>
+          <h1>Secure FastAPI Template</h1>
+          <p>A ready-to-use Python API whose build fails on a leaked secret, a vulnerable dependency, risky code or an unsafe container.</p>
+          <p class="actions">
+            <a class="main" href="https://github.com/AnoushahWasif/secure-fastapi-template">See the code</a>
+            <a href="https://github.com/AnoushahWasif/secure-fastapi-template/blob/main/docs/THREAT_MODEL.md">Threat model</a>
+          </p>
+        </div>
+        <div class="demo">
+          <fieldset>
+            <legend class="hidden">Secure FastAPI Template</legend>
+            <label><input type="radio" name="demo" value="off" /> Alice asks</label>
+            <label><input type="radio" name="demo" value="on" checked /> Bob asks</label>
+          </fieldset>
+          <svg viewBox="0 0 640 412" class="visual" role="img" aria-label="Alice asks for her own note and gets it. Bob asks for the same address and gets a 404 that says the note doesn’t exist.">
+    <text x="28" y="50" class="soft">The same request</text><rect x="28" y="66" width="584" height="84" rx="12" class="panel"/><text x="50" y="116" class="mono">GET /v1/notes/018bcfe5…</text>
+    <g class="scene-off">
+    <text x="28" y="196" class="soft">What Alice gets</text><rect x="28" y="212" width="584" height="118" rx="12" class="tint-good box-good"/>
+    <text x="50" y="256" class="bold good">Her note</text><text x="590" y="256" class="end mono bold good">200</text><text x="50" y="300" class="mono">&quot;title&quot;: &quot;hello&quot;</text>
+    <text x="28" y="380" class="bold">It’s her note, so she can read it.</text></g><g class="scene-on">
+    <text x="28" y="196" class="soft">What Bob gets</text><rect x="28" y="212" width="584" height="118" rx="12" class="tint-bad box-bad"/>
+    <text x="50" y="256" class="bold bad">Nothing</text><text x="590" y="256" class="end mono bold bad">404</text><text x="50" y="300" class="mono">&quot;title&quot;: &quot;The note doesn’t exist&quot;</text>
+    <text x="28" y="380" class="bold good">He can’t even tell that the note is there.</text></g>
+  </svg>
+          <p>From the example in the README. Each person only ever sees their own notes.</p>
+        </div>
+      </div>
+      <dl class="facts">
+        <div><dt>Made for</dt><dd>Starting a new Python API</dd></div>
+<div><dt>Runs on</dt><dd>Docker, or AWS Lambda</dd></div>
+<div><dt>Build time</dt><dd>About 2 minutes</dd></div>
+<div><dt>Automated tests</dt><dd>227, plus 17 for Terraform</dd></div>
+      </dl>
+    </header>
+
+    <main class="wrap" id="main">
+      <section aria-labelledby="problem">
+        <h2 id="problem">The problem</h2>
+        <div class="prose"><p>Security checks are easy to plan and easy to postpone. By the time someone adds them, there’s a lot of code to fix.</p>
+<p>New projects usually start without three things:</p></div>
+        <ul class="points three">
+          <li><h3>Checks that stop you</h3><p>A scanner nobody has to listen to changes nothing. It has to fail the build.</p></li>
+<li><h3>Safe defaults</h3><p>Who can see which data, what goes in the logs, what an error says. Each one is easy to get wrong.</p></li>
+<li><h3>Proof</h3><p>A checklist says a control exists. A test shows that it still works.</p></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="how">
+        <h2 id="how">How it works</h2>
+        <div class="prose"><p>It’s a GitHub template. You press “Use this template” and get a small working API, with every check already running on each change.</p></div>
+        <div class="flow"><svg viewBox="0 0 1144 420" class="visual across" role="img" aria-label="A change to the code goes through four checks: tests, scans of the code for secrets and bugs, a scan of the container image for known holes, and an attack scan with OWASP ZAP. One finding in any step stops the change. Otherwise it is ready to merge."><rect x="196" y="28" width="752" height="364" rx="18" class="panel"/><text x="220" y="66" class="bold good">Secure Template</text><rect x="24" y="92" width="116" height="84" rx="12" class="panel lit"/><text x="82" y="128" class="mid bold">A change</text><text x="82" y="156" class="mid soft note">to the code</text><rect x="1004" y="92" width="116" height="84" rx="12" class="panel lit"/><text x="1062" y="128" class="mid bold">Ready</text><text x="1062" y="156" class="mid soft note">to merge</text><rect x="220" y="92" width="164" height="84" rx="12" class="gate"/><text x="302" y="128" class="mid bold">Test it</text><text x="302" y="156" class="mid soft note">227 tests</text><rect x="400" y="92" width="164" height="84" rx="12" class="gate"/><text x="482" y="128" class="mid bold">Scan the code</text><text x="482" y="156" class="mid soft note">Secrets, bugs</text><path d="M384 134L400 134" class="wire"/><rect x="580" y="92" width="164" height="84" rx="12" class="gate"/><text x="662" y="128" class="mid bold">Scan the image</text><text x="662" y="156" class="mid soft note">Known holes</text><path d="M564 134L580 134" class="wire"/><rect x="760" y="92" width="164" height="84" rx="12" class="gate"/><text x="842" y="128" class="mid bold">Attack it</text><text x="842" y="156" class="mid soft note">With OWASP ZAP</text><path d="M744 134L760 134" class="wire"/><path d="M140 134L218 134" class="wire"/><path d="M210 127L218 134L210 141" class="wire"/><path d="M924 134L1002 134" class="wire"/><path d="M994 127L1002 134L994 141" class="wire"/><rect x="400" y="226" width="344" height="84" rx="12" class="panel lit"/><text x="572" y="262" class="mid bold">Locked-down container</text><text x="572" y="290" class="mid soft note">Not root, nothing can be changed</text><path d="M662 226L662 178" class="wire"/><path d="M669 186L662 178L655 186" class="wire"/><path d="M220 334L924 334" class="wire thin"/><text x="572" y="370" class="mid soft">One finding in any step stops the change</text></svg><svg viewBox="0 0 400 774" class="visual down" role="img" aria-label="A change to the code goes through four checks: tests, scans of the code for secrets and bugs, a scan of the container image for known holes, and an attack scan with OWASP ZAP. One finding in any step stops the change. Otherwise it is ready to merge."><rect x="20" y="20" width="360" height="62" rx="12" class="panel lit"/><text x="200" y="58" class="mid bold">A change to the code</text><rect x="8" y="124" width="384" height="526" rx="18" class="panel"/><text x="376" y="160" class="end bold good">Secure Template</text><rect x="24" y="180" width="172" height="84" rx="12" class="gate"/><text x="110" y="216" class="mid bold">Test it</text><text x="110" y="244" class="mid soft note">227 tests</text><rect x="24" y="282" width="172" height="84" rx="12" class="gate"/><text x="110" y="318" class="mid bold">Scan the code</text><text x="110" y="346" class="mid soft note">Secrets, bugs</text><path d="M110 264L110 282" class="wire"/><rect x="24" y="384" width="172" height="84" rx="12" class="gate"/><text x="110" y="420" class="mid bold">Scan the image</text><text x="110" y="448" class="mid soft note">Known holes</text><path d="M110 366L110 384" class="wire"/><rect x="24" y="486" width="172" height="84" rx="12" class="gate"/><text x="110" y="522" class="mid bold">Attack it</text><text x="110" y="550" class="mid soft note">With OWASP ZAP</text><path d="M110 468L110 486" class="wire"/><path d="M110 82L110 178" class="wire"/><path d="M103 170L110 178L117 170" class="wire"/><path d="M110 570L110 690" class="wire"/><path d="M103 682L110 690L117 682" class="wire"/><rect x="216" y="384" width="160" height="84" rx="12" class="panel lit"/><text x="296" y="420" class="mid bold">Container</text><text x="296" y="448" class="mid soft note">Not root</text><path d="M216 426L198 426" class="wire"/><path d="M206 433L198 426L206 419" class="wire"/><text x="256" y="606" class="mid soft">One finding</text><text x="256" y="632" class="mid soft">stops it</text><rect x="20" y="692" width="360" height="62" rx="12" class="panel lit"/><text x="200" y="730" class="mid bold">Ready to merge</text></svg></div>
+        <ol class="points three">
+          <li><h3>Check who’s asking</h3><p>Sign-in tokens are checked for issuer, audience and expiry, with one allowed signing method.</p></li>
+<li><h3>Check what they may do</h3><p>Every route needs a permission. A test fails if someone adds a route without one.</p></li>
+<li><h3>Keep data apart</h3><p>Every query is tied to the signed-in user, so one person can’t reach another’s notes.</p></li>
+<li><h3>Say little in errors</h3><p>An error gives a request number and nothing else. Logs only write fields on a list.</p></li>
+<li><h3>Scan everything</h3><p>Secrets, code, packages, the container and the cloud setup each have their own scanner.</p></li>
+<li><h3>Deploy without keys</h3><p>GitHub gets short-lived access to AWS, only from the main branch and only after a person says yes.</p></li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="results">
+        <h2 id="results">Results</h2>
+        <ul class="figures">
+          <li><strong>20</strong> <span>things found when the scanners first ran on my own code, all fixed or explained</span></li>
+<li><strong>100%</strong> <span>of the app’s lines are covered by its 227 tests</span></li>
+<li><strong>8</strong> <span>CSSLP domains mapped, with where each control is enforced</span></li>
+        </ul>
+        <div class="measured">
+          <table>
+            <caption>What the first scans found</caption>
+            <thead><tr><th scope="col">Scanner</th><th scope="col">Looks at</th><th scope="col">Found</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Trivy</th><td>Container, cloud</td><td>10</td></tr>
+<tr><th scope="row">Semgrep</th><td>Code</td><td>8</td></tr>
+<tr><th scope="row">Gitleaks</th><td>Secrets</td><td>1</td></tr>
+<tr><th scope="row">OWASP ZAP</th><td>Running API</td><td>1</td></tr>
+            </tbody>
+          </table>
+          <div>
+            <h3>What was measured</h3>
+            <p>Most of the 10 from Trivy were known holes in the base image that already had fixes. The one from Gitleaks was a fake secret in a test. What I accepted has a written reason.</p>
+<p>The AWS part is tested with Terraform against a pretend AWS, so it costs nothing to try. It hasn’t been put in a real account yet.</p>
+<p>I also switched some of the protections off on purpose, and a test failed each time.</p>
+            <p><a href="https://github.com/AnoushahWasif/secure-fastapi-template#results">All results and how to run them</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="decisions">
+        <h2 id="decisions">Decisions that mattered</h2>
+        <ul class="points">
+          <li><h3>404, not “not allowed”</h3><p>Someone else’s note looks the same as one that doesn’t exist, so nobody can go looking for ids.</p></li>
+<li><h3>Exceptions run out</h3><p>An ignored image or cloud finding needs an end date. After it, the build fails again.</p></li>
+<li><h3>A small app on purpose</h3><p>It’s only a notes API. The point is what’s around it, so it’s easy to replace.</p></li>
+<li><h3>Check the checker</h3><p>One scan stayed green while it only saw “not allowed” pages. Now it fails if it can’t sign in.</p></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="built">
+        <h2 id="built">Built with</h2>
+        <ul class="tech" aria-label="Built with"><li>Python</li><li>FastAPI</li><li>Pydantic</li><li>Docker</li><li>Terraform</li><li>AWS Lambda</li><li>DynamoDB</li><li>Cognito</li><li>GitHub Actions</li><li>Semgrep</li><li>Trivy</li><li>OWASP ZAP</li></ul>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <div class="wrap">
+        <h2>Get in touch</h2>
+        <p class="email"><a href="mailto:anoushahwasif@gmail.com">anoushahwasif@gmail.com</a></p>
+        <p class="profiles"><a href="https://github.com/AnoushahWasif">GitHub</a>
+<a href="https://www.linkedin.com/in/anoushah-wasif-42395b1b8">LinkedIn</a>
+<a href="https://www.kaggle.com/anoushah">Kaggle</a>
+        <a href="../Anoushah_Wasif_CV.pdf">CV (PDF)</a></p>
+      </div>
+    </footer>
+  </body>
+</html>
