@@ -208,8 +208,43 @@ function scannerFlow(alt) {
   return bothWays(alt, across, down);
 }
 
-export const demos = { 'agent-firewall': firewallDemo, threatlens: threatlensDemo, 'access-review': accessReviewDemo, 'mcp-security-scanner': scannerDemo };
-export const flows = { 'agent-firewall': firewallFlow, threatlens: threatlensFlow, 'access-review': accessReviewFlow, 'mcp-security-scanner': scannerFlow };
+// Two pictures from the live game, taken from the same spot with the clock paused.
+const islamabadDemo = () =>
+  [['off', 'day', 'by day, with a blue sky and shopfronts in colour'], ['on', 'night', 'at night, with lit windows and the car’s headlights on']]
+    .map(([when, name, look]) => `<img src="../img/islamabad-${name}.webp" width="1040" height="650" class="scene-${when}" alt="The game on a Blue Area street ${look}" />`)
+    .join('');
+
+function islamabadFlow(alt) {
+  const play = [['Check it', 'On every load'], ['Run the game', '60 steps a second'], ['Draw it', 'Only what’s near']];
+
+  const across = `
+    ${box(196, 28, 752, 364, 'panel', 18)}${text(220, 66, 'Islamabad Open World', 'bold good')}
+    ${box(24, 92, 116, 84, 'panel lit')}${text(82, 128, 'Streets', 'mid bold')}${text(82, 156, 'real map', 'mid soft note')}
+    ${box(24, 226, 116, 84, 'panel lit')}${text(82, 262, 'Hills', 'mid bold')}${text(82, 290, 'real heights', 'mid soft note')}
+    ${box(1004, 92, 116, 84, 'panel lit')}${text(1062, 128, 'Browser', 'mid bold')}${text(1062, 156, 'no install', 'mid soft note')}
+    ${box(220, 92, 164, 218, 'gate')}${text(302, 128, 'Build the city', 'mid bold')}${text(302, 156, 'Done once', 'mid soft note')}
+    ${line(244, 188, 360, 188, 'wire thin')}${text(302, 226, 'Invented', 'mid soft note')}${text(302, 250, 'buildings fill', 'mid soft note')}${text(302, 274, 'the gaps', 'mid soft note')}
+    ${play.map(([name, note], i) => step(400 + i * 180, 92, 164, name, note) + line(384 + i * 180, 134, 400 + i * 180, 134)).join('')}
+    ${arrow(140, 134, 218, 134)}${arrow(140, 268, 218, 268)}${arrow(924, 134, 1002, 134)}
+    ${step(490, 226, 344, 'Car, traffic, time and weather', 'My own code, no game engine', 'tint-warn box-warn')}${arrow(662, 226, 662, 178)}
+    ${line(220, 334, 924, 334, 'wire thin')}${text(572, 370, 'There’s no server. Progress is saved on the player’s own device', 'mid soft')}`;
+
+  const down = `
+    ${box(20, 20, 176, 84, 'panel lit')}${text(108, 56, 'Streets', 'mid bold')}${text(108, 84, 'real map', 'mid soft note')}
+    ${box(204, 20, 176, 84, 'panel lit')}${text(292, 56, 'Hills', 'mid bold')}${text(292, 84, 'real heights', 'mid soft note')}
+    ${box(8, 146, 384, 482, 'panel', 18)}${text(200, 182, 'Islamabad Open World', 'mid bold good')}
+    ${step(24, 202, 352, 'Build the city', 'Invented buildings fill the gaps')}
+    ${play.map(([name, note], i) => step(24, 306 + i * 104, 172, name, note) + line(110, 286 + i * 104, 110, 306 + i * 104)).join('')}
+    ${step(216, 410, 160, 'Car, traffic', 'time, weather', 'tint-warn box-warn')}${arrow(216, 452, 198, 452)}
+    ${text(296, 552, 'No server.', 'mid soft')}${text(296, 578, 'Progress stays', 'mid soft')}${text(296, 604, 'on the device', 'mid soft')}
+    ${arrow(60, 104, 60, 200)}${arrow(340, 104, 340, 200)}${arrow(110, 598, 110, 668)}
+    ${box(20, 670, 360, 84, 'panel lit')}${text(200, 706, 'Browser', 'mid bold')}${text(200, 734, 'Phone or laptop, no install', 'mid soft note')}`;
+
+  return bothWays(alt, across, down);
+}
+
+export const demos = { 'agent-firewall': firewallDemo, threatlens: threatlensDemo, 'access-review': accessReviewDemo, 'mcp-security-scanner': scannerDemo, 'islamabad-open-world': islamabadDemo };
+export const flows = { 'agent-firewall': firewallFlow, threatlens: threatlensFlow, 'access-review': accessReviewFlow, 'mcp-security-scanner': scannerFlow, 'islamabad-open-world': islamabadFlow };
 
 const wide = {
   'agent-firewall': () => `

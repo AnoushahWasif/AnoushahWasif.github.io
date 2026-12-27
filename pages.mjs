@@ -272,4 +272,72 @@ export const pages = {
       ],
     },
   },
+  'islamabad-open-world': {
+    description: 'A driving game set in central Islamabad, built from real map data. It runs in the browser on a phone or laptop, with no install.',
+    tech: ['TypeScript', 'three.js', 'Vite', 'OpenStreetMap', 'Copernicus heights', 'Vitest', 'Playwright', 'GitHub Actions', 'Semgrep', 'Gitleaks'],
+    more: [['The design', 'docs/ARCHITECTURE.md']],
+    demo: { off: 'Day', on: 'Night', caption: 'Real pictures from the game, on the Blue Area street where you start. Map data © OpenStreetMap contributors.' },
+    facts: [
+      ['Plays on', 'A phone or laptop, in the browser'],
+      ['To do', '8 postcards and 3 time trials'],
+      ['Size', '8.3 by 7.4 km, at real scale'],
+      ['Automated tests', 'More than 580'],
+    ],
+    problem: {
+      title: 'The idea',
+      text: [
+        'I wanted to drive around my own city in a game, and send it to anyone as a link.',
+        'That meant solving three things:',
+      ],
+      points: [
+        ['A real city is big', 'The map has thousands of roads and buildings. A phone can’t draw them all at once.'],
+        ['The map has holes', 'Many houses in Islamabad aren’t on the map, so real streets looked empty.'],
+        ['It has to open fast', 'Nobody waits for a big download. It should start in seconds, with nothing to install.'],
+      ],
+    },
+    how: {
+      title: 'How it works',
+      text: 'Scripts turn the real map and real ground heights into a few small files. The game loads them, builds the city in 3D and runs everything in the browser.',
+      alt: 'The real street map and real ground heights go into a build step that runs once and fills the gaps with invented buildings. In the browser the game checks the files, runs the car, traffic, time and weather at 60 steps a second, and draws only what is near. There is no server, and progress stays on the player’s device.',
+      steps: [
+        ['Build the city', 'Roads, buildings, parks and hills come from open data. The files are made once and saved with the code.'],
+        ['Fill the gaps', '11,661 invented buildings stand along the empty streets. They’re kept in their own file, apart from the real ones.'],
+        ['Check it', 'The game checks each file before using it. If one is broken, you get a clear message and not a blank page.'],
+        ['Run the game', 'The car, walls and traffic move in fixed steps, 60 a second, so the car drives the same on a slow or fast screen.'],
+        ['Draw it', 'The city is cut into 500 m squares. Only the ones near you are drawn, and new ones are built as you drive.'],
+        ['Day, night and rain', 'A day lasts 20 minutes and the sun follows today’s date. Rain makes the road darker and more slippery.'],
+      ],
+    },
+    results: {
+      title: 'Results',
+      figures: [
+        ['60', 'frames a second on a laptop, driving down Jinnah Avenue with every building in place'],
+        ['775 KB', 'to download the whole game, less than most phone photos'],
+        ['3,121', 'street lamps that light the roads at night, still at 60 frames a second'],
+      ],
+      caption: 'What’s in the city',
+      columns: ['Part', 'How many', 'Where it’s from'],
+      rows: [
+        ['Roads', '3,808', 'Real map'],
+        ['Buildings', '4,560', 'Real map'],
+        ['More buildings', '11,661', 'Invented'],
+        ['Parks and water', '224', 'Real map'],
+        ['Traffic lanes', '10,246', 'From the roads'],
+      ],
+      measured: [
+        'Speed was measured on 25 December 2026 on a laptop with Intel Iris Xe graphics, in Chrome, in a window the size of a phone. The night drive, in rain and traffic, is from 17 December. 60 is the most that screen can show.',
+        'Most building heights are good guesses from the type and size of the building, because the map rarely has them. The hills use real heights: Daman-e-Koh comes out at 730 m, and the published height is 731 m.',
+        'The tests also drive into walls at top speed from five angles, and drive all three time trials from start to finish.',
+      ],
+    },
+    decisions: {
+      title: 'Decisions that mattered',
+      items: [
+        ['My own car, no game engine', 'The car is a small set of functions I can test. It also keeps the download small, because three.js is the only library in the game.'],
+        ['Invented means invented', 'The made-up buildings never mix with the real map data, and the project says openly which is which.'],
+        ['Some places stay empty', 'Military and diplomatic sites are left out on purpose, and Faisal Mosque is only seen from outside.'],
+        ['Nothing to sign up for', 'No account, no tracking and it never asks where you are. Your postcards and best times stay on your device.'],
+      ],
+    },
+  },
 };

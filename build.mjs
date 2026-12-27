@@ -228,7 +228,7 @@ ${top(up)}      <div class="hero">
           <h1>${text(project.name)}</h1>
           <p>${text(project.line)}. ${text(project.text)}</p>
           <p class="actions">
-            ${project.demo ? `<a class="main" href="${project.demo}">Try it</a>` : ''}<a${project.demo ? '' : ' class="main"'} href="${repo(name)}">See the code</a>
+            ${project.demo ? `<a class="main" href="${project.demo}">${text(project.demoLabel)}</a>` : ''}<a${project.demo ? '' : ' class="main"'} href="${repo(name)}">See the code</a>
             ${each(more, ([label, file]) => `<a href="${repo(name)}/blob/main/${file}">${text(label)}</a>`)}
           </p>
         </div>

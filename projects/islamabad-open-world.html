@@ -1,0 +1,148 @@
+<!doctype html>
+<!-- Written by build.mjs from data.mjs and pages.mjs. Change those, not this file. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'" />
+    <title>Islamabad Open World, Anoushah Wasif</title>
+    <meta name="description" content="A driving game set in central Islamabad, built from real map data. It runs in the browser on a phone or laptop, with no install." />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:title" content="Islamabad Open World, Anoushah Wasif" />
+    <meta property="og:description" content="A driving game set in central Islamabad, built from real map data. It runs in the browser on a phone or laptop, with no install." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://anoushahwasif.github.io/projects/islamabad-open-world.html" />
+    <meta property="og:image" content="https://anoushahwasif.github.io/img/share.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://anoushahwasif.github.io/projects/islamabad-open-world.html" />
+    <link rel="icon" href="../img/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../styles.css" />
+    <script src="../theme.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the project</a>
+    <header class="wrap">
+      <div class="top">
+        <a class="name" href="../#top" id="top">Anoushah Wasif</a>
+        <nav aria-label="Main">
+          <a href="../#projects">Projects</a>
+          <a href="../#work">Work</a>
+          <a href="../#skills">Skills</a>
+          <a href="../#education">Education</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="theme" type="button" hidden></button>
+      </div>
+      <div class="hero">
+        <div>
+          <p class="back"><a href="../#projects">All projects</a></p>
+          <h1>Islamabad Open World</h1>
+          <p>A driving game in my city, built from real map data. Drive from Blue Area to the Margalla Hills by day, night or rain, find postcards of eight landmarks and race three time trials. Runs in the browser, on a phone too.</p>
+          <p class="actions">
+            <a class="main" href="https://anoushahwasif.github.io/islamabad-open-world/">Play it</a><a href="https://github.com/AnoushahWasif/islamabad-open-world">See the code</a>
+            <a href="https://github.com/AnoushahWasif/islamabad-open-world/blob/main/docs/ARCHITECTURE.md">The design</a>
+          </p>
+        </div>
+        <div class="demo">
+          <fieldset>
+            <legend class="hidden">Islamabad Open World</legend>
+            <label><input type="radio" name="demo" value="off" /> Day</label>
+            <label><input type="radio" name="demo" value="on" checked /> Night</label>
+          </fieldset>
+          <img src="../img/islamabad-day.webp" width="1040" height="650" class="scene-off" alt="The game on a Blue Area street by day, with a blue sky and shopfronts in colour" /><img src="../img/islamabad-night.webp" width="1040" height="650" class="scene-on" alt="The game on a Blue Area street at night, with lit windows and the car’s headlights on" />
+          <p>Real pictures from the game, on the Blue Area street where you start. Map data © OpenStreetMap contributors.</p>
+        </div>
+      </div>
+      <dl class="facts">
+        <div><dt>Plays on</dt><dd>A phone or laptop, in the browser</dd></div>
+<div><dt>To do</dt><dd>8 postcards and 3 time trials</dd></div>
+<div><dt>Size</dt><dd>8.3 by 7.4 km, at real scale</dd></div>
+<div><dt>Automated tests</dt><dd>More than 580</dd></div>
+      </dl>
+    </header>
+
+    <main class="wrap" id="main">
+      <section aria-labelledby="problem">
+        <h2 id="problem">The idea</h2>
+        <div class="prose"><p>I wanted to drive around my own city in a game, and send it to anyone as a link.</p>
+<p>That meant solving three things:</p></div>
+        <ul class="points three">
+          <li><h3>A real city is big</h3><p>The map has thousands of roads and buildings. A phone can’t draw them all at once.</p></li>
+<li><h3>The map has holes</h3><p>Many houses in Islamabad aren’t on the map, so real streets looked empty.</p></li>
+<li><h3>It has to open fast</h3><p>Nobody waits for a big download. It should start in seconds, with nothing to install.</p></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="how">
+        <h2 id="how">How it works</h2>
+        <div class="prose"><p>Scripts turn the real map and real ground heights into a few small files. The game loads them, builds the city in 3D and runs everything in the browser.</p></div>
+        <div class="flow"><svg viewBox="0 0 1144 420" class="visual across" role="img" aria-label="The real street map and real ground heights go into a build step that runs once and fills the gaps with invented buildings. In the browser the game checks the files, runs the car, traffic, time and weather at 60 steps a second, and draws only what is near. There is no server, and progress stays on the player’s device."><rect x="196" y="28" width="752" height="364" rx="18" class="panel"/><text x="220" y="66" class="bold good">Islamabad Open World</text><rect x="24" y="92" width="116" height="84" rx="12" class="panel lit"/><text x="82" y="128" class="mid bold">Streets</text><text x="82" y="156" class="mid soft note">real map</text><rect x="24" y="226" width="116" height="84" rx="12" class="panel lit"/><text x="82" y="262" class="mid bold">Hills</text><text x="82" y="290" class="mid soft note">real heights</text><rect x="1004" y="92" width="116" height="84" rx="12" class="panel lit"/><text x="1062" y="128" class="mid bold">Browser</text><text x="1062" y="156" class="mid soft note">no install</text><rect x="220" y="92" width="164" height="218" rx="12" class="gate"/><text x="302" y="128" class="mid bold">Build the city</text><text x="302" y="156" class="mid soft note">Done once</text><path d="M244 188L360 188" class="wire thin"/><text x="302" y="226" class="mid soft note">Invented</text><text x="302" y="250" class="mid soft note">buildings fill</text><text x="302" y="274" class="mid soft note">the gaps</text><rect x="400" y="92" width="164" height="84" rx="12" class="gate"/><text x="482" y="128" class="mid bold">Check it</text><text x="482" y="156" class="mid soft note">On every load</text><path d="M384 134L400 134" class="wire"/><rect x="580" y="92" width="164" height="84" rx="12" class="gate"/><text x="662" y="128" class="mid bold">Run the game</text><text x="662" y="156" class="mid soft note">60 steps a second</text><path d="M564 134L580 134" class="wire"/><rect x="760" y="92" width="164" height="84" rx="12" class="gate"/><text x="842" y="128" class="mid bold">Draw it</text><text x="842" y="156" class="mid soft note">Only what’s near</text><path d="M744 134L760 134" class="wire"/><path d="M140 134L218 134" class="wire"/><path d="M210 127L218 134L210 141" class="wire"/><path d="M140 268L218 268" class="wire"/><path d="M210 261L218 268L210 275" class="wire"/><path d="M924 134L1002 134" class="wire"/><path d="M994 127L1002 134L994 141" class="wire"/><rect x="490" y="226" width="344" height="84" rx="12" class="tint-warn box-warn"/><text x="662" y="262" class="mid bold">Car, traffic, time and weather</text><text x="662" y="290" class="mid soft note">My own code, no game engine</text><path d="M662 226L662 178" class="wire"/><path d="M669 186L662 178L655 186" class="wire"/><path d="M220 334L924 334" class="wire thin"/><text x="572" y="370" class="mid soft">There’s no server. Progress is saved on the player’s own device</text></svg><svg viewBox="0 0 400 774" class="visual down" role="img" aria-label="The real street map and real ground heights go into a build step that runs once and fills the gaps with invented buildings. In the browser the game checks the files, runs the car, traffic, time and weather at 60 steps a second, and draws only what is near. There is no server, and progress stays on the player’s device."><rect x="20" y="20" width="176" height="84" rx="12" class="panel lit"/><text x="108" y="56" class="mid bold">Streets</text><text x="108" y="84" class="mid soft note">real map</text><rect x="204" y="20" width="176" height="84" rx="12" class="panel lit"/><text x="292" y="56" class="mid bold">Hills</text><text x="292" y="84" class="mid soft note">real heights</text><rect x="8" y="146" width="384" height="482" rx="18" class="panel"/><text x="200" y="182" class="mid bold good">Islamabad Open World</text><rect x="24" y="202" width="352" height="84" rx="12" class="gate"/><text x="200" y="238" class="mid bold">Build the city</text><text x="200" y="266" class="mid soft note">Invented buildings fill the gaps</text><rect x="24" y="306" width="172" height="84" rx="12" class="gate"/><text x="110" y="342" class="mid bold">Check it</text><text x="110" y="370" class="mid soft note">On every load</text><path d="M110 286L110 306" class="wire"/><rect x="24" y="410" width="172" height="84" rx="12" class="gate"/><text x="110" y="446" class="mid bold">Run the game</text><text x="110" y="474" class="mid soft note">60 steps a second</text><path d="M110 390L110 410" class="wire"/><rect x="24" y="514" width="172" height="84" rx="12" class="gate"/><text x="110" y="550" class="mid bold">Draw it</text><text x="110" y="578" class="mid soft note">Only what’s near</text><path d="M110 494L110 514" class="wire"/><rect x="216" y="410" width="160" height="84" rx="12" class="tint-warn box-warn"/><text x="296" y="446" class="mid bold">Car, traffic</text><text x="296" y="474" class="mid soft note">time, weather</text><path d="M216 452L198 452" class="wire"/><path d="M206 459L198 452L206 445" class="wire"/><text x="296" y="552" class="mid soft">No server.</text><text x="296" y="578" class="mid soft">Progress stays</text><text x="296" y="604" class="mid soft">on the device</text><path d="M60 104L60 200" class="wire"/><path d="M53 192L60 200L67 192" class="wire"/><path d="M340 104L340 200" class="wire"/><path d="M333 192L340 200L347 192" class="wire"/><path d="M110 598L110 668" class="wire"/><path d="M103 660L110 668L117 660" class="wire"/><rect x="20" y="670" width="360" height="84" rx="12" class="panel lit"/><text x="200" y="706" class="mid bold">Browser</text><text x="200" y="734" class="mid soft note">Phone or laptop, no install</text></svg></div>
+        <ol class="points three">
+          <li><h3>Build the city</h3><p>Roads, buildings, parks and hills come from open data. The files are made once and saved with the code.</p></li>
+<li><h3>Fill the gaps</h3><p>11,661 invented buildings stand along the empty streets. They’re kept in their own file, apart from the real ones.</p></li>
+<li><h3>Check it</h3><p>The game checks each file before using it. If one is broken, you get a clear message and not a blank page.</p></li>
+<li><h3>Run the game</h3><p>The car, walls and traffic move in fixed steps, 60 a second, so the car drives the same on a slow or fast screen.</p></li>
+<li><h3>Draw it</h3><p>The city is cut into 500 m squares. Only the ones near you are drawn, and new ones are built as you drive.</p></li>
+<li><h3>Day, night and rain</h3><p>A day lasts 20 minutes and the sun follows today’s date. Rain makes the road darker and more slippery.</p></li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="results">
+        <h2 id="results">Results</h2>
+        <ul class="figures">
+          <li><strong>60</strong> <span>frames a second on a laptop, driving down Jinnah Avenue with every building in place</span></li>
+<li><strong>775 KB</strong> <span>to download the whole game, less than most phone photos</span></li>
+<li><strong>3,121</strong> <span>street lamps that light the roads at night, still at 60 frames a second</span></li>
+        </ul>
+        <div class="measured">
+          <table>
+            <caption>What’s in the city</caption>
+            <thead><tr><th scope="col">Part</th><th scope="col">How many</th><th scope="col">Where it’s from</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Roads</th><td>3,808</td><td>Real map</td></tr>
+<tr><th scope="row">Buildings</th><td>4,560</td><td>Real map</td></tr>
+<tr><th scope="row">More buildings</th><td>11,661</td><td>Invented</td></tr>
+<tr><th scope="row">Parks and water</th><td>224</td><td>Real map</td></tr>
+<tr><th scope="row">Traffic lanes</th><td>10,246</td><td>From the roads</td></tr>
+            </tbody>
+          </table>
+          <div>
+            <h3>What was measured</h3>
+            <p>Speed was measured on 25 December 2026 on a laptop with Intel Iris Xe graphics, in Chrome, in a window the size of a phone. The night drive, in rain and traffic, is from 17 December. 60 is the most that screen can show.</p>
+<p>Most building heights are good guesses from the type and size of the building, because the map rarely has them. The hills use real heights: Daman-e-Koh comes out at 730 m, and the published height is 731 m.</p>
+<p>The tests also drive into walls at top speed from five angles, and drive all three time trials from start to finish.</p>
+            <p><a href="https://github.com/AnoushahWasif/islamabad-open-world#results">All results and how to run them</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="decisions">
+        <h2 id="decisions">Decisions that mattered</h2>
+        <ul class="points">
+          <li><h3>My own car, no game engine</h3><p>The car is a small set of functions I can test. It also keeps the download small, because three.js is the only library in the game.</p></li>
+<li><h3>Invented means invented</h3><p>The made-up buildings never mix with the real map data, and the project says openly which is which.</p></li>
+<li><h3>Some places stay empty</h3><p>Military and diplomatic sites are left out on purpose, and Faisal Mosque is only seen from outside.</p></li>
+<li><h3>Nothing to sign up for</h3><p>No account, no tracking and it never asks where you are. Your postcards and best times stay on your device.</p></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="built">
+        <h2 id="built">Built with</h2>
+        <ul class="tech" aria-label="Built with"><li>TypeScript</li><li>three.js</li><li>Vite</li><li>OpenStreetMap</li><li>Copernicus heights</li><li>Vitest</li><li>Playwright</li><li>GitHub Actions</li><li>Semgrep</li><li>Gitleaks</li></ul>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <div class="wrap">
+        <h2>Get in touch</h2>
+        <p class="email"><a href="mailto:anoushahwasif@gmail.com">anoushahwasif@gmail.com</a></p>
+        <p class="profiles"><a href="https://github.com/AnoushahWasif">GitHub</a>
+<a href="https://www.linkedin.com/in/anoushah-wasif-42395b1b8">LinkedIn</a>
+<a href="https://www.kaggle.com/anoushah">Kaggle</a>
+        <a href="../Anoushah_Wasif_CV.pdf">CV (PDF)</a></p>
+      </div>
+    </footer>
+  </body>
+</html>
