@@ -1550,4 +1550,77 @@ export const pages = {
       ],
     },
   },
+  'csslp-notes': {
+    description: 'My notes for the CSSLP secure-software exam: 615 terms across all eight domains, explained in plain words.',
+    tech: ['Markdown', 'Python', 'Git'],
+    more: [['Glossary', 'glossary.md']],
+    demo: { off: 'The term', on: 'In plain words', caption: 'A real entry from domain 1, with its exam tip shortened.' },
+    facts: [
+      ['Made for', 'My own CSSLP study'],
+      ['Follows', 'The exam outline of Sept 2023'],
+      ['Terms', '615'],
+      ['Full lessons', '601'],
+    ],
+    problem: {
+      title: 'Why I wrote them',
+      text: [
+        'CSSLP is the ISC2 exam about building software securely, from the first idea to the day it’s switched off. I’m studying for it now.',
+        'The notes are built around three things that make the exam hard:',
+      ],
+      points: [
+        ['Heavy words', 'Many terms are short and formal, so each one gets an explanation in plain words.'],
+        ['Similar terms', 'Several pairs look the same until a question depends on the difference.'],
+        ['Reading isn’t knowing', 'Each lesson ends with a quick check, and each term gets a rating.'],
+      ],
+    },
+    how: {
+      title: 'How it works',
+      text: 'I study one term at a time, write it in plain words, test myself and rate how sure I am. A script turns the tracker into these pages.',
+      alt: 'The exam topics from ISC2 are the starting point. For each term there is a lesson, an explanation in plain words, a quick check with questions I wrote, and an honest rating. Unsure terms go on a review list. The result is a set of notes by domain, built by a script.',
+      steps: [
+        ['Take a term', 'The list follows the official exam outline, domain by domain.'],
+        ['Write the short version', 'One or two sentences, without copying the study guide.'],
+        ['Write the lesson', 'A longer explanation for each term, with the date I wrote it.'],
+        ['Test myself', 'Each quick check is a question I wrote, with its answer.'],
+        ['Rate it', '“Got it” or “shaky”. Shaky terms go on the review list.'],
+        ['Build the pages', 'A small Python script makes the domain pages, the glossary and the review list.'],
+      ],
+    },
+    results: {
+      title: 'What’s in it',
+      figures: [
+        ['615', 'terms, each explained in plain words'],
+        ['601', 'of them with a full written lesson'],
+        ['8 of 8', 'exam domains covered'],
+      ],
+      heading: 'Good to know',
+      link: ['Read the notes', 'progress-by-domain'],
+      caption: 'Terms in each domain',
+      columns: ['Domain', 'Exam weight', 'Terms'],
+      rows: [
+        ['Concepts', '12%', '56'],
+        ['Lifecycle management', '11%', '105'],
+        ['Requirements', '13%', '55'],
+        ['Architecture and design', '15%', '101'],
+        ['Implementation', '14%', '86'],
+        ['Testing', '14%', '83'],
+        ['Deployment and operations', '11%', '74'],
+        ['Supply chain', '10%', '55'],
+      ],
+      measured: [
+        'These are my own words. Nothing is copied from the official study guide, and there are no real exam questions.',
+        'The exam tips describe how questions tend to be worded, based on the outline and general study material. They’re a study aid, not a promise.',
+        'My Secure FastAPI Template maps its checks to the same eight domains.',
+      ],
+    },
+    decisions: {
+      title: 'Decisions that mattered',
+      items: [
+        ['Plain words first', 'Every term starts with a short explanation. The longer lesson is one click away.'],
+        ['Keep the unsure ones visible', 'The review list is public. It shows what to study next.'],
+        ['Generated, not typed twice', 'The pages come from one tracker, so the glossary and the domains always agree.'],
+        ['My own questions only', 'Real exam questions aren’t allowed to be shared, so there are none here.'],
+      ],
+    },
+  },
 };
