@@ -1280,4 +1280,72 @@ export const pages = {
       ],
     },
   },
+  'nba-match-predictor': {
+    description: 'Gives the home team’s chance of winning an NBA game before tip-off, from past games only. Called 64.9% of 3,690 test-season games.',
+    tech: ['Python', 'pandas', 'scikit-learn', 'SciPy', 'matplotlib', 'uv', 'pytest', 'GitHub Actions', 'Gitleaks'],
+    more: [['The design', 'docs/ARCHITECTURE.md']],
+    demo: { off: 'Before', on: 'The prediction', caption: 'A real prediction from the tool, using games up to 28 February 2025.' },
+    facts: [
+      ['Made for', 'Learning honest forecasting'],
+      ['Data', '13,209 games, 11 seasons'],
+      ['Runs as', 'A command-line tool'],
+      ['Automated tests', '110'],
+    ],
+    problem: {
+      title: 'The problem',
+      text: [
+        'Predicting a game is easy to do badly without noticing. If anything from after the game slips into the data, the score looks great and means nothing.',
+        'This project is about three things:',
+      ],
+      points: [
+        ['Never use the future', 'A season average that includes tonight’s game already knows part of the answer.'],
+        ['Judge the chance', 'Saying 90% and being wrong should hurt more than saying 55%.'],
+        ['Beat something simple', 'The home team wins more than half the time. A model has to do better than that.'],
+      ],
+    },
+    how: {
+      title: 'How it works',
+      text: 'Every team has a rating that goes up or down after each game. The gap between two ratings, plus a bonus for playing at home, becomes a chance of winning.',
+      alt: 'Eleven seasons of past games go in. The tool puts them in order, rates each team after every game, compares the ratings with simple baselines and other models, and tests the chosen one once on the last three seasons. The result is the home team’s chance of winning.',
+      steps: [
+        ['Collect the games', 'Each season is downloaded once and kept, with a fingerprint to notice changes.'],
+        ['Rate the teams', 'An Elo rating, written from scratch, moves after every game by how big the win was.'],
+        ['Add the home edge', 'Playing at home is worth 60 points, learned from the training seasons.'],
+        ['Try to beat it', 'Two machine-learning models got 12 more facts, such as form and rest days.'],
+        ['Test once', 'The last three seasons were scored one time, at the end.'],
+        ['Ask it', 'Give it two teams and a date. It answers with a chance and what it’s based on.'],
+      ],
+    },
+    results: {
+      title: 'Results',
+      figures: [
+        ['64.9%', 'of 3,690 test games called right'],
+        ['55.6%', 'if you always pick the home team'],
+        ['3 seasons', 'in the test, scored once: 2022-23 to 2024-25'],
+      ],
+      caption: 'Models on 2,310 validation games',
+      columns: ['Model', 'Log loss', 'Right'],
+      rows: [
+        ['Elo rating, in use', '0.641', '63.6%'],
+        ['Logistic regression', '0.642', '63.4%'],
+        ['Gradient boosting', '0.642', '64.3%'],
+        ['Better record so far', '0.653', '61.1%'],
+        ['Always home', '0.692', '54.4%'],
+      ],
+      measured: [
+        'Log loss judges the chance itself, and lower is better. That’s what I used to compare models. The three best are too close to call, so the simplest one stays.',
+        'On the test, the true rate is likely between 63.4% and 66.5%. The tool doesn’t know who is injured or resting, which matters a lot in basketball.',
+        'The data is from stats.nba.com and isn’t shared in the repo. This isn’t betting advice.',
+      ],
+    },
+    decisions: {
+      title: 'Decisions that mattered',
+      items: [
+        ['Prove there’s no leak', 'A test changes one result and checks that nothing up to that date moves, and that later games do.'],
+        ['Keep the simple model', 'Twelve more facts added nothing once the rating was there.'],
+        ['Say it before the test', 'I named one extra idea, tired teams, before opening the test. It helped a little.'],
+        ['Don’t switch afterwards', 'The tool still uses the plain rating. Changing it after seeing the test would spoil the test.'],
+      ],
+    },
+  },
 };
