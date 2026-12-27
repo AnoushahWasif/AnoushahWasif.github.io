@@ -633,8 +633,28 @@ const sentimentFlow = pipeline({
   footLines: ['Most common', 'complaint first'],
 });
 
-export const demos = { 'agent-firewall': firewallDemo, threatlens: threatlensDemo, 'access-review': accessReviewDemo, 'mcp-security-scanner': scannerDemo, 'islamabad-open-world': islamabadDemo, 'two-pots': twoPotsDemo, 'vuln-triage': vulnTriageDemo, 'aws-misconfig-auditor': awsAuditorDemo, 'prompt-injection-guard': promptGuardDemo, 'phishing-url-detector': phishingDemo, 'network-intrusion-detection': intrusionDemo, 'log-anomaly-detection': logAnomalyDemo, 'dns-server-python': dnsServerDemo, 'home-security-lab': homeLabDemo, 'secure-fastapi-template': secureApiDemo, 'fraud-detection-pipeline': fraudDemo, 'customer-churn-prediction': churnDemo, 'demand-forecasting': demandDemo, 'review-sentiment-insights': sentimentDemo };
-export const flows = { 'agent-firewall': firewallFlow, threatlens: threatlensFlow, 'access-review': accessReviewFlow, 'mcp-security-scanner': scannerFlow, 'islamabad-open-world': islamabadFlow, 'two-pots': twoPotsFlow, 'vuln-triage': vulnTriageFlow, 'aws-misconfig-auditor': awsAuditorFlow, 'prompt-injection-guard': promptGuardFlow, 'phishing-url-detector': phishingFlow, 'network-intrusion-detection': intrusionFlow, 'log-anomaly-detection': logAnomalyFlow, 'dns-server-python': dnsServerFlow, 'home-security-lab': homeLabFlow, 'secure-fastapi-template': secureApiFlow, 'fraud-detection-pipeline': fraudFlow, 'customer-churn-prediction': churnFlow, 'demand-forecasting': demandFlow, 'review-sentiment-insights': sentimentFlow };
+// The README's example: `nba predict --home BOS --away NYK --date 2025-03-01`.
+function nbaDemo() {
+  const team = (x, code, note, rating) => `${box(x, 66, 280, 130)}${text(x + 22, 112, code, 'bold big')}${text(x + 22, 142, note, 'soft')}${text(x + 22, 176, rating)}`;
+  return `<svg viewBox="0 0 640 380" class="visual" role="img" aria-label="Boston at home against New York on 1 March 2025. From games up to the day before, the ratings are 1671 and 1599, and Boston’s chance of winning is 68 percent.">
+    ${text(28, 50, '1 March 2025, before the game', 'soft')}
+    <g class="scene-off">${team(28, 'BOS', 'At home', 'Rating?')}${team(332, 'NYK', 'Away', 'Rating?')}${text(28, 246, 'Chance that Boston wins', 'soft')}${box(28, 262, 584, 44, 'panel')}${text(320, 291, '?', 'mid bold')}${text(28, 354, 'Only earlier games may be used.', 'bold')}</g>
+    <g class="scene-on">${team(28, 'BOS', 'At home', 'Rating 1671')}${team(332, 'NYK', 'Away', 'Rating 1599')}${text(28, 246, 'Chance that Boston wins', 'soft')}${text(612, 246, '68%', 'end bold good')}${box(28, 262, 584, 44, 'panel')}${box(28, 262, 397, 44, 'tint-good box-good')}${text(28, 354, 'A chance, not a promise.', 'bold good')}</g>
+  </svg>`;
+}
+
+const nbaFlow = pipeline({
+  title: 'NBA Match Predictor',
+  from: ['Games', '11 seasons'],
+  steps: [['Order them', 'By date'], ['Rate teams', 'After each game'], ['Compare', 'With baselines'], ['Test once', 'Last 3 seasons']],
+  to: ['Chance', 'to win'],
+  side: { at: 1, name: 'No look ahead', note: 'Tests change later games to prove it', short: ['No peeking', 'Tests prove it'] },
+  foot: 'A rating for a game only uses games from before that day',
+  footLines: ['Only games', 'from before'],
+});
+
+export const demos = { 'agent-firewall': firewallDemo, threatlens: threatlensDemo, 'access-review': accessReviewDemo, 'mcp-security-scanner': scannerDemo, 'islamabad-open-world': islamabadDemo, 'two-pots': twoPotsDemo, 'vuln-triage': vulnTriageDemo, 'aws-misconfig-auditor': awsAuditorDemo, 'prompt-injection-guard': promptGuardDemo, 'phishing-url-detector': phishingDemo, 'network-intrusion-detection': intrusionDemo, 'log-anomaly-detection': logAnomalyDemo, 'dns-server-python': dnsServerDemo, 'home-security-lab': homeLabDemo, 'secure-fastapi-template': secureApiDemo, 'fraud-detection-pipeline': fraudDemo, 'customer-churn-prediction': churnDemo, 'demand-forecasting': demandDemo, 'review-sentiment-insights': sentimentDemo, 'nba-match-predictor': nbaDemo };
+export const flows = { 'agent-firewall': firewallFlow, threatlens: threatlensFlow, 'access-review': accessReviewFlow, 'mcp-security-scanner': scannerFlow, 'islamabad-open-world': islamabadFlow, 'two-pots': twoPotsFlow, 'vuln-triage': vulnTriageFlow, 'aws-misconfig-auditor': awsAuditorFlow, 'prompt-injection-guard': promptGuardFlow, 'phishing-url-detector': phishingFlow, 'network-intrusion-detection': intrusionFlow, 'log-anomaly-detection': logAnomalyFlow, 'dns-server-python': dnsServerFlow, 'home-security-lab': homeLabFlow, 'secure-fastapi-template': secureApiFlow, 'fraud-detection-pipeline': fraudFlow, 'customer-churn-prediction': churnFlow, 'demand-forecasting': demandFlow, 'review-sentiment-insights': sentimentFlow, 'nba-match-predictor': nbaFlow };
 
 const wide = {
   'agent-firewall': () => `
