@@ -455,8 +455,35 @@ const logAnomalyFlow = pipeline({
   footLines: ['Read the top,', 'not every line'],
 });
 
-export const demos = { 'agent-firewall': firewallDemo, threatlens: threatlensDemo, 'access-review': accessReviewDemo, 'mcp-security-scanner': scannerDemo, 'islamabad-open-world': islamabadDemo, 'two-pots': twoPotsDemo, 'vuln-triage': vulnTriageDemo, 'aws-misconfig-auditor': awsAuditorDemo, 'prompt-injection-guard': promptGuardDemo, 'phishing-url-detector': phishingDemo, 'network-intrusion-detection': intrusionDemo, 'log-anomaly-detection': logAnomalyDemo };
-export const flows = { 'agent-firewall': firewallFlow, threatlens: threatlensFlow, 'access-review': accessReviewFlow, 'mcp-security-scanner': scannerFlow, 'islamabad-open-world': islamabadFlow, 'two-pots': twoPotsFlow, 'vuln-triage': vulnTriageFlow, 'aws-misconfig-auditor': awsAuditorFlow, 'prompt-injection-guard': promptGuardFlow, 'phishing-url-detector': phishingFlow, 'network-intrusion-detection': intrusionFlow, 'log-anomaly-detection': logAnomalyFlow };
+// The detection example in the README: generated test traffic under example.test, and the reason it printed.
+function dnsServerDemo() {
+  const names = ['4f1c09ae7b…d2.example.test', '91be30c75a…0f.example.test', 'a07d52f6e8…b4.example.test'];
+  const off = `
+    ${text(28, 50, 'Lookups from one device', 'soft')}${box(28, 66, 584, 190)}
+    ${names.map((name, i) => text(50, 114 + i * 42, name, 'mono') + text(590, 114 + i * 42, 'TXT', 'end mono soft')).join('')}${text(50, 238, 'and 37 more', 'soft')}
+    ${text(28, 306, 'Strange names. Is it a problem?', 'bold')}`;
+  const on = `
+    ${text(28, 50, 'What the server says', 'soft')}${box(28, 66, 584, 190, 'tint-bad box-bad')}
+    ${text(50, 112, '40 different long names in 10 minutes', 'bold bad')}${text(50, 154, 'All under example.test. The limit is 20.')}
+    ${text(50, 214, 'Data hidden in names looks like this.', 'bold')}
+    ${text(28, 306, 'Flagged, with the reason in plain words.', 'bold good')}`;
+  return `<svg viewBox="0 0 640 338" class="visual" role="img" aria-label="One device looks up 40 different long, random names under the same domain. The server flags it: 40 long names in 10 minutes, the limit is 20, data hidden in names looks like this.">
+    <g class="scene-off">${off}</g><g class="scene-on">${on}</g>
+  </svg>`;
+}
+
+const dnsServerFlow = pipeline({
+  title: 'DNS Server',
+  from: ['Device', 'asks'],
+  steps: [['Read it', 'Refuse broken'], ['Check the lists', 'Block known bad'], ['Look it up', 'From the roots'], ['Answer', 'And log it']],
+  to: ['Device', 'gets a reply'],
+  side: { at: 1, name: 'Threat lists', note: 'Each update is checked before use', short: ['Threat lists', 'Checked first'] },
+  foot: 'Every minute, a detector reads the log and looks for infected devices',
+  footLines: ['A detector reads', 'the log each minute'],
+});
+
+export const demos = { 'agent-firewall': firewallDemo, threatlens: threatlensDemo, 'access-review': accessReviewDemo, 'mcp-security-scanner': scannerDemo, 'islamabad-open-world': islamabadDemo, 'two-pots': twoPotsDemo, 'vuln-triage': vulnTriageDemo, 'aws-misconfig-auditor': awsAuditorDemo, 'prompt-injection-guard': promptGuardDemo, 'phishing-url-detector': phishingDemo, 'network-intrusion-detection': intrusionDemo, 'log-anomaly-detection': logAnomalyDemo, 'dns-server-python': dnsServerDemo };
+export const flows = { 'agent-firewall': firewallFlow, threatlens: threatlensFlow, 'access-review': accessReviewFlow, 'mcp-security-scanner': scannerFlow, 'islamabad-open-world': islamabadFlow, 'two-pots': twoPotsFlow, 'vuln-triage': vulnTriageFlow, 'aws-misconfig-auditor': awsAuditorFlow, 'prompt-injection-guard': promptGuardFlow, 'phishing-url-detector': phishingFlow, 'network-intrusion-detection': intrusionFlow, 'log-anomaly-detection': logAnomalyFlow, 'dns-server-python': dnsServerFlow };
 
 const wide = {
   'agent-firewall': () => `

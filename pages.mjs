@@ -808,4 +808,71 @@ export const pages = {
       ],
     },
   },
+  'dns-server-python': {
+    description: 'A DNS server written from the raw bytes up. Resolves from the root servers, blocks known bad sites, and flags malware-made names and hidden tunnels.',
+    tech: ['Python', 'SQLite', 'Docker', 'scikit-learn', 'uv', 'pytest', 'GitHub Actions', 'Trivy'],
+    more: [['Pilot plan', 'docs/PILOT.md']],
+    demo: { off: 'The lookups', on: 'The finding', caption: 'Test traffic made by a script, not a real device. The names shown are examples.' },
+    facts: [
+      ['Made for', 'Homes and small offices'],
+      ['Built with', 'Python’s standard library'],
+      ['Runs as', 'A program or Docker image'],
+      ['Automated tests', 'More than 760'],
+    ],
+    problem: {
+      title: 'The problem',
+      text: [
+        'Before a device opens any site, it asks a DNS server for the address. Malware does it too, so this is a good place to notice an infected device.',
+        'Three things usually go unseen there:',
+      ],
+      points: [
+        ['Known bad sites', 'Public lists of phishing and malware sites exist, but a home router rarely uses them.'],
+        ['Made-up names', 'Some malware invents new names every day, so no list has them yet.'],
+        ['Hidden messages', 'Data can be smuggled out inside the names themselves, one lookup at a time.'],
+      ],
+    },
+    how: {
+      title: 'How it works',
+      text: 'It answers every lookup on the network. Known bad names are blocked right away. The rest go into a log, and a detector reads it every minute.',
+      alt: 'A device asks for a name. The server reads the request and refuses broken ones, checks threat lists and blocks known bad names, looks the rest up starting from the root servers, answers and logs it. Every minute a detector reads the log and looks for infected devices.',
+      steps: [
+        ['Read the packet', 'Every byte is parsed by my own code. Broken or looping packets are refused and can’t hang it.'],
+        ['Check the lists', 'Two public lists, updated every 6 hours. An update that looks wrong is dropped and the old one stays.'],
+        ['Look it up', 'It can start at the root servers and work down, with checks that make forged replies hard.'],
+        ['Keep a log', 'It never slows an answer and forgets after 30 days. Device addresses can be scrambled.'],
+        ['Watch for trouble', 'A small model spots made-up names. Fixed rules spot data hidden in lookups.'],
+        ['Show it', 'A local admin page lists each finding with its reason and two buttons: real, or false alarm.'],
+      ],
+    },
+    results: {
+      title: 'Results',
+      figures: [
+        ['133,789', 'known bad names blocked, from two public lists on 23 December 2026'],
+        ['45.9%', 'of malware-made names caught, from malware families the model had never seen'],
+        ['0.1%', 'of the 100,000 most popular names flagged by mistake at that setting'],
+      ],
+      caption: 'How fast hidden tunnels are found',
+      columns: ['Generated traffic', 'Found'],
+      rows: [
+        ['Fast tunnel, like iodine', 'First minute'],
+        ['One lookup every 10 seconds', 'After 3 minutes'],
+        ['Slow leak, every 30 seconds', 'Over the day'],
+        ['A normal day, 8 devices', 'Nothing flagged'],
+      ],
+      measured: [
+        'The model was tested on 41 malware families that weren’t in its training. On less popular names the false alarms are 0.49%, so its result is a flag for a person to look at. It never blocks.',
+        'The tunnel traffic is made by a script that copies how each tool hides data. A leak as slow as one lookup a minute stays under the limits.',
+        'The next step is a pilot on a real home network. Its false-alarm numbers will go here.',
+      ],
+    },
+    decisions: {
+      title: 'Decisions that mattered',
+      items: [
+        ['No outside packages', 'The server runs on Python alone, so there’s less that can break or be attacked.'],
+        ['Don’t trust the lists blindly', 'Whoever controls a list decides what a home can’t reach. Names like update servers can never be blocked.'],
+        ['Hard to turn into a weapon', 'Replies are limited, so the server can’t be used to flood someone else.'],
+        ['A log is private', 'It’s everyone’s browsing history. It’s deleted after 30 days, and a device can be left out.'],
+      ],
+    },
+  },
 };

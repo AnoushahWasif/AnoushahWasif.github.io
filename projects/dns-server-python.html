@@ -1,0 +1,156 @@
+<!doctype html>
+<!-- Written by build.mjs from data.mjs and pages.mjs. Change those, not this file. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'" />
+    <title>DNS Server, Anoushah Wasif</title>
+    <meta name="description" content="A DNS server written from the raw bytes up. Resolves from the root servers, blocks known bad sites, and flags malware-made names and hidden tunnels." />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:title" content="DNS Server, Anoushah Wasif" />
+    <meta property="og:description" content="A DNS server written from the raw bytes up. Resolves from the root servers, blocks known bad sites, and flags malware-made names and hidden tunnels." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://anoushahwasif.github.io/projects/dns-server-python.html" />
+    <meta property="og:image" content="https://anoushahwasif.github.io/img/share.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://anoushahwasif.github.io/projects/dns-server-python.html" />
+    <link rel="icon" href="../img/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../styles.css" />
+    <script src="../theme.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the project</a>
+    <header class="wrap">
+      <div class="top">
+        <a class="name" href="../#top" id="top">Anoushah Wasif</a>
+        <nav aria-label="Main">
+          <a href="../#projects">Projects</a>
+          <a href="../#work">Work</a>
+          <a href="../#skills">Skills</a>
+          <a href="../#education">Education</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="theme" type="button" hidden></button>
+      </div>
+      <div class="hero">
+        <div>
+          <p class="back"><a href="../#projects">All projects</a></p>
+          <h1>DNS Server</h1>
+          <p>A DNS server written from the raw bytes up. Resolves from the root servers, blocks known bad sites, and flags malware-made names and hidden tunnels.</p>
+          <p class="actions">
+            <a class="main" href="https://github.com/AnoushahWasif/dns-server-python">See the code</a>
+            <a href="https://github.com/AnoushahWasif/dns-server-python/blob/main/docs/PILOT.md">Pilot plan</a>
+          </p>
+        </div>
+        <div class="demo">
+          <fieldset>
+            <legend class="hidden">DNS Server</legend>
+            <label><input type="radio" name="demo" value="off" /> The lookups</label>
+            <label><input type="radio" name="demo" value="on" checked /> The finding</label>
+          </fieldset>
+          <svg viewBox="0 0 640 338" class="visual" role="img" aria-label="One device looks up 40 different long, random names under the same domain. The server flags it: 40 long names in 10 minutes, the limit is 20, data hidden in names looks like this.">
+    <g class="scene-off">
+    <text x="28" y="50" class="soft">Lookups from one device</text><rect x="28" y="66" width="584" height="190" rx="12" class="panel"/>
+    <text x="50" y="114" class="mono">4f1c09ae7b…d2.example.test</text><text x="590" y="114" class="end mono soft">TXT</text><text x="50" y="156" class="mono">91be30c75a…0f.example.test</text><text x="590" y="156" class="end mono soft">TXT</text><text x="50" y="198" class="mono">a07d52f6e8…b4.example.test</text><text x="590" y="198" class="end mono soft">TXT</text><text x="50" y="238" class="soft">and 37 more</text>
+    <text x="28" y="306" class="bold">Strange names. Is it a problem?</text></g><g class="scene-on">
+    <text x="28" y="50" class="soft">What the server says</text><rect x="28" y="66" width="584" height="190" rx="12" class="tint-bad box-bad"/>
+    <text x="50" y="112" class="bold bad">40 different long names in 10 minutes</text><text x="50" y="154" class="">All under example.test. The limit is 20.</text>
+    <text x="50" y="214" class="bold">Data hidden in names looks like this.</text>
+    <text x="28" y="306" class="bold good">Flagged, with the reason in plain words.</text></g>
+  </svg>
+          <p>Test traffic made by a script, not a real device. The names shown are examples.</p>
+        </div>
+      </div>
+      <dl class="facts">
+        <div><dt>Made for</dt><dd>Homes and small offices</dd></div>
+<div><dt>Built with</dt><dd>Python’s standard library</dd></div>
+<div><dt>Runs as</dt><dd>A program or Docker image</dd></div>
+<div><dt>Automated tests</dt><dd>More than 760</dd></div>
+      </dl>
+    </header>
+
+    <main class="wrap" id="main">
+      <section aria-labelledby="problem">
+        <h2 id="problem">The problem</h2>
+        <div class="prose"><p>Before a device opens any site, it asks a DNS server for the address. Malware does it too, so this is a good place to notice an infected device.</p>
+<p>Three things usually go unseen there:</p></div>
+        <ul class="points three">
+          <li><h3>Known bad sites</h3><p>Public lists of phishing and malware sites exist, but a home router rarely uses them.</p></li>
+<li><h3>Made-up names</h3><p>Some malware invents new names every day, so no list has them yet.</p></li>
+<li><h3>Hidden messages</h3><p>Data can be smuggled out inside the names themselves, one lookup at a time.</p></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="how">
+        <h2 id="how">How it works</h2>
+        <div class="prose"><p>It answers every lookup on the network. Known bad names are blocked right away. The rest go into a log, and a detector reads it every minute.</p></div>
+        <div class="flow"><svg viewBox="0 0 1144 420" class="visual across" role="img" aria-label="A device asks for a name. The server reads the request and refuses broken ones, checks threat lists and blocks known bad names, looks the rest up starting from the root servers, answers and logs it. Every minute a detector reads the log and looks for infected devices."><rect x="196" y="28" width="752" height="364" rx="18" class="panel"/><text x="220" y="66" class="bold good">DNS Server</text><rect x="24" y="92" width="116" height="84" rx="12" class="panel lit"/><text x="82" y="128" class="mid bold">Device</text><text x="82" y="156" class="mid soft note">asks</text><rect x="1004" y="92" width="116" height="84" rx="12" class="panel lit"/><text x="1062" y="128" class="mid bold">Device</text><text x="1062" y="156" class="mid soft note">gets a reply</text><rect x="220" y="92" width="164" height="84" rx="12" class="gate"/><text x="302" y="128" class="mid bold">Read it</text><text x="302" y="156" class="mid soft note">Refuse broken</text><rect x="400" y="92" width="164" height="84" rx="12" class="gate"/><text x="482" y="128" class="mid bold">Check the lists</text><text x="482" y="156" class="mid soft note">Block known bad</text><path d="M384 134L400 134" class="wire"/><rect x="580" y="92" width="164" height="84" rx="12" class="gate"/><text x="662" y="128" class="mid bold">Look it up</text><text x="662" y="156" class="mid soft note">From the roots</text><path d="M564 134L580 134" class="wire"/><rect x="760" y="92" width="164" height="84" rx="12" class="gate"/><text x="842" y="128" class="mid bold">Answer</text><text x="842" y="156" class="mid soft note">And log it</text><path d="M744 134L760 134" class="wire"/><path d="M140 134L218 134" class="wire"/><path d="M210 127L218 134L210 141" class="wire"/><path d="M924 134L1002 134" class="wire"/><path d="M994 127L1002 134L994 141" class="wire"/><rect x="400" y="226" width="344" height="84" rx="12" class="panel lit"/><text x="572" y="262" class="mid bold">Threat lists</text><text x="572" y="290" class="mid soft note">Each update is checked before use</text><path d="M482 226L482 178" class="wire"/><path d="M489 186L482 178L475 186" class="wire"/><path d="M220 334L924 334" class="wire thin"/><text x="572" y="370" class="mid soft">Every minute, a detector reads the log and looks for infected devices</text></svg><svg viewBox="0 0 400 774" class="visual down" role="img" aria-label="A device asks for a name. The server reads the request and refuses broken ones, checks threat lists and blocks known bad names, looks the rest up starting from the root servers, answers and logs it. Every minute a detector reads the log and looks for infected devices."><rect x="20" y="20" width="360" height="62" rx="12" class="panel lit"/><text x="200" y="58" class="mid bold">Device asks</text><rect x="8" y="124" width="384" height="526" rx="18" class="panel"/><text x="376" y="160" class="end bold good">DNS Server</text><rect x="24" y="180" width="172" height="84" rx="12" class="gate"/><text x="110" y="216" class="mid bold">Read it</text><text x="110" y="244" class="mid soft note">Refuse broken</text><rect x="24" y="282" width="172" height="84" rx="12" class="gate"/><text x="110" y="318" class="mid bold">Check the lists</text><text x="110" y="346" class="mid soft note">Block known bad</text><path d="M110 264L110 282" class="wire"/><rect x="24" y="384" width="172" height="84" rx="12" class="gate"/><text x="110" y="420" class="mid bold">Look it up</text><text x="110" y="448" class="mid soft note">From the roots</text><path d="M110 366L110 384" class="wire"/><rect x="24" y="486" width="172" height="84" rx="12" class="gate"/><text x="110" y="522" class="mid bold">Answer</text><text x="110" y="550" class="mid soft note">And log it</text><path d="M110 468L110 486" class="wire"/><path d="M110 82L110 178" class="wire"/><path d="M103 170L110 178L117 170" class="wire"/><path d="M110 570L110 690" class="wire"/><path d="M103 682L110 690L117 682" class="wire"/><rect x="216" y="282" width="160" height="84" rx="12" class="panel lit"/><text x="296" y="318" class="mid bold">Threat lists</text><text x="296" y="346" class="mid soft note">Checked first</text><path d="M216 324L198 324" class="wire"/><path d="M206 331L198 324L206 317" class="wire"/><text x="256" y="606" class="mid soft">A detector reads</text><text x="256" y="632" class="mid soft">the log each minute</text><rect x="20" y="692" width="360" height="62" rx="12" class="panel lit"/><text x="200" y="730" class="mid bold">Device gets a reply</text></svg></div>
+        <ol class="points three">
+          <li><h3>Read the packet</h3><p>Every byte is parsed by my own code. Broken or looping packets are refused and can’t hang it.</p></li>
+<li><h3>Check the lists</h3><p>Two public lists, updated every 6 hours. An update that looks wrong is dropped and the old one stays.</p></li>
+<li><h3>Look it up</h3><p>It can start at the root servers and work down, with checks that make forged replies hard.</p></li>
+<li><h3>Keep a log</h3><p>It never slows an answer and forgets after 30 days. Device addresses can be scrambled.</p></li>
+<li><h3>Watch for trouble</h3><p>A small model spots made-up names. Fixed rules spot data hidden in lookups.</p></li>
+<li><h3>Show it</h3><p>A local admin page lists each finding with its reason and two buttons: real, or false alarm.</p></li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="results">
+        <h2 id="results">Results</h2>
+        <ul class="figures">
+          <li><strong>133,789</strong> <span>known bad names blocked, from two public lists on 23 December 2026</span></li>
+<li><strong>45.9%</strong> <span>of malware-made names caught, from malware families the model had never seen</span></li>
+<li><strong>0.1%</strong> <span>of the 100,000 most popular names flagged by mistake at that setting</span></li>
+        </ul>
+        <div class="measured">
+          <table>
+            <caption>How fast hidden tunnels are found</caption>
+            <thead><tr><th scope="col">Generated traffic</th><th scope="col">Found</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Fast tunnel, like iodine</th><td>First minute</td></tr>
+<tr><th scope="row">One lookup every 10 seconds</th><td>After 3 minutes</td></tr>
+<tr><th scope="row">Slow leak, every 30 seconds</th><td>Over the day</td></tr>
+<tr><th scope="row">A normal day, 8 devices</th><td>Nothing flagged</td></tr>
+            </tbody>
+          </table>
+          <div>
+            <h3>What was measured</h3>
+            <p>The model was tested on 41 malware families that weren’t in its training. On less popular names the false alarms are 0.49%, so its result is a flag for a person to look at. It never blocks.</p>
+<p>The tunnel traffic is made by a script that copies how each tool hides data. A leak as slow as one lookup a minute stays under the limits.</p>
+<p>The next step is a pilot on a real home network. Its false-alarm numbers will go here.</p>
+            <p><a href="https://github.com/AnoushahWasif/dns-server-python#results">All results and how to run them</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="decisions">
+        <h2 id="decisions">Decisions that mattered</h2>
+        <ul class="points">
+          <li><h3>No outside packages</h3><p>The server runs on Python alone, so there’s less that can break or be attacked.</p></li>
+<li><h3>Don’t trust the lists blindly</h3><p>Whoever controls a list decides what a home can’t reach. Names like update servers can never be blocked.</p></li>
+<li><h3>Hard to turn into a weapon</h3><p>Replies are limited, so the server can’t be used to flood someone else.</p></li>
+<li><h3>A log is private</h3><p>It’s everyone’s browsing history. It’s deleted after 30 days, and a device can be left out.</p></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="built">
+        <h2 id="built">Built with</h2>
+        <ul class="tech" aria-label="Built with"><li>Python</li><li>SQLite</li><li>Docker</li><li>scikit-learn</li><li>uv</li><li>pytest</li><li>GitHub Actions</li><li>Trivy</li></ul>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <div class="wrap">
+        <h2>Get in touch</h2>
+        <p class="email"><a href="mailto:anoushahwasif@gmail.com">anoushahwasif@gmail.com</a></p>
+        <p class="profiles"><a href="https://github.com/AnoushahWasif">GitHub</a>
+<a href="https://www.linkedin.com/in/anoushah-wasif-42395b1b8">LinkedIn</a>
+<a href="https://www.kaggle.com/anoushah">Kaggle</a>
+        <a href="../Anoushah_Wasif_CV.pdf">CV (PDF)</a></p>
+      </div>
+    </footer>
+  </body>
+</html>
