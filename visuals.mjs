@@ -563,8 +563,29 @@ const fraudFlow = pipeline({
   footLines: ['Every model has', 'its history'],
 });
 
-export const demos = { 'agent-firewall': firewallDemo, threatlens: threatlensDemo, 'access-review': accessReviewDemo, 'mcp-security-scanner': scannerDemo, 'islamabad-open-world': islamabadDemo, 'two-pots': twoPotsDemo, 'vuln-triage': vulnTriageDemo, 'aws-misconfig-auditor': awsAuditorDemo, 'prompt-injection-guard': promptGuardDemo, 'phishing-url-detector': phishingDemo, 'network-intrusion-detection': intrusionDemo, 'log-anomaly-detection': logAnomalyDemo, 'dns-server-python': dnsServerDemo, 'home-security-lab': homeLabDemo, 'secure-fastapi-template': secureApiDemo, 'fraud-detection-pipeline': fraudDemo };
-export const flows = { 'agent-firewall': firewallFlow, threatlens: threatlensFlow, 'access-review': accessReviewFlow, 'mcp-security-scanner': scannerFlow, 'islamabad-open-world': islamabadFlow, 'two-pots': twoPotsFlow, 'vuln-triage': vulnTriageFlow, 'aws-misconfig-auditor': awsAuditorFlow, 'prompt-injection-guard': promptGuardFlow, 'phishing-url-detector': phishingFlow, 'network-intrusion-detection': intrusionFlow, 'log-anomaly-detection': logAnomalyFlow, 'dns-server-python': dnsServerFlow, 'home-security-lab': homeLabFlow, 'secure-fastapi-template': secureApiFlow, 'fraud-detection-pipeline': fraudFlow };
+// The README's cost table for logistic regression on the 1,409 test customers.
+function churnDemo() {
+  const card = (caught, missed, offers, cost, look) => `
+    ${[['Leavers caught', `${caught} of 374`], ['Leavers missed', missed], ['Offers to people who’d stay', offers]].map(([name, value], i) => box(28, 66 + i * 64, 584, 52) + text(50, 100 + i * 64, name) + text(590, 100 + i * 64, value, 'end bold')).join('')}
+    ${box(28, 266, 584, 72, `tint-${look} box-${look}`)}${text(50, 311, 'Total cost', `bold ${look}`)}${text(590, 311, cost, `end bold ${look}`)}`;
+  return `<svg viewBox="0 0 640 412" class="visual" role="img" aria-label="With the usual cut-off, 208 of 374 leavers are caught and the cost is 1,147. With a cut-off chosen by cost, 335 are caught and the cost is 937.">
+    <g class="scene-off">${text(28, 50, 'Offer a discount above 50% risk', 'soft')}${card('208', '166', '109', '1,147', 'bad')}${text(28, 382, 'Few offers, but too many people leave.', 'bold')}</g>
+    <g class="scene-on">${text(28, 50, 'Offer a discount above 17.5% risk', 'soft')}${card('335', '39', '407', '937', 'good')}${text(28, 382, 'More offers, fewer leavers, lower cost.', 'bold good')}</g>
+  </svg>`;
+}
+
+const churnFlow = pipeline({
+  title: 'Churn Prediction',
+  from: ['Customers', 'in a file'],
+  steps: [['Check the file', 'Clear errors'], ['Score each one', '0 to 1'], ['Compare', 'With the cut-off'], ['Decide', 'Offer or not']],
+  to: ['List', 'for the team'],
+  side: { at: 2, name: 'Cut-off from costs', note: 'A lost customer costs 5 offers', short: ['Cut-off', 'From costs'] },
+  foot: 'Change the two costs and the cut-off is worked out again',
+  footLines: ['New costs,', 'new cut-off'],
+});
+
+export const demos = { 'agent-firewall': firewallDemo, threatlens: threatlensDemo, 'access-review': accessReviewDemo, 'mcp-security-scanner': scannerDemo, 'islamabad-open-world': islamabadDemo, 'two-pots': twoPotsDemo, 'vuln-triage': vulnTriageDemo, 'aws-misconfig-auditor': awsAuditorDemo, 'prompt-injection-guard': promptGuardDemo, 'phishing-url-detector': phishingDemo, 'network-intrusion-detection': intrusionDemo, 'log-anomaly-detection': logAnomalyDemo, 'dns-server-python': dnsServerDemo, 'home-security-lab': homeLabDemo, 'secure-fastapi-template': secureApiDemo, 'fraud-detection-pipeline': fraudDemo, 'customer-churn-prediction': churnDemo };
+export const flows = { 'agent-firewall': firewallFlow, threatlens: threatlensFlow, 'access-review': accessReviewFlow, 'mcp-security-scanner': scannerFlow, 'islamabad-open-world': islamabadFlow, 'two-pots': twoPotsFlow, 'vuln-triage': vulnTriageFlow, 'aws-misconfig-auditor': awsAuditorFlow, 'prompt-injection-guard': promptGuardFlow, 'phishing-url-detector': phishingFlow, 'network-intrusion-detection': intrusionFlow, 'log-anomaly-detection': logAnomalyFlow, 'dns-server-python': dnsServerFlow, 'home-security-lab': homeLabFlow, 'secure-fastapi-template': secureApiFlow, 'fraud-detection-pipeline': fraudFlow, 'customer-churn-prediction': churnFlow };
 
 const wide = {
   'agent-firewall': () => `
