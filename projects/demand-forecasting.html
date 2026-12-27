@@ -1,0 +1,149 @@
+<!doctype html>
+<!-- Written by build.mjs from data.mjs and pages.mjs. Change those, not this file. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'" />
+    <title>Demand Forecasting, Anoushah Wasif</title>
+    <meta name="description" content="Forecasts daily sales of 100 products two weeks ahead. Beat the baseline on all 8 forecast dates of the final 8 weeks." />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:title" content="Demand Forecasting, Anoushah Wasif" />
+    <meta property="og:description" content="Forecasts daily sales of 100 products two weeks ahead. Beat the baseline on all 8 forecast dates of the final 8 weeks." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://anoushahwasif.github.io/projects/demand-forecasting.html" />
+    <meta property="og:image" content="https://anoushahwasif.github.io/img/share.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://anoushahwasif.github.io/projects/demand-forecasting.html" />
+    <link rel="icon" href="../img/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../styles.css" />
+    <script src="../theme.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the project</a>
+    <header class="wrap">
+      <div class="top">
+        <a class="name" href="../#top" id="top">Anoushah Wasif</a>
+        <nav aria-label="Main">
+          <a href="../#projects">Projects</a>
+          <a href="../#work">Work</a>
+          <a href="../#skills">Skills</a>
+          <a href="../#education">Education</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="theme" type="button" hidden></button>
+      </div>
+      <div class="hero">
+        <div>
+          <p class="back"><a href="../#projects">All projects</a></p>
+          <h1>Demand Forecasting</h1>
+          <p>Forecasts daily sales of 100 products two weeks ahead. Beat the baseline on all 8 forecast dates of the final 8 weeks.</p>
+          <p class="actions">
+            <a class="main" href="https://github.com/AnoushahWasif/demand-forecasting">See the code</a>
+            <a href="https://github.com/AnoushahWasif/demand-forecasting/blob/main/docs/RESULTS.md">All the results</a>
+          </p>
+        </div>
+        <div class="demo">
+          <fieldset>
+            <legend class="hidden">Demand Forecasting</legend>
+            <label><input type="radio" name="demo" value="off" /> Whole shop</label>
+            <label><input type="radio" name="demo" value="on" checked /> Each product</label>
+          </fieldset>
+          <svg viewBox="0 0 640 370" class="visual" role="img" aria-label="Forecast error in the final test. For each product, LightGBM is lowest at 0.79. For the whole shop, a simpler method is lowest at 0.22.">
+    <g class="scene-off"><text x="28" y="40" class="soft">Error for the whole shop</text><text x="28" y="84" class="">LightGBM</text><text x="612" y="84" class="end bold">0.24</text><rect x="28" y="98" width="154" height="24" rx="12" class="panel"/><text x="28" y="168" class="bold good">Exponential smoothing</text><text x="612" y="168" class="end bold good">0.22</text><rect x="28" y="182" width="141" height="24" rx="12" class="tint-good box-good"/><text x="28" y="252" class="">Average of 4 weeks</text><text x="612" y="252" class="end bold">0.24</text><rect x="28" y="266" width="154" height="24" rx="12" class="panel"/><text x="28" y="344" class="bold">All three are about the same here.</text></g>
+    <g class="scene-on"><text x="28" y="40" class="soft">Error for each product</text><text x="28" y="84" class="bold good">LightGBM</text><text x="612" y="84" class="end bold good">0.79</text><rect x="28" y="98" width="506" height="24" rx="12" class="tint-good box-good"/><text x="28" y="168" class="">Exponential smoothing</text><text x="612" y="168" class="end bold">0.83</text><rect x="28" y="182" width="531" height="24" rx="12" class="panel"/><text x="28" y="252" class="">Average of 4 weeks</text><text x="612" y="252" class="end bold">0.90</text><rect x="28" y="266" width="576" height="24" rx="12" class="panel"/><text x="28" y="344" class="bold good">LightGBM is best for single products.</text></g>
+  </svg>
+          <p>From the final test on 8 weeks nobody had looked at. A lower number is better.</p>
+        </div>
+      </div>
+      <dl class="facts">
+        <div><dt>Made for</dt><dd>Deciding what to restock</dd></div>
+<div><dt>Data</dt><dd>Two years of real sales</dd></div>
+<div><dt>Forecasts</dt><dd>100 products, 14 days ahead</dd></div>
+<div><dt>Automated tests</dt><dd>More than 170</dd></div>
+      </dl>
+    </header>
+
+    <main class="wrap" id="main">
+      <section aria-labelledby="problem">
+        <h2 id="problem">The problem</h2>
+        <div class="prose"><p>A shop has to order stock before it knows what will sell. Too much ties up money, and too little loses sales.</p>
+<p>A forecast can look great on paper and still be wrong:</p></div>
+        <ul class="points three">
+          <li><h3>One lucky test</h3><p>On one date the wrong method looked best. Over 26 dates it clearly wasn’t.</p></li>
+<li><h3>Low error, bad advice</h3><p>The method with the lowest error forecast only half of what was sold.</p></li>
+<li><h3>Peeking at the future</h3><p>It’s easy to let later sales slip into training without noticing.</p></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="how">
+        <h2 id="how">How it works</h2>
+        <div class="prose"><p>It cleans two years of sales, then plays through 26 past dates as if each one were today. The best model makes the real forecast.</p></div>
+        <div class="flow"><svg viewBox="0 0 1144 420" class="visual across" role="img" aria-label="Two years of sales go in. The project cleans them and matches returns to sales, hides the future at 26 test dates, compares each model with simple baselines, and tests the chosen one once on the last 8 weeks. The result is a forecast for 14 days, each with a range."><rect x="196" y="28" width="752" height="364" rx="18" class="panel"/><text x="220" y="66" class="bold good">Demand Forecasting</text><rect x="24" y="92" width="116" height="84" rx="12" class="panel lit"/><text x="82" y="128" class="mid bold">Sales</text><text x="82" y="156" class="mid soft note">of two years</text><rect x="1004" y="92" width="116" height="84" rx="12" class="panel lit"/><text x="1062" y="128" class="mid bold">Forecast</text><text x="1062" y="156" class="mid soft note">for 14 days</text><rect x="220" y="92" width="164" height="84" rx="12" class="gate"/><text x="302" y="128" class="mid bold">Clean them</text><text x="302" y="156" class="mid soft note">Match returns</text><rect x="400" y="92" width="164" height="84" rx="12" class="gate"/><text x="482" y="128" class="mid bold">Hide the future</text><text x="482" y="156" class="mid soft note">26 test dates</text><path d="M384 134L400 134" class="wire"/><rect x="580" y="92" width="164" height="84" rx="12" class="gate"/><text x="662" y="128" class="mid bold">Compare</text><text x="662" y="156" class="mid soft note">With baselines</text><path d="M564 134L580 134" class="wire"/><rect x="760" y="92" width="164" height="84" rx="12" class="gate"/><text x="842" y="128" class="mid bold">Test once</text><text x="842" y="156" class="mid soft note">Last 8 weeks</text><path d="M744 134L760 134" class="wire"/><path d="M140 134L218 134" class="wire"/><path d="M210 127L218 134L210 141" class="wire"/><path d="M924 134L1002 134" class="wire"/><path d="M994 127L1002 134L994 141" class="wire"/><rect x="400" y="226" width="344" height="84" rx="12" class="panel lit"/><text x="572" y="262" class="mid bold">Future check</text><text x="572" y="290" class="mid soft note">Later sales can’t change a forecast</text><path d="M482 226L482 178" class="wire"/><path d="M489 186L482 178L475 186" class="wire"/><path d="M220 334L924 334" class="wire thin"/><text x="572" y="370" class="mid soft">Each forecast comes with a range, not only one number</text></svg><svg viewBox="0 0 400 774" class="visual down" role="img" aria-label="Two years of sales go in. The project cleans them and matches returns to sales, hides the future at 26 test dates, compares each model with simple baselines, and tests the chosen one once on the last 8 weeks. The result is a forecast for 14 days, each with a range."><rect x="20" y="20" width="360" height="62" rx="12" class="panel lit"/><text x="200" y="58" class="mid bold">Sales of two years</text><rect x="8" y="124" width="384" height="526" rx="18" class="panel"/><text x="376" y="160" class="end bold good">Demand Forecasting</text><rect x="24" y="180" width="172" height="84" rx="12" class="gate"/><text x="110" y="216" class="mid bold">Clean them</text><text x="110" y="244" class="mid soft note">Match returns</text><rect x="24" y="282" width="172" height="84" rx="12" class="gate"/><text x="110" y="318" class="mid bold">Hide the future</text><text x="110" y="346" class="mid soft note">26 test dates</text><path d="M110 264L110 282" class="wire"/><rect x="24" y="384" width="172" height="84" rx="12" class="gate"/><text x="110" y="420" class="mid bold">Compare</text><text x="110" y="448" class="mid soft note">With baselines</text><path d="M110 366L110 384" class="wire"/><rect x="24" y="486" width="172" height="84" rx="12" class="gate"/><text x="110" y="522" class="mid bold">Test once</text><text x="110" y="550" class="mid soft note">Last 8 weeks</text><path d="M110 468L110 486" class="wire"/><path d="M110 82L110 178" class="wire"/><path d="M103 170L110 178L117 170" class="wire"/><path d="M110 570L110 690" class="wire"/><path d="M103 682L110 690L117 682" class="wire"/><rect x="216" y="282" width="160" height="84" rx="12" class="panel lit"/><text x="296" y="318" class="mid bold">Future check</text><text x="296" y="346" class="mid soft note">Every model</text><path d="M216 324L198 324" class="wire"/><path d="M206 331L198 324L206 317" class="wire"/><text x="256" y="606" class="mid soft">Each forecast</text><text x="256" y="632" class="mid soft">has a range</text><rect x="20" y="692" width="360" height="62" rx="12" class="panel lit"/><text x="200" y="730" class="mid bold">Forecast for 14 days</text></svg></div>
+        <ol class="points three">
+          <li><h3>Clean the sales</h3><p>Returns are matched to the sale they cancel. Fees and double entries are taken out and counted.</p></li>
+<li><h3>Know when it’s closed</h3><p>Days the shop was shut are left out, so they don’t look like days with no demand.</p></li>
+<li><h3>Replay the past</h3><p>At each of 26 dates, a model only gets the data from before that date.</p></li>
+<li><h3>Compare fairly</h3><p>Every model has to beat simple ones, such as the average of the last 4 same weekdays.</p></li>
+<li><h3>Add a range</h3><p>Each forecast has a low and a high value that should hold 80% of the time.</p></li>
+<li><h3>Test once</h3><p>The last 8 weeks were scored one time. The tool refuses to do it again.</p></li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="results">
+        <h2 id="results">Results</h2>
+        <ul class="figures">
+          <li><strong>8 of 8</strong> <span>forecast dates where it beat the simple average, per product</span></li>
+<li><strong>12%</strong> <span>less error than the simple average, per product</span></li>
+<li><strong>81%</strong> <span>of days fell inside the 80% range</span></li>
+        </ul>
+        <div class="measured">
+          <table>
+            <caption>Error in the final test</caption>
+            <thead><tr><th scope="col">Method</th><th scope="col">Each product</th><th scope="col">Whole shop</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">LightGBM, in use</th><td>0.79</td><td>0.24</td></tr>
+<tr><th scope="row">Exponential smoothing</th><td>0.83</td><td>0.22</td></tr>
+<tr><th scope="row">Average of 4 weeks</th><td>0.90</td><td>0.24</td></tr>
+            </tbody>
+          </table>
+          <div>
+            <h3>What was measured</h3>
+            <p>The number is the total error divided by the units sold (wMAPE). One product on one day is hard to guess, so 0.79 is high. Added up over a week or two it gets much smaller.</p>
+<p>The final test is 15 October to 9 December 2011, the weeks before Christmas. With only one earlier Christmas to learn from, the forecast ran about 30% low as sales climbed.</p>
+<p>The sales are real, from a UK gift wholesaler, shared by UCI.</p>
+            <p><a href="https://github.com/AnoushahWasif/demand-forecasting#results">All results and how to run them</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="decisions">
+        <h2 id="decisions">Decisions that mattered</h2>
+        <ul class="points">
+          <li><h3>Always show the lean</h3><p>Next to the error, each result says if it forecasts too much or too little.</p></li>
+<li><h3>Drop the clever feature</h3><p>“Weeks to Christmas” looked important, but it had only memorised last year. Dropping it cost nothing.</p></li>
+<li><h3>Test for peeking</h3><p>A test multiplies all later sales by 1,000. If a forecast changes, the model has seen the future.</p></li>
+<li><h3>Say when it’s a tie</h3><p>For the whole shop no method clearly wins, so the page says so.</p></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="built">
+        <h2 id="built">Built with</h2>
+        <ul class="tech" aria-label="Built with"><li>Python</li><li>pandas</li><li>LightGBM</li><li>statsmodels</li><li>matplotlib</li><li>uv</li><li>pytest</li><li>GitHub Actions</li><li>Gitleaks</li></ul>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <div class="wrap">
+        <h2>Get in touch</h2>
+        <p class="email"><a href="mailto:anoushahwasif@gmail.com">anoushahwasif@gmail.com</a></p>
+        <p class="profiles"><a href="https://github.com/AnoushahWasif">GitHub</a>
+<a href="https://www.linkedin.com/in/anoushah-wasif-42395b1b8">LinkedIn</a>
+<a href="https://www.kaggle.com/anoushah">Kaggle</a>
+        <a href="../Anoushah_Wasif_CV.pdf">CV (PDF)</a></p>
+      </div>
+    </footer>
+  </body>
+</html>
