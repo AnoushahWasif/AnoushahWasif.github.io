@@ -1,0 +1,153 @@
+<!doctype html>
+<!-- Written by build.mjs from data.mjs and pages.mjs. Change those, not this file. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'" />
+    <title>Video Auto Editor, Anoushah Wasif</title>
+    <meta name="description" content="Finds the silences and “um”s in a talk, lets you check every cut in the browser, then renders the edit. All on your own laptop." />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:title" content="Video Auto Editor, Anoushah Wasif" />
+    <meta property="og:description" content="Finds the silences and “um”s in a talk, lets you check every cut in the browser, then renders the edit. All on your own laptop." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://anoushahwasif.github.io/projects/video-auto-editor.html" />
+    <meta property="og:image" content="https://anoushahwasif.github.io/img/share.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://anoushahwasif.github.io/projects/video-auto-editor.html" />
+    <link rel="icon" href="../img/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../styles.css" />
+    <script src="../theme.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the project</a>
+    <header class="wrap">
+      <div class="top">
+        <a class="name" href="../#top" id="top">Anoushah Wasif</a>
+        <nav aria-label="Main">
+          <a href="../#projects">Projects</a>
+          <a href="../#work">Work</a>
+          <a href="../#skills">Skills</a>
+          <a href="../#education">Education</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="theme" type="button" hidden></button>
+      </div>
+      <div class="hero">
+        <div>
+          <p class="back"><a href="../#projects">All projects</a></p>
+          <h1>Video Auto Editor</h1>
+          <p>Finds the silences and “um”s in a talk, lets you check every cut in the browser, then renders the edit. All on your own laptop.</p>
+          <p class="actions">
+            <a class="main" href="https://github.com/AnoushahWasif/video-auto-editor">See the code</a>
+            <a href="https://github.com/AnoushahWasif/video-auto-editor/blob/main/docs/ARCHITECTURE.md">The design</a>
+          </p>
+        </div>
+        <div class="demo">
+          <fieldset>
+            <legend class="hidden">Video Auto Editor</legend>
+            <label><input type="radio" name="demo" value="off" /> The talk</label>
+            <label><input type="radio" name="demo" value="on" checked /> The cuts</label>
+          </fieldset>
+          <svg viewBox="0 0 640 316" class="visual" role="img" aria-label="A sentence from a talk with two filler words and a long silence. The tool marks all three as cuts, and a person decides on each one.">
+    <text x="28" y="50" class="soft">A piece of the talk</text><g class="scene-off">
+    <rect x="28" y="66" width="584" height="168" rx="12" class="panel"/><text x="50" y="118" class="">So, um, the first thing we need</text><text x="50" y="166" class="soft">(a long silence)</text><text x="50" y="212" class="">is, uh, a clean recording.</text>
+    <text x="28" y="284" class="bold">Two “um”s and a gap to cut by hand.</text></g><g class="scene-on">
+    <rect x="28" y="66" width="584" height="168" rx="12" class="panel"/><text x="50" y="118" class="">So,</text><rect x="88" y="90" width="52" height="42" rx="12" class="tint-bad box-bad"/><text x="114" y="118" class="mid bold bad">um</text><text x="152" y="118" class="">the first thing we need</text><rect x="50" y="138" width="148" height="42" rx="12" class="tint-bad box-bad"/><text x="124" y="166" class="mid bold bad">1.3 s silence</text><text x="50" y="212" class="">is,</text><rect x="80" y="184" width="48" height="42" rx="12" class="tint-bad box-bad"/><text x="104" y="212" class="mid bold bad">uh</text><text x="140" y="212" class="">a clean recording.</text>
+    <text x="28" y="284" class="bold good">Three cuts found. You decide on each one.</text></g>
+  </svg>
+          <p>An example sentence, drawn like the review page.</p>
+        </div>
+      </div>
+      <dl class="facts">
+        <div><dt>Made for</dt><dd>Long talks and lessons</dd></div>
+<div><dt>Runs on</dt><dd>Your own laptop, no upload</dd></div>
+<div><dt>Needs</dt><dd>No graphics card</dd></div>
+<div><dt>Automated tests</dt><dd>More than 460</dd></div>
+      </dl>
+    </header>
+
+    <main class="wrap" id="main">
+      <section aria-labelledby="problem">
+        <h2 id="problem">The problem</h2>
+        <div class="prose"><p>Editing a long talk is mostly removing silences and “um”s, one at a time. It takes much longer than the talk itself.</p>
+<p>Tools that do it for you have their own problems:</p></div>
+        <ul class="points three">
+          <li><h3>They cut words</h3><p>Speech tools are often late by a fraction of a second, enough to clip the next word.</p></li>
+<li><h3>They don’t ask</h3><p>You find out what was removed when you watch the result.</p></li>
+<li><h3>They want an upload</h3><p>A private recording goes to someone else’s server.</p></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="how">
+        <h2 id="how">How it works</h2>
+        <div class="prose"><p>It writes down what was said, finds what to cut and shows you the list. When you’ve checked it, it makes the edited video.</p></div>
+        <div class="flow"><svg viewBox="0 0 1144 420" class="visual across" role="img" aria-label="A video of a talk goes in. The tool writes down every word, finds gaps and filler words using the sound itself, and shows the cuts to a person who decides. Only then does it render the edit with clean joins and subtitles."><rect x="196" y="28" width="752" height="364" rx="18" class="panel"/><text x="220" y="66" class="bold good">Video Auto Editor</text><rect x="24" y="92" width="116" height="84" rx="12" class="panel lit"/><text x="82" y="128" class="mid bold">Video</text><text x="82" y="156" class="mid soft note">of a talk</text><rect x="1004" y="92" width="116" height="84" rx="12" class="panel lit"/><text x="1062" y="128" class="mid bold">Edit</text><text x="1062" y="156" class="mid soft note">and subtitles</text><rect x="220" y="92" width="164" height="84" rx="12" class="gate"/><text x="302" y="128" class="mid bold">Write it down</text><text x="302" y="156" class="mid soft note">Every word</text><rect x="400" y="92" width="164" height="84" rx="12" class="gate"/><text x="482" y="128" class="mid bold">Find the cuts</text><text x="482" y="156" class="mid soft note">Gaps and “um”s</text><path d="M384 134L400 134" class="wire"/><rect x="580" y="92" width="164" height="84" rx="12" class="tint-warn box-warn"/><text x="662" y="128" class="mid bold">Check them</text><text x="662" y="156" class="mid soft note">You decide</text><path d="M564 134L580 134" class="wire"/><rect x="760" y="92" width="164" height="84" rx="12" class="gate"/><text x="842" y="128" class="mid bold">Render</text><text x="842" y="156" class="mid soft note">Clean joins</text><path d="M744 134L760 134" class="wire"/><path d="M140 134L218 134" class="wire"/><path d="M210 127L218 134L210 141" class="wire"/><path d="M924 134L1002 134" class="wire"/><path d="M994 127L1002 134L994 141" class="wire"/><rect x="400" y="226" width="344" height="84" rx="12" class="panel lit"/><text x="572" y="262" class="mid bold">The sound itself</text><text x="572" y="290" class="mid soft note">Cuts go where it’s quiet</text><path d="M482 226L482 178" class="wire"/><path d="M489 186L482 178L475 186" class="wire"/><path d="M220 334L924 334" class="wire thin"/><text x="572" y="370" class="mid soft">It won’t render until a person has checked the cuts</text></svg><svg viewBox="0 0 400 774" class="visual down" role="img" aria-label="A video of a talk goes in. The tool writes down every word, finds gaps and filler words using the sound itself, and shows the cuts to a person who decides. Only then does it render the edit with clean joins and subtitles."><rect x="20" y="20" width="360" height="62" rx="12" class="panel lit"/><text x="200" y="58" class="mid bold">Video of a talk</text><rect x="8" y="124" width="384" height="526" rx="18" class="panel"/><text x="376" y="160" class="end bold good">Video Auto Editor</text><rect x="24" y="180" width="172" height="84" rx="12" class="gate"/><text x="110" y="216" class="mid bold">Write it down</text><text x="110" y="244" class="mid soft note">Every word</text><rect x="24" y="282" width="172" height="84" rx="12" class="gate"/><text x="110" y="318" class="mid bold">Find the cuts</text><text x="110" y="346" class="mid soft note">Gaps and “um”s</text><path d="M110 264L110 282" class="wire"/><rect x="24" y="384" width="172" height="84" rx="12" class="tint-warn box-warn"/><text x="110" y="420" class="mid bold">Check them</text><text x="110" y="448" class="mid soft note">You decide</text><path d="M110 366L110 384" class="wire"/><rect x="24" y="486" width="172" height="84" rx="12" class="gate"/><text x="110" y="522" class="mid bold">Render</text><text x="110" y="550" class="mid soft note">Clean joins</text><path d="M110 468L110 486" class="wire"/><path d="M110 82L110 178" class="wire"/><path d="M103 170L110 178L117 170" class="wire"/><path d="M110 570L110 690" class="wire"/><path d="M103 682L110 690L117 682" class="wire"/><rect x="216" y="282" width="160" height="84" rx="12" class="panel lit"/><text x="296" y="318" class="mid bold">The sound</text><text x="296" y="346" class="mid soft note">Cut where quiet</text><path d="M216 324L198 324" class="wire"/><path d="M206 331L198 324L206 317" class="wire"/><text x="256" y="606" class="mid soft">No render before</text><text x="256" y="632" class="mid soft">you’ve checked</text><rect x="20" y="692" width="360" height="62" rx="12" class="panel lit"/><text x="200" y="730" class="mid bold">Edit and subtitles</text></svg></div>
+        <ol class="points three">
+          <li><h3>Write it down</h3><p>A speech model on the laptop turns the talk into words, each with its time.</p></li>
+<li><h3>Find the cuts</h3><p>Long silences and filler words go on a list, each with a reason.</p></li>
+<li><h3>Cut where it’s quiet</h3><p>Each cut is moved to a quiet spot in the sound. With no quiet spot, it’s left for you.</p></li>
+<li><h3>Check</h3><p>A page in the browser shows the text with the cuts marked. One click keeps or cuts.</p></li>
+<li><h3>Suggest chapters</h3><p>A local AI can suggest chapters. It can only point at lines, never make up a time.</p></li>
+<li><h3>Render</h3><p>Joins get a short fade, subtitles follow the edit, and sound and picture are checked.</p></li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="results">
+        <h2 id="results">Results</h2>
+        <ul class="figures">
+          <li><strong>27 to 3</strong> <span>cuts that clipped other speech, after cutting at quiet spots</span></li>
+<li><strong>110 s</strong> <span>to write down 4.7 minutes of speech on a laptop without a graphics card</span></li>
+<li><strong>1 ms</strong> <span>between sound and picture after 58 pieces were joined</span></li>
+        </ul>
+        <div class="measured">
+          <table>
+            <caption>Cutting 29 filler words, two ways</caption>
+            <thead><tr><th scope="col">Filler words</th><th scope="col">By transcript</th><th scope="col">By sound</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Cut by itself</th><td>28</td><td>16</td></tr>
+<tr><th scope="row">Left for a person</th><td>0</td><td>12</td></tr>
+<tr><th scope="row">Clipped other speech</th><td>27</td><td>3</td></tr>
+<tr><th scope="row">Speech lost, middle value</th><td>140 ms</td><td>0 ms</td></tr>
+            </tbody>
+          </table>
+          <div>
+            <h3>What was measured</h3>
+            <p>“Clipped” means that more than 30 ms of other speech was lost. Cutting by sound does less by itself and leaves the unclear ones to you, and that’s the point.</p>
+<p>The tests use a computer voice reading a script, so the right answer is known to the millisecond. Real speech is messier, and that test comes next.</p>
+<p>The settings were chosen on one set of recordings and scored once on another.</p>
+            <p><a href="https://github.com/AnoushahWasif/video-auto-editor#results">All results and how to run them</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="decisions">
+        <h2 id="decisions">Decisions that mattered</h2>
+        <ul class="points">
+          <li><h3>A person approves</h3><p>The video isn’t made until the list is marked as checked, and a list for another file is refused.</p></li>
+<li><h3>Don’t trust the word times</h3><p>The speech model was late by 170 ms in the middle case, so the cuts come from the sound.</p></li>
+<li><h3>The AI can only point</h3><p>It picks line numbers. Anything else in its answer is dropped, with the reason shown.</p></li>
+<li><h3>Render in small pieces</h3><p>Joining 423 pieces in one go took 709 seconds. In groups of 20 it took 60.</p></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="built">
+        <h2 id="built">Built with</h2>
+        <ul class="tech" aria-label="Built with"><li>Python</li><li>faster-whisper</li><li>FFmpeg</li><li>PyAV</li><li>NumPy</li><li>Ollama</li><li>HTML</li><li>JavaScript</li><li>pytest</li><li>GitHub Actions</li><li>Gitleaks</li></ul>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <div class="wrap">
+        <h2>Get in touch</h2>
+        <p class="email"><a href="mailto:anoushahwasif@gmail.com">anoushahwasif@gmail.com</a></p>
+        <p class="profiles"><a href="https://github.com/AnoushahWasif">GitHub</a>
+<a href="https://www.linkedin.com/in/anoushah-wasif-42395b1b8">LinkedIn</a>
+<a href="https://www.kaggle.com/anoushah">Kaggle</a>
+        <a href="../Anoushah_Wasif_CV.pdf">CV (PDF)</a></p>
+      </div>
+    </footer>
+  </body>
+</html>
