@@ -705,8 +705,31 @@ const textPrintFlow = pipeline({
   footLines: ['The AI’s code', 'isn’t trusted'],
 });
 
-export const demos = { 'agent-firewall': firewallDemo, threatlens: threatlensDemo, 'access-review': accessReviewDemo, 'mcp-security-scanner': scannerDemo, 'islamabad-open-world': islamabadDemo, 'two-pots': twoPotsDemo, 'vuln-triage': vulnTriageDemo, 'aws-misconfig-auditor': awsAuditorDemo, 'prompt-injection-guard': promptGuardDemo, 'phishing-url-detector': phishingDemo, 'network-intrusion-detection': intrusionDemo, 'log-anomaly-detection': logAnomalyDemo, 'dns-server-python': dnsServerDemo, 'home-security-lab': homeLabDemo, 'secure-fastapi-template': secureApiDemo, 'fraud-detection-pipeline': fraudDemo, 'customer-churn-prediction': churnDemo, 'demand-forecasting': demandDemo, 'review-sentiment-insights': sentimentDemo, 'nba-match-predictor': nbaDemo, 'video-auto-editor': vidcutDemo, 'text-to-print': textPrintDemo };
-export const flows = { 'agent-firewall': firewallFlow, threatlens: threatlensFlow, 'access-review': accessReviewFlow, 'mcp-security-scanner': scannerFlow, 'islamabad-open-world': islamabadFlow, 'two-pots': twoPotsFlow, 'vuln-triage': vulnTriageFlow, 'aws-misconfig-auditor': awsAuditorFlow, 'prompt-injection-guard': promptGuardFlow, 'phishing-url-detector': phishingFlow, 'network-intrusion-detection': intrusionFlow, 'log-anomaly-detection': logAnomalyFlow, 'dns-server-python': dnsServerFlow, 'home-security-lab': homeLabFlow, 'secure-fastapi-template': secureApiFlow, 'fraud-detection-pipeline': fraudFlow, 'customer-churn-prediction': churnFlow, 'demand-forecasting': demandFlow, 'review-sentiment-insights': sentimentFlow, 'nba-match-predictor': nbaFlow, 'video-auto-editor': vidcutFlow, 'text-to-print': textPrintFlow };
+// Both failures give the same answer in server.js: "Invalid email or password".
+function authDemo() {
+  const card = (email, password, wrong) => `
+    ${text(28, 50, 'Sign in', 'soft')}
+    ${box(28, 66, 584, 60, wrong === 'email' ? 'tint-bad box-bad' : 'panel')}${text(50, 104, email)}${text(590, 104, wrong === 'email' ? 'No such account' : 'Real account', wrong === 'email' ? 'end bold bad' : 'end soft')}
+    ${box(28, 138, 584, 60, wrong === 'password' ? 'tint-bad box-bad' : 'panel')}${text(50, 176, password)}${text(590, 176, wrong === 'password' ? 'Wrong' : 'Any', wrong === 'password' ? 'end bold bad' : 'end soft')}
+    ${text(28, 246, 'What the page says', 'soft')}${box(28, 262, 584, 72)}${text(50, 306, 'Invalid email or password', 'bold')}`;
+  return `<svg viewBox="0 0 640 412" class="visual" role="img" aria-label="Signing in with an unknown email and signing in with a wrong password both show the same message: Invalid email or password. An attacker can’t tell which accounts exist.">
+    <g class="scene-off">${card('nobody@example.com', '••••••••', 'email')}${text(28, 384, 'It doesn’t say that the account is missing.', 'bold')}</g>
+    <g class="scene-on">${card('sara@example.com', '••••••••', 'password')}${text(28, 384, 'The same words, so nobody learns who has an account.', 'bold good')}</g>
+  </svg>`;
+}
+
+const authFlow = pipeline({
+  title: 'Auth System',
+  from: ['Browser', 'signs in'],
+  steps: [['Slow it down', '100 per 15 min'], ['Check the form', 'Strict rules'], ['Compare it', 'With bcrypt'], ['Give tokens', 'Short and long']],
+  to: ['Dashboard', 'for 15 min'],
+  side: { at: 2, name: 'Only a hash is kept', note: 'Never the password itself', short: ['Hash only', 'No password'] },
+  foot: 'The long token sits in a cookie that page scripts can’t read',
+  footLines: ['Scripts can’t read', 'the long token'],
+});
+
+export const demos = { 'agent-firewall': firewallDemo, threatlens: threatlensDemo, 'access-review': accessReviewDemo, 'mcp-security-scanner': scannerDemo, 'islamabad-open-world': islamabadDemo, 'two-pots': twoPotsDemo, 'vuln-triage': vulnTriageDemo, 'aws-misconfig-auditor': awsAuditorDemo, 'prompt-injection-guard': promptGuardDemo, 'phishing-url-detector': phishingDemo, 'network-intrusion-detection': intrusionDemo, 'log-anomaly-detection': logAnomalyDemo, 'dns-server-python': dnsServerDemo, 'home-security-lab': homeLabDemo, 'secure-fastapi-template': secureApiDemo, 'fraud-detection-pipeline': fraudDemo, 'customer-churn-prediction': churnDemo, 'demand-forecasting': demandDemo, 'review-sentiment-insights': sentimentDemo, 'nba-match-predictor': nbaDemo, 'video-auto-editor': vidcutDemo, 'text-to-print': textPrintDemo, 'auth-system': authDemo };
+export const flows = { 'agent-firewall': firewallFlow, threatlens: threatlensFlow, 'access-review': accessReviewFlow, 'mcp-security-scanner': scannerFlow, 'islamabad-open-world': islamabadFlow, 'two-pots': twoPotsFlow, 'vuln-triage': vulnTriageFlow, 'aws-misconfig-auditor': awsAuditorFlow, 'prompt-injection-guard': promptGuardFlow, 'phishing-url-detector': phishingFlow, 'network-intrusion-detection': intrusionFlow, 'log-anomaly-detection': logAnomalyFlow, 'dns-server-python': dnsServerFlow, 'home-security-lab': homeLabFlow, 'secure-fastapi-template': secureApiFlow, 'fraud-detection-pipeline': fraudFlow, 'customer-churn-prediction': churnFlow, 'demand-forecasting': demandFlow, 'review-sentiment-insights': sentimentFlow, 'nba-match-predictor': nbaFlow, 'video-auto-editor': vidcutFlow, 'text-to-print': textPrintFlow, 'auth-system': authFlow };
 
 const wide = {
   'agent-firewall': () => `
