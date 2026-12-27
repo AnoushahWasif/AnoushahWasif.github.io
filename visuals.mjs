@@ -188,7 +188,7 @@ function scannerFlow(alt) {
   const across = `
     ${box(196, 28, 752, 364, 'panel', 18)}${text(220, 66, 'MCP Security Scanner', 'bold good')}
     ${box(24, 92, 116, 84, 'panel lit')}${text(82, 128, 'Server', 'mid bold')}${text(82, 156, 'or its files', 'mid soft note')}
-    ${box(1004, 92, 116, 84, 'panel lit')}${text(1062, 128, 'Report', 'mid bold')}${text(1062, 156, 'on GitHub too', 'mid soft note')}
+    ${box(1004, 92, 116, 84, 'panel lit')}${text(1062, 128, 'Report', 'mid bold')}${text(1062, 156, 'on GitHub', 'mid soft note')}
     ${steps.map(([name, note], i) => step(220 + i * 180, 92, 164, name, note) + (i ? line(204 + i * 180, 134, 220 + i * 180, 134) : '')).join('')}
     ${arrow(140, 134, 218, 134)}${arrow(924, 134, 1002, 134)}
     ${line(302, 176, 302, 268)}${arrow(302, 268, 398, 268)}${step(400, 226, 344, 'AI checks, if you want them', 'Can add a warning, never remove one', 'tint-warn box-warn')}
