@@ -1212,4 +1212,72 @@ export const pages = {
       ],
     },
   },
+  'review-sentiment-insights': {
+    description: 'Reads Amazon reviews and names what unhappy customers complain about. 93.2% accurate on 400,000 held-out reviews.',
+    tech: ['Python', 'scikit-learn', 'PyTorch', 'Transformers', 'pandas', 'uv', 'pytest', 'GitHub Actions', 'Gitleaks'],
+    more: [['The design', 'docs/ARCHITECTURE.md']],
+    demo: { off: 'One word', on: 'Word groups', caption: 'The review and its score are from the example in the README.' },
+    facts: [
+      ['Made for', 'Shops with many reviews'],
+      ['Data', 'Public Amazon reviews'],
+      ['Runs as', 'A command-line tool'],
+      ['Automated tests', 'More than 140'],
+    ],
+    problem: {
+      title: 'The problem',
+      text: [
+        'A shop with thousands of reviews can see its star rating, but not what to fix. Reading them all takes too long.',
+        'Letting a computer read them has its own problems:',
+      ],
+      points: [
+        ['Words change meaning', '“Bad” is a complaint. “Not bad” is praise. A simple word list gets it wrong.'],
+        ['The same review twice', 'If a review is in both training and test, the score is too good.'],
+        ['Topics nobody can name', 'Automatic topics are often a pile of words. They only help if a person can name them.'],
+      ],
+    },
+    how: {
+      title: 'How it works',
+      text: 'Give it a file of reviews. It marks each one as positive or negative, then names the main complaint in the negative ones.',
+      alt: 'A file of reviews goes in. The tool checks the file, scores each review as good or bad with a model that reads one to three words together, keeps the bad ones, and gives each a topic from a list of 15. The result says what customers complain about, most common first.',
+      steps: [
+        ['Check the file', 'Broken rows are refused with a message, not guessed at.'],
+        ['Score', 'The model looks at groups of one to three words, in the title and the text.'],
+        ['Give a chance', 'Each score is a real chance. When it says 80%, it’s right about 80% of the time.'],
+        ['Name the complaint', 'Negative reviews get one of 15 topics. I read and named each topic by hand.'],
+        ['Count them', 'The list starts with the most common complaint, such as “order never arrived”.'],
+        ['Safe to open', 'A review that starts like a spreadsheet formula is written as plain text.'],
+      ],
+    },
+    results: {
+      title: 'Results',
+      figures: [
+        ['93.2%', 'right on 400,000 test reviews, scored once at the end'],
+        ['21 points', 'better than a ready-made word list on the validation reviews'],
+        ['15', 'complaint topics, each named by hand'],
+      ],
+      caption: 'Models on 20,000 validation reviews',
+      columns: ['Model', 'Right'],
+      rows: [
+        ['Word groups, in use', '93.5%'],
+        ['Linear SVM', '93.1%'],
+        ['Single words', '90.4%'],
+        ['Sentence embeddings', '87.0%'],
+        ['Word list (VADER)', '72.1%'],
+      ],
+      measured: [
+        'The reviews are from the public amazon_polarity set, in English and mostly from before 2014. It has only clearly good and clearly bad ones. 13 reviews that were also in the test were taken out of training.',
+        'I read 50 of its mistakes by hand. Most were mixed reviews, or praise and blame aimed at something else, like the seller.',
+        'With books, films and music set aside, delivery problems and “too small, flimsy” were the most common complaints, at 10.7% each.',
+      ],
+    },
+    decisions: {
+      title: 'Decisions that mattered',
+      items: [
+        ['Word groups fix “not good”', 'On reviews with words like that, accuracy went from 88.9% to 93.9%.'],
+        ['The bigger model lost', 'Sentence embeddings came out 6.5 points lower and took two hours to compute on a laptop.'],
+        ['One look at the test', 'The tool refuses to score the test reviews a second time.'],
+        ['Topics need a name', 'A topic that a person can’t name after reading its reviews isn’t a finding, so it isn’t reported.'],
+      ],
+    },
+  },
 };
