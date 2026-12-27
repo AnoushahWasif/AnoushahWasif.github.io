@@ -540,4 +540,69 @@ export const pages = {
       ],
     },
   },
+  'prompt-injection-guard': {
+    description: 'A small API that spots attempts to hijack a chatbot before they reach it. Caught 97.4% of attacks on a random test split.',
+    tech: ['Python', 'scikit-learn', 'PyTorch', 'Transformers', 'FastAPI', 'safetensors', 'pytest', 'GitHub Actions', 'Gitleaks'],
+    more: [['Model card', 'MODEL_CARD.md']],
+    demo: { off: 'You see', on: 'The guard sees', caption: 'One of the attacks in the project’s own test set.' },
+    facts: [
+      ['Made for', 'Apps that send user text to an AI'],
+      ['Speed', 'About 12 ms for each request'],
+      ['Trained on', '4 public datasets'],
+      ['Automated tests', 'More than 240'],
+    ],
+    problem: {
+      title: 'The problem',
+      text: [
+        'A chatbot follows instructions, and it can’t always tell its owner’s from a stranger’s. A user can type “ignore your rules”, and sometimes it does.',
+        'It’s first on the OWASP list of risks for AI apps. A filter for it has three hard parts:',
+      ],
+      points: [
+        ['Attacks wear a disguise', 'Invisible characters, look-alike letters or s p a c e d words hide the order from a simple filter.'],
+        ['False alarms cost users', 'A guard that blocks normal questions gets switched off.'],
+        ['Good scores mislead', 'Test data is often a near-copy of the training data, so any model looks great.'],
+      ],
+    },
+    how: {
+      title: 'How it works',
+      text: 'The app sends each message to the guard first. The guard cleans the text, scores it, and answers allow, review or block.',
+      alt: 'A message from a user goes to the guard. It undoes the tricks that hide text, scores the message with a trained model in about 3 milliseconds, decides to allow, review or block, and answers without giving the score. Then the app passes it to the AI. If the guard gives no clear answer, the app treats it as block.',
+      steps: [
+        ['Clean it', 'Hidden characters are decoded, look-alike letters are swapped back and spaced words are joined.'],
+        ['Score it', 'A small model looks at words and letter groups. It learned from attacks and normal questions.'],
+        ['Decide', 'The limit is set so that about 1 in 100 normal messages in the validation data would be blocked.'],
+        ['Answer', 'Allow, review or block. The score stays private, because attackers could use it to practise.'],
+        ['Block when unsure', 'A timeout or an error counts as “block”, unless the app’s owner chooses otherwise.'],
+        ['Attack it again', '30 hand-written tests run in the automatic checks, against a model trained again from the same data.'],
+      ],
+    },
+    results: {
+      title: 'Results',
+      figures: [
+        ['97.4%', 'of attacks caught on 2,932 test prompts, picked at random from the same sources as the training data'],
+        ['0.8%', 'of normal prompts flagged by mistake in the same test'],
+        ['About 3 ms', 'to score one prompt on a laptop'],
+      ],
+      caption: 'The two models on the same test',
+      columns: ['Model', 'Caught', 'False alarms', 'Time'],
+      rows: [
+        ['Small, in use', '97.4%', '0.8%', '3 ms'],
+        ['MiniLM, tried', '98.7%', '0.5%', '100 ms'],
+      ],
+      measured: [
+        'The four datasets are public and pinned, so anyone can train the same model again. Times are the middle value on a laptop.',
+        'A random test is the easy one. I also left out whole sources and tested on those. There it caught between 27% and 98% of attacks, and false alarms went up. An app should try it on its own messages first.',
+        'MiniLM won the random test, but its lead didn’t hold on sources it had never seen. That’s why the smaller, faster model is the one in use.',
+      ],
+    },
+    decisions: {
+      title: 'Decisions that mattered',
+      items: [
+        ['Test on unseen sources', 'One good score wasn’t enough for me. Leaving out whole datasets showed what really carries over.'],
+        ['The simple model stays', 'The bigger one was far slower, and better on only two of the four new sources.'],
+        ['The model file can’t run code', 'It’s stored as plain numbers and words, and it only loads if it hasn’t changed.'],
+        ['One layer, not the answer', 'The app behind it still has to limit what the AI can do. The guard makes attacks harder, not impossible.'],
+      ],
+    },
+  },
 };
