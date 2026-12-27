@@ -406,4 +406,71 @@ export const pages = {
       ],
     },
   },
+  'vuln-triage': {
+    description: 'Ranks the known security bugs in a project’s packages by what to fix first, using real attack data and not only severity.',
+    tech: ['Python', 'FastAPI', 'React', 'TypeScript', 'SQLite', 'Ollama', 'Docker', 'SARIF', 'pytest', 'GitHub Actions', 'Semgrep', 'Trivy'],
+    more: [['The design', 'docs/ARCHITECTURE.md']],
+    demo: { off: 'By severity', on: 'Vuln Triage', caption: 'A real scan of LangChain 0.0.200, an old release with 599 findings.' },
+    facts: [
+      ['Made for', 'Developers with too many alerts'],
+      ['Reads', 'Python and npm lockfiles, SBOMs'],
+      ['Runs as', 'Command, web page, GitHub Action'],
+      ['Automated tests', 'More than 880'],
+    ],
+    problem: {
+      title: 'The problem',
+      text: [
+        'Scan an old project for known bugs and you get hundreds of results. Nobody can fix them all this week.',
+        'Most tools sort them by severity. That doesn’t help enough:',
+      ],
+      points: [
+        ['Too many on top', 'Four old projects had 781 findings rated critical or high. That isn’t a to-do list.'],
+        ['The real danger hides', 'A bug that attackers already use can be rated “moderate” and sit in row 456.'],
+        ['No clear next step', 'A list of bugs doesn’t say which upgrade clears the most of them.'],
+      ],
+    },
+    how: {
+      title: 'How it works',
+      text: 'Give it the file that lists a project’s packages. It looks up the known bugs, checks which ones attackers use, and puts the list in order.',
+      alt: 'A lockfile or SBOM goes in. The tool reads the package names and versions, finds known bugs in the OSV database, adds attack data from EPSS and the CISA KEV list, and ranks them. The result is a fix list in order. Only package names, versions and bug ids leave the computer.',
+      steps: [
+        ['Read it', 'It finds every package and its exact version. Lines it can’t read are listed, not guessed.'],
+        ['Find the bugs', 'Each package is looked up in OSV, an open database of known bugs.'],
+        ['Add the danger', 'CISA’s KEV list says what is used in attacks now. EPSS gives the chance that it will be soon.'],
+        ['Rank them', 'Four groups: used now, likely, possible, and unknown. Packages used only in development come last in their group.'],
+        ['Name the upgrade', 'For each package, the smallest upgrade that clears everything fixable.'],
+        ['Stop a bad build', 'It can fail a build when a dangerous bug shows up. A scan that couldn’t finish never passes.'],
+      ],
+    },
+    results: {
+      title: 'Results',
+      figures: [
+        ['139', 'findings to fix first, out of 1,563 in four old projects. They fill the top rows'],
+        ['655', 'findings rated critical or high that can wait, because they aren’t used in attacks or likely to be soon'],
+        ['Under 0.5 s', 'to scan a small project again offline, from the saved answers'],
+      ],
+      caption: 'Where the ones to fix first end up',
+      columns: ['Project', 'Fix first', 'Last one, by severity'],
+      rows: [
+        ['Apache Superset 2.0.0', '9 of 156', 'Row 156'],
+        ['LangChain 0.0.200', '30 of 599', 'Row 570'],
+        ['Bitwarden web 2023.1.0', '33 of 442', 'Row 212'],
+        ['OWASP NodeGoat', '67 of 366', 'Row 329'],
+      ],
+      measured: [
+        'The files are public and were scanned on 20 December 2026. “Fix first” means on the KEV list, in the top 10% for EPSS, or critical with a fix ready. That’s my own rule.',
+        'The table shows how far down you’d have to read in a list sorted by severity. Here, the same findings are the first 9, 30, 33 and 67 rows.',
+        'I also ran two current projects as a check. One had 43 findings and the other none, and nothing in either was urgent.',
+      ],
+    },
+    decisions: {
+      title: 'Decisions that mattered',
+      items: [
+        ['The order comes from data', 'A local AI model can write a short note for each bug, but it can’t change the order.'],
+        ['The AI’s notes are checked', 'A note that names an id, version or link that isn’t in the data is thrown away, and a plain template is used.'],
+        ['The file stays home', 'Only names, versions and bug ids are looked up. The lockfile itself is never sent to those services.'],
+        ['Unfinished isn’t safe', 'If a lookup fails, the build check fails too. A missing answer never turns a build green.'],
+      ],
+    },
+  },
 };

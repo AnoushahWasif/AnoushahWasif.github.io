@@ -295,8 +295,36 @@ const twoPotsFlow = pipeline({
   footLines: ['The pots add up', 'to the balance'],
 });
 
-export const demos = { 'agent-firewall': firewallDemo, threatlens: threatlensDemo, 'access-review': accessReviewDemo, 'mcp-security-scanner': scannerDemo, 'islamabad-open-world': islamabadDemo, 'two-pots': twoPotsDemo };
-export const flows = { 'agent-firewall': firewallFlow, threatlens: threatlensFlow, 'access-review': accessReviewFlow, 'mcp-security-scanner': scannerFlow, 'islamabad-open-world': islamabadFlow, 'two-pots': twoPotsFlow };
+// LangChain v0.0.200: the two findings already used in attacks, and where each order puts them.
+function vulnTriageDemo() {
+  const row = (y, at, name, why, look) => box(28, y, 584, 60, look ? `tint-${look} box-${look}` : 'panel') + text(50, y + 38, at, 'bold') + text(134, y + 38, name, 'mono') + text(590, y + 38, why, `end ${look ? `bold ${look}` : 'soft'}`);
+  const off = `
+    ${row(28, '1', 'another bug', 'No known attacks')}${text(320, 122, '148 more', 'mid soft')}
+    ${row(140, '150', 'pillow 9.5.0', 'Used in attacks', 'warn')}${text(320, 234, '305 more', 'mid soft')}
+    ${row(252, '456', 'starlette', 'Used in attacks', 'warn')}
+    ${text(28, 358, 'The two that matter most are far down the list.', 'bold bad')}`;
+  const on = `
+    ${text(28, 50, 'The first two rows', 'soft')}
+    ${row(68, 'Top', 'pillow 9.5.0', 'Used in attacks', 'warn')}${row(140, 'Top', 'starlette', 'Used in attacks', 'warn')}
+    ${box(28, 212, 584, 100, 'panel')}${text(320, 270, 'then the other 597 findings', 'mid soft')}
+    ${text(28, 358, 'The two already used in attacks come first.', 'bold good')}`;
+  return `<svg viewBox="0 0 640 390" class="visual" role="img" aria-label="Two bugs in LangChain 0.0.200 are already used in attacks. Sorted by severity they are in rows 150 and 456. Vuln Triage puts them in the first two rows.">
+    <g class="scene-off">${off}</g><g class="scene-on">${on}</g>
+  </svg>`;
+}
+
+const vulnTriageFlow = pipeline({
+  title: 'Vuln Triage',
+  from: ['Lockfile', 'or SBOM'],
+  steps: [['Read it', 'Names, versions'], ['Find the bugs', 'OSV database'], ['Add the danger', 'EPSS and KEV'], ['Rank them', 'Worst first']],
+  to: ['Fix list', 'in order'],
+  side: { at: 2, name: 'Attack data', note: 'Used in attacks now, or likely soon', short: ['Attack data', 'Now or soon'] },
+  foot: 'Only package names, versions and bug ids leave the computer',
+  footLines: ['The file stays', 'on the computer'],
+});
+
+export const demos = { 'agent-firewall': firewallDemo, threatlens: threatlensDemo, 'access-review': accessReviewDemo, 'mcp-security-scanner': scannerDemo, 'islamabad-open-world': islamabadDemo, 'two-pots': twoPotsDemo, 'vuln-triage': vulnTriageDemo };
+export const flows = { 'agent-firewall': firewallFlow, threatlens: threatlensFlow, 'access-review': accessReviewFlow, 'mcp-security-scanner': scannerFlow, 'islamabad-open-world': islamabadFlow, 'two-pots': twoPotsFlow, 'vuln-triage': vulnTriageFlow };
 
 const wide = {
   'agent-firewall': () => `
