@@ -606,8 +606,35 @@ const demandFlow = pipeline({
   footLines: ['Each forecast', 'has a range'],
 });
 
-export const demos = { 'agent-firewall': firewallDemo, threatlens: threatlensDemo, 'access-review': accessReviewDemo, 'mcp-security-scanner': scannerDemo, 'islamabad-open-world': islamabadDemo, 'two-pots': twoPotsDemo, 'vuln-triage': vulnTriageDemo, 'aws-misconfig-auditor': awsAuditorDemo, 'prompt-injection-guard': promptGuardDemo, 'phishing-url-detector': phishingDemo, 'network-intrusion-detection': intrusionDemo, 'log-anomaly-detection': logAnomalyDemo, 'dns-server-python': dnsServerDemo, 'home-security-lab': homeLabDemo, 'secure-fastapi-template': secureApiDemo, 'fraud-detection-pipeline': fraudDemo, 'customer-churn-prediction': churnDemo, 'demand-forecasting': demandDemo };
-export const flows = { 'agent-firewall': firewallFlow, threatlens: threatlensFlow, 'access-review': accessReviewFlow, 'mcp-security-scanner': scannerFlow, 'islamabad-open-world': islamabadFlow, 'two-pots': twoPotsFlow, 'vuln-triage': vulnTriageFlow, 'aws-misconfig-auditor': awsAuditorFlow, 'prompt-injection-guard': promptGuardFlow, 'phishing-url-detector': phishingFlow, 'network-intrusion-detection': intrusionFlow, 'log-anomaly-detection': logAnomalyFlow, 'dns-server-python': dnsServerFlow, 'home-security-lab': homeLabFlow, 'secure-fastapi-template': secureApiFlow, 'fraud-detection-pipeline': fraudFlow, 'customer-churn-prediction': churnFlow, 'demand-forecasting': demandFlow };
+// The README's example review and its score.
+function sentimentDemo() {
+  const words = [['Not', 42, 58], ['bad', 108, 58], ['at', 174, 42], ['all', 224, 46], ['sturdy', 278, 84], ['and', 370, 58], ['works', 436, 80], ['well', 524, 62]];
+  const review = `${text(28, 50, 'A review', 'soft')}${box(28, 66, 584, 96)}`;
+  const off = `
+    ${words.map(([word, x, width]) => box(x, 90, width, 48, word === 'bad' ? 'tint-bad box-bad' : 'panel') + text(x + width / 2, 121, word, word === 'bad' ? 'mid bold bad' : 'mid')).join('')}
+    ${text(28, 208, 'One word at a time', 'soft')}${box(28, 224, 584, 84, 'tint-bad box-bad')}${text(50, 274, 'Looks like a complaint', 'bold bad')}
+    ${text(28, 358, 'But that isn’t what the review says.', 'bold')}`;
+  const on = `
+    ${text(50, 121, '“Not bad at all, sturdy and works well”', 'bold')}
+    ${text(28, 208, 'Up to three words together', 'soft')}${box(28, 224, 584, 84, 'tint-good box-good')}${text(50, 274, 'Positive', 'bold good')}${text(590, 274, 'Score 0.99', 'end bold good')}
+    ${text(28, 358, '“Not bad” is read as praise.', 'bold good')}`;
+  return `<svg viewBox="0 0 640 390" class="visual" role="img" aria-label="A review says: not bad at all, sturdy and works well. The word bad alone looks like a complaint. Read in groups of up to three words, the model scores it 0.99 positive.">
+    ${review}<g class="scene-off">${off}</g><g class="scene-on">${on}</g>
+  </svg>`;
+}
+
+const sentimentFlow = pipeline({
+  title: 'Review Sentiment',
+  from: ['Reviews', 'in a file'],
+  steps: [['Check the file', 'Clear errors'], ['Score each one', 'Good or bad'], ['Keep the bad', 'Complaints'], ['Name the topic', '15 topics']],
+  to: ['Top issues', 'in order'],
+  side: { at: 1, name: 'Trained model', note: 'Reads one to three words together', short: ['Model', '1 to 3 words'] },
+  foot: 'It counts what unhappy customers complain about, most common first',
+  footLines: ['Most common', 'complaint first'],
+});
+
+export const demos = { 'agent-firewall': firewallDemo, threatlens: threatlensDemo, 'access-review': accessReviewDemo, 'mcp-security-scanner': scannerDemo, 'islamabad-open-world': islamabadDemo, 'two-pots': twoPotsDemo, 'vuln-triage': vulnTriageDemo, 'aws-misconfig-auditor': awsAuditorDemo, 'prompt-injection-guard': promptGuardDemo, 'phishing-url-detector': phishingDemo, 'network-intrusion-detection': intrusionDemo, 'log-anomaly-detection': logAnomalyDemo, 'dns-server-python': dnsServerDemo, 'home-security-lab': homeLabDemo, 'secure-fastapi-template': secureApiDemo, 'fraud-detection-pipeline': fraudDemo, 'customer-churn-prediction': churnDemo, 'demand-forecasting': demandDemo, 'review-sentiment-insights': sentimentDemo };
+export const flows = { 'agent-firewall': firewallFlow, threatlens: threatlensFlow, 'access-review': accessReviewFlow, 'mcp-security-scanner': scannerFlow, 'islamabad-open-world': islamabadFlow, 'two-pots': twoPotsFlow, 'vuln-triage': vulnTriageFlow, 'aws-misconfig-auditor': awsAuditorFlow, 'prompt-injection-guard': promptGuardFlow, 'phishing-url-detector': phishingFlow, 'network-intrusion-detection': intrusionFlow, 'log-anomaly-detection': logAnomalyFlow, 'dns-server-python': dnsServerFlow, 'home-security-lab': homeLabFlow, 'secure-fastapi-template': secureApiFlow, 'fraud-detection-pipeline': fraudFlow, 'customer-churn-prediction': churnFlow, 'demand-forecasting': demandFlow, 'review-sentiment-insights': sentimentFlow };
 
 const wide = {
   'agent-firewall': () => `
