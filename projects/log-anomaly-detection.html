@@ -1,0 +1,157 @@
+<!doctype html>
+<!-- Written by build.mjs from data.mjs and pages.mjs. Change those, not this file. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'" />
+    <title>Log Anomaly Detection, Anoushah Wasif</title>
+    <meta name="description" content="Finds failing jobs in 11.2 million log lines. Catches 97.9% of failing HDFS test blocks at 20 alerts per 1,000, with no labels in training." />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:title" content="Log Anomaly Detection, Anoushah Wasif" />
+    <meta property="og:description" content="Finds failing jobs in 11.2 million log lines. Catches 97.9% of failing HDFS test blocks at 20 alerts per 1,000, with no labels in training." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://anoushahwasif.github.io/projects/log-anomaly-detection.html" />
+    <meta property="og:image" content="https://anoushahwasif.github.io/img/share.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://anoushahwasif.github.io/projects/log-anomaly-detection.html" />
+    <link rel="icon" href="../img/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../styles.css" />
+    <script src="../theme.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the project</a>
+    <header class="wrap">
+      <div class="top">
+        <a class="name" href="../#top" id="top">Anoushah Wasif</a>
+        <nav aria-label="Main">
+          <a href="../#projects">Projects</a>
+          <a href="../#work">Work</a>
+          <a href="../#skills">Skills</a>
+          <a href="../#education">Education</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="theme" type="button" hidden></button>
+      </div>
+      <div class="hero">
+        <div>
+          <p class="back"><a href="../#projects">All projects</a></p>
+          <h1>Log Anomaly Detection</h1>
+          <p>Finds failing jobs in 11.2 million log lines. Catches 97.9% of failing HDFS test blocks at 20 alerts per 1,000, with no labels in training.</p>
+          <p class="actions">
+            <a class="main" href="https://github.com/AnoushahWasif/log-anomaly-detection">See the code</a>
+            <a href="https://github.com/AnoushahWasif/log-anomaly-detection/blob/main/docs/RESULTS.md">All the results</a>
+          </p>
+        </div>
+        <div class="demo">
+          <fieldset>
+            <legend class="hidden">Log Anomaly Detection</legend>
+            <label><input type="radio" name="demo" value="off" /> The log</label>
+            <label><input type="radio" name="demo" value="on" checked /> The ranked list</label>
+          </fieldset>
+          <svg viewBox="0 0 640 386" class="visual" role="img" aria-label="Five ordinary-looking log messages. The tool ranks one storage block first because it logged an empty packet message that no normal training block ever logged.">
+    <g class="scene-off">
+    <text x="28" y="50" class="soft">A few of 11.2 million lines</text><rect x="28" y="66" width="584" height="238" rx="12" class="panel"/>
+    <text x="50" y="108" class="mono">Receiving block</text><text x="50" y="152" class="mono">PacketResponder 1 terminating</text><text x="50" y="196" class="mono">Received block of size 67108864</text><text x="50" y="240" class="mono">Receiving empty packet for block</text><text x="50" y="284" class="mono">PacketResponder 0 terminating</text>
+    <text x="28" y="354" class="bold">Which line is the problem?</text></g><g class="scene-on">
+    <text x="28" y="50" class="soft">First in the ranked list</text><rect x="28" y="66" width="584" height="238" rx="12" class="tint-warn box-warn"/>
+    <text x="50" y="112" class="mono bold">blk_-8338611834813524437</text><text x="50" y="160" class="soft">16 lines, score 18.1</text>
+    <text x="50" y="214" class="mono">Receiving empty packet for block</text><text x="50" y="262" class="bold warn">No normal training block ever logged this.</text>
+    <text x="28" y="354" class="bold good">The odd one comes first, with the reason.</text></g>
+  </svg>
+          <p>The first row of a real result. The log is HDFS, a public one from a large storage system.</p>
+        </div>
+      </div>
+      <dl class="facts">
+        <div><dt>Made for</dt><dd>People who read logs</dd></div>
+<div><dt>Data</dt><dd>11.2 million lines, 575,061 blocks</dd></div>
+<div><dt>Compared</dt><dd>14 detectors on one test</dd></div>
+<div><dt>Automated tests</dt><dd>More than 490</dd></div>
+      </dl>
+    </header>
+
+    <main class="wrap" id="main">
+      <section aria-labelledby="problem">
+        <h2 id="problem">The problem</h2>
+        <div class="prose"><p>A big storage system writes millions of log lines a day. When something fails, the clue is in there, but nobody can read it all.</p>
+<p>Searching for words like “error” isn’t enough:</p></div>
+        <ul class="points three">
+          <li><h3>Failures are quiet</h3><p>A failing job often logs only normal-looking lines, in the wrong order or one too few.</p></li>
+<li><h3>Loud lines are harmless</h3><p>For hours in this log, a harmless line with the word “exception” was everywhere.</p></li>
+<li><h3>Nobody labels logs</h3><p>Most teams don’t have a list of past failures to learn from.</p></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="how">
+        <h2 id="how">How it works</h2>
+        <div class="prose"><p>It turns each line into a template, puts together the lines about the same storage block, and compares each block with what normal ones do.</p></div>
+        <div class="flow"><svg viewBox="0 0 1144 420" class="visual across" role="img" aria-label="A system log goes in line by line. The tool turns lines into templates, groups them by storage block, compares each block with the usual order of steps, and ranks the oddest first. The result is a short list with a reason for each block."><rect x="196" y="28" width="752" height="364" rx="18" class="panel"/><text x="220" y="66" class="bold good">Log Anomaly Detection</text><rect x="24" y="92" width="116" height="84" rx="12" class="panel lit"/><text x="82" y="128" class="mid bold">System log</text><text x="82" y="156" class="mid soft note">line by line</text><rect x="1004" y="92" width="116" height="84" rx="12" class="panel lit"/><text x="1062" y="128" class="mid bold">Short list</text><text x="1062" y="156" class="mid soft note">with reasons</text><rect x="220" y="92" width="164" height="84" rx="12" class="gate"/><text x="302" y="128" class="mid bold">Read lines</text><text x="302" y="156" class="mid soft note">Into templates</text><rect x="400" y="92" width="164" height="84" rx="12" class="gate"/><text x="482" y="128" class="mid bold">Group them</text><text x="482" y="156" class="mid soft note">One per block</text><path d="M384 134L400 134" class="wire"/><rect x="580" y="92" width="164" height="84" rx="12" class="gate"/><text x="662" y="128" class="mid bold">Compare</text><text x="662" y="156" class="mid soft note">With normal</text><path d="M564 134L580 134" class="wire"/><rect x="760" y="92" width="164" height="84" rx="12" class="gate"/><text x="842" y="128" class="mid bold">Rank</text><text x="842" y="156" class="mid soft note">Oddest first</text><path d="M744 134L760 134" class="wire"/><path d="M140 134L218 134" class="wire"/><path d="M210 127L218 134L210 141" class="wire"/><path d="M924 134L1002 134" class="wire"/><path d="M994 127L1002 134L994 141" class="wire"/><rect x="400" y="226" width="344" height="84" rx="12" class="panel lit"/><text x="572" y="262" class="mid bold">What normal looks like</text><text x="572" y="290" class="mid soft note">Which step follows which</text><path d="M662 226L662 178" class="wire"/><path d="M669 186L662 178L655 186" class="wire"/><path d="M220 334L924 334" class="wire thin"/><text x="572" y="370" class="mid soft">A person reads the top of the list, not millions of lines</text></svg><svg viewBox="0 0 400 774" class="visual down" role="img" aria-label="A system log goes in line by line. The tool turns lines into templates, groups them by storage block, compares each block with the usual order of steps, and ranks the oddest first. The result is a short list with a reason for each block."><rect x="20" y="20" width="360" height="62" rx="12" class="panel lit"/><text x="200" y="58" class="mid bold">System log line by line</text><rect x="8" y="124" width="384" height="526" rx="18" class="panel"/><text x="376" y="160" class="end bold good">Log Anomaly Detection</text><rect x="24" y="180" width="172" height="84" rx="12" class="gate"/><text x="110" y="216" class="mid bold">Read lines</text><text x="110" y="244" class="mid soft note">Into templates</text><rect x="24" y="282" width="172" height="84" rx="12" class="gate"/><text x="110" y="318" class="mid bold">Group them</text><text x="110" y="346" class="mid soft note">One per block</text><path d="M110 264L110 282" class="wire"/><rect x="24" y="384" width="172" height="84" rx="12" class="gate"/><text x="110" y="420" class="mid bold">Compare</text><text x="110" y="448" class="mid soft note">With normal</text><path d="M110 366L110 384" class="wire"/><rect x="24" y="486" width="172" height="84" rx="12" class="gate"/><text x="110" y="522" class="mid bold">Rank</text><text x="110" y="550" class="mid soft note">Oddest first</text><path d="M110 468L110 486" class="wire"/><path d="M110 82L110 178" class="wire"/><path d="M103 170L110 178L117 170" class="wire"/><path d="M110 570L110 690" class="wire"/><path d="M103 682L110 690L117 682" class="wire"/><rect x="216" y="384" width="160" height="84" rx="12" class="panel lit"/><text x="296" y="420" class="mid bold">Normal</text><text x="296" y="448" class="mid soft note">Step by step</text><path d="M216 426L198 426" class="wire"/><path d="M206 433L198 426L206 419" class="wire"/><text x="256" y="606" class="mid soft">Read the top,</text><text x="256" y="632" class="mid soft">not every line</text><rect x="20" y="692" width="360" height="62" rx="12" class="panel lit"/><text x="200" y="730" class="mid bold">Short list with reasons</text></svg></div>
+        <ol class="points three">
+          <li><h3>Read the lines</h3><p>Numbers and names are taken out, so 11.2 million lines become a small set of message types.</p></li>
+<li><h3>Group them</h3><p>All lines about one storage block make one story, from the first line to the last.</p></li>
+<li><h3>Clean the training data</h3><p>A first model (PCA) drops the odd-looking blocks, without being told which ones failed.</p></li>
+<li><h3>Learn the order</h3><p>From the rest, it counts which message follows which. That’s the whole second model.</p></li>
+<li><h3>Rank</h3><p>Blocks with surprising steps come first. An alert budget decides how many to show.</p></li>
+<li><h3>Give the reason</h3><p>Each result says what was odd, such as a message that no normal block ever logged.</p></li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="results">
+        <h2 id="results">Results</h2>
+        <ul class="figures">
+          <li><strong>97.9%</strong> <span>of failing test blocks caught at 20 alerts per 1,000, with no labels in training</span></li>
+<li><strong>115,007</strong> <span>blocks in the test. 1,679 of them were failing</span></li>
+<li><strong>57 s</strong> <span>to rank the last 2 million lines of the log on a laptop</span></li>
+        </ul>
+        <div class="measured">
+          <table>
+            <caption>Failures caught by each method</caption>
+            <thead><tr><th scope="col">Method</th><th scope="col">Learns from</th><th scope="col">Caught</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">PCA, then order</th><td>Any blocks</td><td>97.9%</td></tr>
+<tr><th scope="row">PCA alone</th><td>Any blocks</td><td>96.4%</td></tr>
+<tr><th scope="row">Search for 3 words</th><td>Nothing</td><td>49.4%</td></tr>
+<tr><th scope="row">Order alone</th><td>Normal blocks</td><td>99.3%</td></tr>
+<tr><th scope="row">LSTM network</th><td>Normal blocks</td><td>97.7%</td></tr>
+            </tbody>
+          </table>
+          <div>
+            <h3>What was measured</h3>
+            <p>The log is HDFS from Loghub, 38.7 hours of one system. The models train on the first 60% of blocks and are tested on the last 20%, as in real life, where the future is unknown.</p>
+<p>“Normal blocks” means someone already sorted out the failures. The first three methods don’t need that, though a labelled part in the middle was used to choose the settings. The ranked list at the top and the 57 seconds use “Order alone”.</p>
+<p>I looked at the test results while I was building, so they’re careful development numbers. The labels come from Loghub’s own rules.</p>
+            <p><a href="https://github.com/AnoushahWasif/log-anomaly-detection#results">All results and how to run them</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="decisions">
+        <h2 id="decisions">Decisions that mattered</h2>
+        <ul class="points">
+          <li><h3>Clean first, then count</h3><p>A few failures hidden in the training data ruin the counts. Dropping the odd blocks first fixed that.</p></li>
+<li><h3>Simple beat deep</h3><p>Counting pairs of steps did better than a small neural network, and it can say why.</p></li>
+<li><h3>Split by time</h3><p>A random split moved the scores as much as changing the model did, so I train on the past only.</p></li>
+<li><h3>Reasons are safe to open</h3><p>Log text can come from an attacker. The list is written so a spreadsheet can’t run it as a formula.</p></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="built">
+        <h2 id="built">Built with</h2>
+        <ul class="tech" aria-label="Built with"><li>Python</li><li>NumPy</li><li>PyArrow</li><li>scikit-learn</li><li>PyTorch</li><li>uv</li><li>mypy</li><li>pytest</li><li>GitHub Actions</li><li>Semgrep</li><li>Gitleaks</li></ul>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <div class="wrap">
+        <h2>Get in touch</h2>
+        <p class="email"><a href="mailto:anoushahwasif@gmail.com">anoushahwasif@gmail.com</a></p>
+        <p class="profiles"><a href="https://github.com/AnoushahWasif">GitHub</a>
+<a href="https://www.linkedin.com/in/anoushah-wasif-42395b1b8">LinkedIn</a>
+<a href="https://www.kaggle.com/anoushah">Kaggle</a>
+        <a href="../Anoushah_Wasif_CV.pdf">CV (PDF)</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

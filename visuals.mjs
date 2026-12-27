@@ -428,8 +428,35 @@ const intrusionFlow = pipeline({
   footLines: ['Each alert', 'has its reasons'],
 });
 
-export const demos = { 'agent-firewall': firewallDemo, threatlens: threatlensDemo, 'access-review': accessReviewDemo, 'mcp-security-scanner': scannerDemo, 'islamabad-open-world': islamabadDemo, 'two-pots': twoPotsDemo, 'vuln-triage': vulnTriageDemo, 'aws-misconfig-auditor': awsAuditorDemo, 'prompt-injection-guard': promptGuardDemo, 'phishing-url-detector': phishingDemo, 'network-intrusion-detection': intrusionDemo };
-export const flows = { 'agent-firewall': firewallFlow, threatlens: threatlensFlow, 'access-review': accessReviewFlow, 'mcp-security-scanner': scannerFlow, 'islamabad-open-world': islamabadFlow, 'two-pots': twoPotsFlow, 'vuln-triage': vulnTriageFlow, 'aws-misconfig-auditor': awsAuditorFlow, 'prompt-injection-guard': promptGuardFlow, 'phishing-url-detector': phishingFlow, 'network-intrusion-detection': intrusionFlow };
+// The first row of the README's example output. The other messages are ordinary ones from the same log.
+function logAnomalyDemo() {
+  const lines = ['Receiving block', 'PacketResponder 1 terminating', 'Received block of size 67108864', 'Receiving empty packet for block', 'PacketResponder 0 terminating'];
+  const off = `
+    ${text(28, 50, 'A few of 11.2 million lines', 'soft')}${box(28, 66, 584, 238)}
+    ${lines.map((line, i) => text(50, 108 + i * 44, line, 'mono')).join('')}
+    ${text(28, 354, 'Which line is the problem?', 'bold')}`;
+  const on = `
+    ${text(28, 50, 'First in the ranked list', 'soft')}${box(28, 66, 584, 238, 'tint-warn box-warn')}
+    ${text(50, 112, 'blk_-8338611834813524437', 'mono bold')}${text(50, 160, '16 lines, score 18.1', 'soft')}
+    ${text(50, 214, 'Receiving empty packet for block', 'mono')}${text(50, 262, 'No normal training block ever logged this.', 'bold warn')}
+    ${text(28, 354, 'The odd one comes first, with the reason.', 'bold good')}`;
+  return `<svg viewBox="0 0 640 386" class="visual" role="img" aria-label="Five ordinary-looking log messages. The tool ranks one storage block first because it logged an empty packet message that no normal training block ever logged.">
+    <g class="scene-off">${off}</g><g class="scene-on">${on}</g>
+  </svg>`;
+}
+
+const logAnomalyFlow = pipeline({
+  title: 'Log Anomaly Detection',
+  from: ['System log', 'line by line'],
+  steps: [['Read lines', 'Into templates'], ['Group them', 'One per block'], ['Compare', 'With normal'], ['Rank', 'Oddest first']],
+  to: ['Short list', 'with reasons'],
+  side: { at: 2, name: 'What normal looks like', note: 'Which step follows which', short: ['Normal', 'Step by step'] },
+  foot: 'A person reads the top of the list, not millions of lines',
+  footLines: ['Read the top,', 'not every line'],
+});
+
+export const demos = { 'agent-firewall': firewallDemo, threatlens: threatlensDemo, 'access-review': accessReviewDemo, 'mcp-security-scanner': scannerDemo, 'islamabad-open-world': islamabadDemo, 'two-pots': twoPotsDemo, 'vuln-triage': vulnTriageDemo, 'aws-misconfig-auditor': awsAuditorDemo, 'prompt-injection-guard': promptGuardDemo, 'phishing-url-detector': phishingDemo, 'network-intrusion-detection': intrusionDemo, 'log-anomaly-detection': logAnomalyDemo };
+export const flows = { 'agent-firewall': firewallFlow, threatlens: threatlensFlow, 'access-review': accessReviewFlow, 'mcp-security-scanner': scannerFlow, 'islamabad-open-world': islamabadFlow, 'two-pots': twoPotsFlow, 'vuln-triage': vulnTriageFlow, 'aws-misconfig-auditor': awsAuditorFlow, 'prompt-injection-guard': promptGuardFlow, 'phishing-url-detector': phishingFlow, 'network-intrusion-detection': intrusionFlow, 'log-anomaly-detection': logAnomalyFlow };
 
 const wide = {
   'agent-firewall': () => `

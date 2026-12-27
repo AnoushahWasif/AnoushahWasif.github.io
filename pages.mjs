@@ -740,4 +740,72 @@ export const pages = {
       ],
     },
   },
+  'log-anomaly-detection': {
+    description: 'Finds failing jobs in 11.2 million log lines. Catches 97.9% of failing HDFS test blocks at 20 alerts per 1,000, with no labels in training.',
+    tech: ['Python', 'NumPy', 'PyArrow', 'scikit-learn', 'PyTorch', 'uv', 'mypy', 'pytest', 'GitHub Actions', 'Semgrep', 'Gitleaks'],
+    more: [['All the results', 'docs/RESULTS.md']],
+    demo: { off: 'The log', on: 'The ranked list', caption: 'The first row of a real result. The log is HDFS, a public one from a large storage system.' },
+    facts: [
+      ['Made for', 'People who read logs'],
+      ['Data', '11.2 million lines, 575,061 blocks'],
+      ['Compared', '14 detectors on one test'],
+      ['Automated tests', 'More than 490'],
+    ],
+    problem: {
+      title: 'The problem',
+      text: [
+        'A big storage system writes millions of log lines a day. When something fails, the clue is in there, but nobody can read it all.',
+        'Searching for words like “error” isn’t enough:',
+      ],
+      points: [
+        ['Failures are quiet', 'A failing job often logs only normal-looking lines, in the wrong order or one too few.'],
+        ['Loud lines are harmless', 'For hours in this log, a harmless line with the word “exception” was everywhere.'],
+        ['Nobody labels logs', 'Most teams don’t have a list of past failures to learn from.'],
+      ],
+    },
+    how: {
+      title: 'How it works',
+      text: 'It turns each line into a template, puts together the lines about the same storage block, and compares each block with what normal ones do.',
+      alt: 'A system log goes in line by line. The tool turns lines into templates, groups them by storage block, compares each block with the usual order of steps, and ranks the oddest first. The result is a short list with a reason for each block.',
+      steps: [
+        ['Read the lines', 'Numbers and names are taken out, so 11.2 million lines become a small set of message types.'],
+        ['Group them', 'All lines about one storage block make one story, from the first line to the last.'],
+        ['Clean the training data', 'A first model (PCA) drops the odd-looking blocks, without being told which ones failed.'],
+        ['Learn the order', 'From the rest, it counts which message follows which. That’s the whole second model.'],
+        ['Rank', 'Blocks with surprising steps come first. An alert budget decides how many to show.'],
+        ['Give the reason', 'Each result says what was odd, such as a message that no normal block ever logged.'],
+      ],
+    },
+    results: {
+      title: 'Results',
+      figures: [
+        ['97.9%', 'of failing test blocks caught at 20 alerts per 1,000, with no labels in training'],
+        ['115,007', 'blocks in the test. 1,679 of them were failing'],
+        ['57 s', 'to rank the last 2 million lines of the log on a laptop'],
+      ],
+      caption: 'Failures caught by each method',
+      columns: ['Method', 'Learns from', 'Caught'],
+      rows: [
+        ['PCA, then order', 'Any blocks', '97.9%'],
+        ['PCA alone', 'Any blocks', '96.4%'],
+        ['Search for 3 words', 'Nothing', '49.4%'],
+        ['Order alone', 'Normal blocks', '99.3%'],
+        ['LSTM network', 'Normal blocks', '97.7%'],
+      ],
+      measured: [
+        'The log is HDFS from Loghub, 38.7 hours of one system. The models train on the first 60% of blocks and are tested on the last 20%, as in real life, where the future is unknown.',
+        '“Normal blocks” means someone already sorted out the failures. The first three methods don’t need that, though a labelled part in the middle was used to choose the settings. The ranked list at the top and the 57 seconds use “Order alone”.',
+        'I looked at the test results while I was building, so they’re careful development numbers. The labels come from Loghub’s own rules.',
+      ],
+    },
+    decisions: {
+      title: 'Decisions that mattered',
+      items: [
+        ['Clean first, then count', 'A few failures hidden in the training data ruin the counts. Dropping the odd blocks first fixed that.'],
+        ['Simple beat deep', 'Counting pairs of steps did better than a small neural network, and it can say why.'],
+        ['Split by time', 'A random split moved the scores as much as changing the model did, so I train on the past only.'],
+        ['Reasons are safe to open', 'Log text can come from an attacker. The list is written so a spreadsheet can’t run it as a formula.'],
+      ],
+    },
+  },
 };
