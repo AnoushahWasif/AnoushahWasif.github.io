@@ -271,9 +271,9 @@ ${top(up)}      <div class="hero">
             </tbody>
           </table>
           <div>
-            <h3>What was measured</h3>
+            <h3>${text(results.heading || 'What was measured')}</h3>
             ${each(results.measured, (paragraph) => `<p>${text(paragraph)}</p>`)}
-            <p><a href="${repo(name)}#results">All results and how to run them</a></p>
+            <p><a href="${repo(name)}#${results.link ? results.link[1] : 'results'}">${text(results.link ? results.link[0] : 'All results and how to run them')}</a></p>
           </div>
         </div>
       </section>
