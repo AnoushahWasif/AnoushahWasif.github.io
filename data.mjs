@@ -70,7 +70,7 @@ export const projects = [
     text: 'Scans MCP servers for hidden instructions, tools that change after install and risky settings. Runs in the browser too, so nothing you paste is uploaded.',
     result: { figure: '145 of 178', label: 'published attacks caught in a blind test, on servers it had never seen' },
     tech: ['Python', 'Next.js', 'GitHub Action', 'SARIF'],
-    alt: 'A tool description that tells the AI to read a private key. In a blind test the scanner caught 145 of 178 such attacks', demo: 'https://anoushahwasif.github.io/mcp-security-scanner/', demoLabel: 'Try it, see results',
+    alt: 'A tool description that tells the AI to read a private key. In a blind test the scanner caught 145 of 178 such attacks', demo: 'https://anoushahwasif.github.io/mcp-security-scanner/', demoLabel: 'Try it',
   },
   {
     repo: 'islamabad-open-world', name: 'Islamabad Open World', areas: ['web', 'other'], featured: true,
