@@ -323,8 +323,34 @@ const vulnTriageFlow = pipeline({
   footLines: ['The file stays', 'on the computer'],
 });
 
-export const demos = { 'agent-firewall': firewallDemo, threatlens: threatlensDemo, 'access-review': accessReviewDemo, 'mcp-security-scanner': scannerDemo, 'islamabad-open-world': islamabadDemo, 'two-pots': twoPotsDemo, 'vuln-triage': vulnTriageDemo };
-export const flows = { 'agent-firewall': firewallFlow, threatlens: threatlensFlow, 'access-review': accessReviewFlow, 'mcp-security-scanner': scannerFlow, 'islamabad-open-world': islamabadFlow, 'two-pots': twoPotsFlow, 'vuln-triage': vulnTriageFlow };
+// One finding from the demo report in the repo (IAM-003). The account is made up.
+function awsAuditorDemo() {
+  const off = `
+    ${box(28, 28, 584, 218)}${text(50, 66, 'user / dev-alice', 'soft')}
+    ${[['password_enabled', 'true'], ['mfa_active', 'false'], ['password_last_used', '2026-12-15']].map(([name, value], i) => text(50, 116 + i * 48, name, 'mono') + text(590, 116 + i * 48, value, 'end mono')).join('')}
+    ${text(28, 296, 'One user out of many. Is anything wrong here?', 'bold')}`;
+  const on = `
+    ${box(28, 28, 584, 218)}${tag(50, 48, 86, 'High', 'bad')}${text(154, 75, 'Console user without MFA', 'bold')}
+    ${text(50, 130, 'dev-alice signs in with only a password.')}
+    ${text(50, 176, 'Why: one stolen password is enough.', 'soft')}${text(50, 216, 'Fix: turn on MFA, or remove the password.', 'soft')}
+    ${text(28, 296, 'Found, explained, and with a fix.', 'bold good')}`;
+  return `<svg viewBox="0 0 640 328" class="visual" role="img" aria-label="The settings of one AWS user show a password but no second factor. The auditor reports it as a high finding, says why it matters and how to fix it.">
+    <g class="scene-off">${off}</g><g class="scene-on">${on}</g>
+  </svg>`;
+}
+
+const awsAuditorFlow = pipeline({
+  title: 'AWS Misconfig Auditor',
+  from: ['AWS', 'read only'],
+  steps: [['Export', 'Settings to files'], ['Check', '17 fixed rules'], ['Explain', 'Local AI'], ['Check the AI', 'Real names?']],
+  to: ['Report', 'with fixes'],
+  side: { at: 1, name: 'Permission engine', note: 'What can each user really do?', short: ['Permissions', 'Who can do it?'] },
+  foot: 'The AI can explain a finding. It can’t add, remove or change one',
+  footLines: ['The AI can’t', 'change a finding'],
+});
+
+export const demos = { 'agent-firewall': firewallDemo, threatlens: threatlensDemo, 'access-review': accessReviewDemo, 'mcp-security-scanner': scannerDemo, 'islamabad-open-world': islamabadDemo, 'two-pots': twoPotsDemo, 'vuln-triage': vulnTriageDemo, 'aws-misconfig-auditor': awsAuditorDemo };
+export const flows = { 'agent-firewall': firewallFlow, threatlens: threatlensFlow, 'access-review': accessReviewFlow, 'mcp-security-scanner': scannerFlow, 'islamabad-open-world': islamabadFlow, 'two-pots': twoPotsFlow, 'vuln-triage': vulnTriageFlow, 'aws-misconfig-auditor': awsAuditorFlow };
 
 const wide = {
   'agent-firewall': () => `
