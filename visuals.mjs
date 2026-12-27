@@ -510,8 +510,34 @@ const homeLabFlow = pipeline({
   footLines: ['No address gets', 'into the report'],
 });
 
-export const demos = { 'agent-firewall': firewallDemo, threatlens: threatlensDemo, 'access-review': accessReviewDemo, 'mcp-security-scanner': scannerDemo, 'islamabad-open-world': islamabadDemo, 'two-pots': twoPotsDemo, 'vuln-triage': vulnTriageDemo, 'aws-misconfig-auditor': awsAuditorDemo, 'prompt-injection-guard': promptGuardDemo, 'phishing-url-detector': phishingDemo, 'network-intrusion-detection': intrusionDemo, 'log-anomaly-detection': logAnomalyDemo, 'dns-server-python': dnsServerDemo, 'home-security-lab': homeLabDemo };
-export const flows = { 'agent-firewall': firewallFlow, threatlens: threatlensFlow, 'access-review': accessReviewFlow, 'mcp-security-scanner': scannerFlow, 'islamabad-open-world': islamabadFlow, 'two-pots': twoPotsFlow, 'vuln-triage': vulnTriageFlow, 'aws-misconfig-auditor': awsAuditorFlow, 'prompt-injection-guard': promptGuardFlow, 'phishing-url-detector': phishingFlow, 'network-intrusion-detection': intrusionFlow, 'log-anomaly-detection': logAnomalyFlow, 'dns-server-python': dnsServerFlow, 'home-security-lab': homeLabFlow };
+// The README's example: Alice's note, and what Bob gets when he asks for the same address.
+function secureApiDemo() {
+  const off = `
+    ${text(28, 196, 'What Alice gets', 'soft')}${box(28, 212, 584, 118, 'tint-good box-good')}
+    ${text(50, 256, 'Her note', 'bold good')}${text(590, 256, '200', 'end mono bold good')}${text(50, 300, '"title": "hello"', 'mono')}
+    ${text(28, 380, 'It’s her note, so she can read it.', 'bold')}`;
+  const on = `
+    ${text(28, 196, 'What Bob gets', 'soft')}${box(28, 212, 584, 118, 'tint-bad box-bad')}
+    ${text(50, 256, 'Nothing', 'bold bad')}${text(590, 256, '404', 'end mono bold bad')}${text(50, 300, '"title": "The note doesn’t exist"', 'mono')}
+    ${text(28, 380, 'He can’t even tell that the note is there.', 'bold good')}`;
+  return `<svg viewBox="0 0 640 412" class="visual" role="img" aria-label="Alice asks for her own note and gets it. Bob asks for the same address and gets a 404 that says the note doesn’t exist.">
+    ${text(28, 50, 'The same request', 'soft')}${box(28, 66, 584, 84)}${text(50, 116, 'GET /v1/notes/018bcfe5…', 'mono')}
+    <g class="scene-off">${off}</g><g class="scene-on">${on}</g>
+  </svg>`;
+}
+
+const secureApiFlow = pipeline({
+  title: 'Secure Template',
+  from: ['A change', 'to the code'],
+  steps: [['Test it', '227 tests'], ['Scan the code', 'Secrets, bugs'], ['Scan the image', 'Known holes'], ['Attack it', 'With OWASP ZAP']],
+  to: ['Ready', 'to merge'],
+  side: { at: 2, name: 'Locked-down container', note: 'Not root, nothing can be changed', short: ['Container', 'Not root'] },
+  foot: 'One finding in any step stops the change',
+  footLines: ['One finding', 'stops it'],
+});
+
+export const demos = { 'agent-firewall': firewallDemo, threatlens: threatlensDemo, 'access-review': accessReviewDemo, 'mcp-security-scanner': scannerDemo, 'islamabad-open-world': islamabadDemo, 'two-pots': twoPotsDemo, 'vuln-triage': vulnTriageDemo, 'aws-misconfig-auditor': awsAuditorDemo, 'prompt-injection-guard': promptGuardDemo, 'phishing-url-detector': phishingDemo, 'network-intrusion-detection': intrusionDemo, 'log-anomaly-detection': logAnomalyDemo, 'dns-server-python': dnsServerDemo, 'home-security-lab': homeLabDemo, 'secure-fastapi-template': secureApiDemo };
+export const flows = { 'agent-firewall': firewallFlow, threatlens: threatlensFlow, 'access-review': accessReviewFlow, 'mcp-security-scanner': scannerFlow, 'islamabad-open-world': islamabadFlow, 'two-pots': twoPotsFlow, 'vuln-triage': vulnTriageFlow, 'aws-misconfig-auditor': awsAuditorFlow, 'prompt-injection-guard': promptGuardFlow, 'phishing-url-detector': phishingFlow, 'network-intrusion-detection': intrusionFlow, 'log-anomaly-detection': logAnomalyFlow, 'dns-server-python': dnsServerFlow, 'home-security-lab': homeLabFlow, 'secure-fastapi-template': secureApiFlow };
 
 const wide = {
   'agent-firewall': () => `
