@@ -1,0 +1,159 @@
+<!doctype html>
+<!-- Written by build.mjs from data.mjs and pages.mjs. Change those, not this file. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'" />
+    <title>Auth System, Anoushah Wasif</title>
+    <meta name="description" content="Email and password sign-in for Node.js, with bcrypt hashing, short-lived tokens, rate limits and security headers." />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:title" content="Auth System, Anoushah Wasif" />
+    <meta property="og:description" content="Email and password sign-in for Node.js, with bcrypt hashing, short-lived tokens, rate limits and security headers." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://anoushahwasif.github.io/projects/auth-system.html" />
+    <meta property="og:image" content="https://anoushahwasif.github.io/img/share.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://anoushahwasif.github.io/projects/auth-system.html" />
+    <link rel="icon" href="../img/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../styles.css" />
+    <script src="../theme.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the project</a>
+    <header class="wrap">
+      <div class="top">
+        <a class="name" href="../#top" id="top">Anoushah Wasif</a>
+        <nav aria-label="Main">
+          <a href="../#projects">Projects</a>
+          <a href="../#work">Work</a>
+          <a href="../#skills">Skills</a>
+          <a href="../#education">Education</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="theme" type="button" hidden></button>
+      </div>
+      <div class="hero">
+        <div>
+          <p class="back"><a href="../#projects">All projects</a></p>
+          <h1>Auth System</h1>
+          <p>Email and password sign-in for Node.js, with bcrypt hashing, short-lived tokens, rate limits and security headers.</p>
+          <p class="actions">
+            <a class="main" href="https://github.com/AnoushahWasif/auth-system">See the code</a>
+            <a href="https://github.com/AnoushahWasif/auth-system/blob/main/SECURITY.md">Security notes</a>
+          </p>
+        </div>
+        <div class="demo">
+          <fieldset>
+            <legend class="hidden">Auth System</legend>
+            <label><input type="radio" name="demo" value="off" /> Wrong email</label>
+            <label><input type="radio" name="demo" value="on" checked /> Wrong password</label>
+          </fieldset>
+          <svg viewBox="0 0 640 412" class="visual" role="img" aria-label="Signing in with an unknown email and signing in with a wrong password both show the same message: Invalid email or password. An attacker can’t tell which accounts exist.">
+    <g class="scene-off">
+    <text x="28" y="50" class="soft">Sign in</text>
+    <rect x="28" y="66" width="584" height="60" rx="12" class="tint-bad box-bad"/><text x="50" y="104" class="">nobody@example.com</text><text x="590" y="104" class="end bold bad">No such account</text>
+    <rect x="28" y="138" width="584" height="60" rx="12" class="panel"/><text x="50" y="176" class="">••••••••</text><text x="590" y="176" class="end soft">Any</text>
+    <text x="28" y="246" class="soft">What the page says</text><rect x="28" y="262" width="584" height="72" rx="12" class="panel"/><text x="50" y="306" class="bold">Invalid email or password</text><text x="28" y="384" class="bold">It doesn’t say that the account is missing.</text></g>
+    <g class="scene-on">
+    <text x="28" y="50" class="soft">Sign in</text>
+    <rect x="28" y="66" width="584" height="60" rx="12" class="panel"/><text x="50" y="104" class="">sara@example.com</text><text x="590" y="104" class="end soft">Real account</text>
+    <rect x="28" y="138" width="584" height="60" rx="12" class="tint-bad box-bad"/><text x="50" y="176" class="">••••••••</text><text x="590" y="176" class="end bold bad">Wrong</text>
+    <text x="28" y="246" class="soft">What the page says</text><rect x="28" y="262" width="584" height="72" rx="12" class="panel"/><text x="50" y="306" class="bold">Invalid email or password</text><text x="28" y="384" class="bold good">The same words, so nobody learns who has an account.</text></g>
+  </svg>
+          <p>The message is the one from the code. The accounts are made up.</p>
+        </div>
+      </div>
+      <dl class="facts">
+        <div><dt>Made for</dt><dd>Learning sign-in properly</dd></div>
+<div><dt>Kind</dt><dd>A practice project</dd></div>
+<div><dt>Server</dt><dd>Node.js and Express</dd></div>
+<div><dt>Pages</dt><dd>Sign up, sign in, dashboard</dd></div>
+      </dl>
+    </header>
+
+    <main class="wrap" id="main">
+      <section aria-labelledby="problem">
+        <h2 id="problem">The problem</h2>
+        <div class="prose"><p>Almost every app needs a sign-in, and it’s one of the easiest things to get wrong. I built one by hand to understand each part.</p>
+<p>It’s built around three questions:</p></div>
+        <ul class="points three">
+          <li><h3>What if the data leaks?</h3><p>Passwords must be useless to someone who steals them.</p></li>
+<li><h3>What if a token leaks?</h3><p>A stolen sign-in should stop working soon.</p></li>
+<li><h3>What does an error give away?</h3><p>The wrong message tells an attacker which emails have an account.</p></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="how">
+        <h2 id="how">How it works</h2>
+        <div class="prose"><p>After a correct password, the server gives out two tokens. A short one opens pages for 15 minutes, and a long one gets a new short one.</p></div>
+        <div class="flow"><svg viewBox="0 0 1144 420" class="visual across" role="img" aria-label="A browser signs in. The server limits how often it can try, checks the form against strict rules, checks the password against a bcrypt hash, and gives out a short and a long token. The dashboard then opens for 15 minutes at a time."><rect x="196" y="28" width="752" height="364" rx="18" class="panel"/><text x="220" y="66" class="bold good">Auth System</text><rect x="24" y="92" width="116" height="84" rx="12" class="panel lit"/><text x="82" y="128" class="mid bold">Browser</text><text x="82" y="156" class="mid soft note">signs in</text><rect x="1004" y="92" width="116" height="84" rx="12" class="panel lit"/><text x="1062" y="128" class="mid bold">Dashboard</text><text x="1062" y="156" class="mid soft note">for 15 min</text><rect x="220" y="92" width="164" height="84" rx="12" class="gate"/><text x="302" y="128" class="mid bold">Slow it down</text><text x="302" y="156" class="mid soft note">100 per 15 min</text><rect x="400" y="92" width="164" height="84" rx="12" class="gate"/><text x="482" y="128" class="mid bold">Check the form</text><text x="482" y="156" class="mid soft note">Strict rules</text><path d="M384 134L400 134" class="wire"/><rect x="580" y="92" width="164" height="84" rx="12" class="gate"/><text x="662" y="128" class="mid bold">Compare it</text><text x="662" y="156" class="mid soft note">With bcrypt</text><path d="M564 134L580 134" class="wire"/><rect x="760" y="92" width="164" height="84" rx="12" class="gate"/><text x="842" y="128" class="mid bold">Give tokens</text><text x="842" y="156" class="mid soft note">Short and long</text><path d="M744 134L760 134" class="wire"/><path d="M140 134L218 134" class="wire"/><path d="M210 127L218 134L210 141" class="wire"/><path d="M924 134L1002 134" class="wire"/><path d="M994 127L1002 134L994 141" class="wire"/><rect x="400" y="226" width="344" height="84" rx="12" class="panel lit"/><text x="572" y="262" class="mid bold">Only a hash is kept</text><text x="572" y="290" class="mid soft note">Never the password itself</text><path d="M662 226L662 178" class="wire"/><path d="M669 186L662 178L655 186" class="wire"/><path d="M220 334L924 334" class="wire thin"/><text x="572" y="370" class="mid soft">The long token sits in a cookie that page scripts can’t read</text></svg><svg viewBox="0 0 400 774" class="visual down" role="img" aria-label="A browser signs in. The server limits how often it can try, checks the form against strict rules, checks the password against a bcrypt hash, and gives out a short and a long token. The dashboard then opens for 15 minutes at a time."><rect x="20" y="20" width="360" height="62" rx="12" class="panel lit"/><text x="200" y="58" class="mid bold">Browser signs in</text><rect x="8" y="124" width="384" height="526" rx="18" class="panel"/><text x="376" y="160" class="end bold good">Auth System</text><rect x="24" y="180" width="172" height="84" rx="12" class="gate"/><text x="110" y="216" class="mid bold">Slow it down</text><text x="110" y="244" class="mid soft note">100 per 15 min</text><rect x="24" y="282" width="172" height="84" rx="12" class="gate"/><text x="110" y="318" class="mid bold">Check the form</text><text x="110" y="346" class="mid soft note">Strict rules</text><path d="M110 264L110 282" class="wire"/><rect x="24" y="384" width="172" height="84" rx="12" class="gate"/><text x="110" y="420" class="mid bold">Compare it</text><text x="110" y="448" class="mid soft note">With bcrypt</text><path d="M110 366L110 384" class="wire"/><rect x="24" y="486" width="172" height="84" rx="12" class="gate"/><text x="110" y="522" class="mid bold">Give tokens</text><text x="110" y="550" class="mid soft note">Short and long</text><path d="M110 468L110 486" class="wire"/><path d="M110 82L110 178" class="wire"/><path d="M103 170L110 178L117 170" class="wire"/><path d="M110 570L110 690" class="wire"/><path d="M103 682L110 690L117 682" class="wire"/><rect x="216" y="384" width="160" height="84" rx="12" class="panel lit"/><text x="296" y="420" class="mid bold">Hash only</text><text x="296" y="448" class="mid soft note">No password</text><path d="M216 426L198 426" class="wire"/><path d="M206 433L198 426L206 419" class="wire"/><text x="256" y="606" class="mid soft">Scripts can’t read</text><text x="256" y="632" class="mid soft">the long token</text><rect x="20" y="692" width="360" height="62" rx="12" class="panel lit"/><text x="200" y="730" class="mid bold">Dashboard for 15 min</text></svg></div>
+        <ol class="points three">
+          <li><h3>Limit the tries</h3><p>One address gets 100 requests in 15 minutes.</p></li>
+<li><h3>Check the form</h3><p>The email must be valid, and the password needs 8 characters of four kinds.</p></li>
+<li><h3>Check the password</h3><p>Only a bcrypt hash is stored. It’s slow on purpose, so guessing takes long.</p></li>
+<li><h3>Give two tokens</h3><p>The short one lasts 15 minutes and the long one 7 days. Each has its own secret.</p></li>
+<li><h3>Guard the page</h3><p>Security headers limit what the browser may load, and only one site may call the API.</p></li>
+<li><h3>Keep a record</h3><p>Sign-ins, failed tries and bad tokens are written to a log.</p></li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="results">
+        <h2 id="results">What’s in it</h2>
+        <ul class="figures">
+          <li><strong>15 min</strong> <span>until the short token stops working</span></li>
+<li><strong>12</strong> <span>is the bcrypt cost: 4,096 rounds for each password</span></li>
+<li><strong>10 KB</strong> <span>is the largest request the server accepts</span></li>
+        </ul>
+        <div class="measured">
+          <table>
+            <caption>The API</caption>
+            <thead><tr><th scope="col">Request</th><th scope="col">Needs</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Register</th><td>Nothing</td></tr>
+<tr><th scope="row">Sign in</th><td>Nothing</td></tr>
+<tr><th scope="row">New short token</th><td>The long token</td></tr>
+<tr><th scope="row">Sign out</th><td>Nothing</td></tr>
+<tr><th scope="row">Dashboard</th><td>The short token</td></tr>
+            </tbody>
+          </table>
+          <div>
+            <h3>Good to know</h3>
+            <p>This is a practice project. Accounts are kept in memory, so they’re gone when the server restarts.</p>
+<p>For a real app I’d add a database, tokens that can be cancelled, a stricter limit on sign-in and automated tests. The README explains each one.</p>
+<p>My Secure FastAPI Template is the next step from here, with sign-in tokens checked on every route and tests for it.</p>
+            <p><a href="https://github.com/AnoushahWasif/auth-system#run-it">How to run it</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="decisions">
+        <h2 id="decisions">Decisions that mattered</h2>
+        <ul class="points">
+          <li><h3>One message for both</h3><p>A wrong email and a wrong password get the same answer.</p></li>
+<li><h3>Two tokens, two secrets</h3><p>Someone who learns one secret still can’t make the other kind of token.</p></li>
+<li><h3>A cookie scripts can’t read</h3><p>The long token is out of reach for code that runs in the page.</p></li>
+<li><h3>Write down what’s missing</h3><p>The README lists what it would need before real use, with the fix for each.</p></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="built">
+        <h2 id="built">Built with</h2>
+        <ul class="tech" aria-label="Built with"><li>Node.js</li><li>Express</li><li>JavaScript</li><li>bcrypt</li><li>JWT</li><li>Helmet</li><li>Winston</li><li>HTML</li><li>CSS</li></ul>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <div class="wrap">
+        <h2>Get in touch</h2>
+        <p class="email"><a href="mailto:anoushahwasif@gmail.com">anoushahwasif@gmail.com</a></p>
+        <p class="profiles"><a href="https://github.com/AnoushahWasif">GitHub</a>
+<a href="https://www.linkedin.com/in/anoushah-wasif-42395b1b8">LinkedIn</a>
+<a href="https://www.kaggle.com/anoushah">Kaggle</a>
+        <a href="../Anoushah_Wasif_CV.pdf">CV (PDF)</a></p>
+      </div>
+    </footer>
+  </body>
+</html>
