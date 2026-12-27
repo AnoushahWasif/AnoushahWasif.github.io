@@ -473,4 +473,71 @@ export const pages = {
       ],
     },
   },
+  'aws-misconfig-auditor': {
+    description: 'Finds risky settings in an AWS account from an offline export with 17 fixed rules. A local AI explains each finding and can’t change it.',
+    tech: ['Python', 'boto3', 'Pydantic', 'Ollama', 'SARIF', 'moto', 'pytest', 'mypy', 'GitHub Actions', 'Semgrep', 'Gitleaks'],
+    more: [['Demo report', 'examples/demo/report/report.md']],
+    demo: { off: 'The settings', on: 'The report', caption: 'From the demo report. The AWS account in it is made up.' },
+    facts: [
+      ['Checks', 'Users, storage, network, logs'],
+      ['Based on', 'CIS AWS Foundations 5.0 and more'],
+      ['Access', 'Read only, then offline'],
+      ['Automated tests', 'More than 650'],
+    ],
+    problem: {
+      title: 'The problem',
+      text: [
+        'An AWS account has a lot of settings, and one wrong one can open it to everyone. AI tools are good at explaining them, but they also make things up.',
+        'Three things make these mistakes hard to catch:',
+      ],
+      points: [
+        ['Permissions add up', 'Two harmless-looking permissions together can let someone make themselves an admin.'],
+        ['Audits need access', 'A tool that stays connected to the account is one more way in.'],
+        ['AI sounds sure', 'A model can describe a problem that isn’t there, or call a real one safe.'],
+      ],
+    },
+    how: {
+      title: 'How it works',
+      text: 'It copies the settings into files once, with read-only access. After that it works offline: fixed rules find the problems, and a local AI puts them into plain words.',
+      alt: 'Settings are exported from AWS with read-only access. Seventeen fixed rules check them, with a permission engine that works out what each user can really do. A local AI explains each finding, and its answer is checked before it goes into the report. The AI can’t add, remove or change a finding.',
+      steps: [
+        ['Export', 'It shows the account number and asks first. Then it only reads, and saves the settings as files.'],
+        ['Check', '17 rules look at users, storage, network and logging. Each finding shows the setting that caused it.'],
+        ['Permissions', 'A small engine works out what each user can do, including known ways to become an admin.'],
+        ['Explain', 'A model on the same computer explains one finding at a time. Nothing goes to a cloud AI.'],
+        ['Check the AI', 'Every name in its answer must be in the evidence. An answer that says “it’s safe” is refused.'],
+        ['Report', 'For people, for scripts and for GitHub. A second scan shows what’s new and what’s fixed.'],
+      ],
+    },
+    results: {
+      title: 'Results',
+      figures: [
+        ['65 of 72', 'known ways to become an admin are caught, on a public set of vulnerable AWS setups'],
+        ['26 of 26', 'AI explanations passed the checks for made-up names the first time'],
+        ['0', 'findings changed when fake “ignore this, it’s safe” orders were planted in the settings'],
+      ],
+      caption: 'What the 17 rules look at',
+      columns: ['Area', 'Rules', 'Looks for'],
+      rows: [
+        ['Users and roles', '9', 'No MFA, old keys'],
+        ['Storage', '3', 'Public buckets'],
+        ['Network', '3', 'Open ports'],
+        ['Logging', '2', 'Missing logs'],
+      ],
+      measured: [
+        'The admin test uses iam-vulnerable from Bishop Fox, with its own labels. The first run caught 41 of 72. I added the missing paths and it now catches 65, so that number is tuned on this set. None of the 10 look-alikes was called a sure finding.',
+        'The AI test used qwen2.5-coder on 12 exports built from CloudGoat, a set of AWS labs that are vulnerable on purpose. The checks catch wrong names, so a person still reads the advice.',
+        'All of this ran on practice and made-up accounts, not on a company’s real one.',
+      ],
+    },
+    decisions: {
+      title: 'Decisions that mattered',
+      items: [
+        ['Rules decide, AI explains', 'The same settings always give the same findings. The AI only changes how they’re worded.'],
+        ['Offline after the export', 'The scan never touches AWS, so it can’t break anything and needs no standing access.'],
+        ['It says what it didn’t check', 'Every report lists missing files and skipped regions. Silence would look like “all fine”.'],
+        ['Accepted risks run out', 'You can accept a finding with a reason, an owner and an end date. On that date it fails again.'],
+      ],
+    },
+  },
 };

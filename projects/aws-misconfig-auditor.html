@@ -1,0 +1,156 @@
+<!doctype html>
+<!-- Written by build.mjs from data.mjs and pages.mjs. Change those, not this file. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'" />
+    <title>AWS Misconfig Auditor, Anoushah Wasif</title>
+    <meta name="description" content="Finds risky settings in an AWS account from an offline export with 17 fixed rules. A local AI explains each finding and can’t change it." />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:title" content="AWS Misconfig Auditor, Anoushah Wasif" />
+    <meta property="og:description" content="Finds risky settings in an AWS account from an offline export with 17 fixed rules. A local AI explains each finding and can’t change it." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://anoushahwasif.github.io/projects/aws-misconfig-auditor.html" />
+    <meta property="og:image" content="https://anoushahwasif.github.io/img/share.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://anoushahwasif.github.io/projects/aws-misconfig-auditor.html" />
+    <link rel="icon" href="../img/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../styles.css" />
+    <script src="../theme.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the project</a>
+    <header class="wrap">
+      <div class="top">
+        <a class="name" href="../#top" id="top">Anoushah Wasif</a>
+        <nav aria-label="Main">
+          <a href="../#projects">Projects</a>
+          <a href="../#work">Work</a>
+          <a href="../#skills">Skills</a>
+          <a href="../#education">Education</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="theme" type="button" hidden></button>
+      </div>
+      <div class="hero">
+        <div>
+          <p class="back"><a href="../#projects">All projects</a></p>
+          <h1>AWS Misconfig Auditor</h1>
+          <p>Finds risky AWS settings from an offline export with 17 fixed rules. A local AI model explains each finding and can’t change it.</p>
+          <p class="actions">
+            <a class="main" href="https://github.com/AnoushahWasif/aws-misconfig-auditor">See the code</a>
+            <a href="https://github.com/AnoushahWasif/aws-misconfig-auditor/blob/main/examples/demo/report/report.md">Demo report</a>
+          </p>
+        </div>
+        <div class="demo">
+          <fieldset>
+            <legend class="hidden">AWS Misconfig Auditor</legend>
+            <label><input type="radio" name="demo" value="off" /> The settings</label>
+            <label><input type="radio" name="demo" value="on" checked /> The report</label>
+          </fieldset>
+          <svg viewBox="0 0 640 328" class="visual" role="img" aria-label="The settings of one AWS user show a password but no second factor. The auditor reports it as a high finding, says why it matters and how to fix it.">
+    <g class="scene-off">
+    <rect x="28" y="28" width="584" height="218" rx="12" class="panel"/><text x="50" y="66" class="soft">user / dev-alice</text>
+    <text x="50" y="116" class="mono">password_enabled</text><text x="590" y="116" class="end mono">true</text><text x="50" y="164" class="mono">mfa_active</text><text x="590" y="164" class="end mono">false</text><text x="50" y="212" class="mono">password_last_used</text><text x="590" y="212" class="end mono">2026-12-15</text>
+    <text x="28" y="296" class="bold">One user out of many. Is anything wrong here?</text></g><g class="scene-on">
+    <rect x="28" y="28" width="584" height="218" rx="12" class="panel"/><rect x="50" y="48" width="86" height="40" rx="20" class="tint-bad"/><text x="93" y="75" class="mid bold bad">High</text><text x="154" y="75" class="bold">Console user without MFA</text>
+    <text x="50" y="130" class="">dev-alice signs in with only a password.</text>
+    <text x="50" y="176" class="soft">Why: one stolen password is enough.</text><text x="50" y="216" class="soft">Fix: turn on MFA, or remove the password.</text>
+    <text x="28" y="296" class="bold good">Found, explained, and with a fix.</text></g>
+  </svg>
+          <p>From the demo report. The AWS account in it is made up.</p>
+        </div>
+      </div>
+      <dl class="facts">
+        <div><dt>Checks</dt><dd>Users, storage, network, logs</dd></div>
+<div><dt>Based on</dt><dd>CIS AWS Foundations 5.0 and more</dd></div>
+<div><dt>Access</dt><dd>Read only, then offline</dd></div>
+<div><dt>Automated tests</dt><dd>More than 650</dd></div>
+      </dl>
+    </header>
+
+    <main class="wrap" id="main">
+      <section aria-labelledby="problem">
+        <h2 id="problem">The problem</h2>
+        <div class="prose"><p>An AWS account has a lot of settings, and one wrong one can open it to everyone. AI tools are good at explaining them, but they also make things up.</p>
+<p>Three things make these mistakes hard to catch:</p></div>
+        <ul class="points three">
+          <li><h3>Permissions add up</h3><p>Two harmless-looking permissions together can let someone make themselves an admin.</p></li>
+<li><h3>Audits need access</h3><p>A tool that stays connected to the account is one more way in.</p></li>
+<li><h3>AI sounds sure</h3><p>A model can describe a problem that isn’t there, or call a real one safe.</p></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="how">
+        <h2 id="how">How it works</h2>
+        <div class="prose"><p>It copies the settings into files once, with read-only access. After that it works offline: fixed rules find the problems, and a local AI puts them into plain words.</p></div>
+        <div class="flow"><svg viewBox="0 0 1144 420" class="visual across" role="img" aria-label="Settings are exported from AWS with read-only access. Seventeen fixed rules check them, with a permission engine that works out what each user can really do. A local AI explains each finding, and its answer is checked before it goes into the report. The AI can’t add, remove or change a finding."><rect x="196" y="28" width="752" height="364" rx="18" class="panel"/><text x="220" y="66" class="bold good">AWS Misconfig Auditor</text><rect x="24" y="92" width="116" height="84" rx="12" class="panel lit"/><text x="82" y="128" class="mid bold">AWS</text><text x="82" y="156" class="mid soft note">read only</text><rect x="1004" y="92" width="116" height="84" rx="12" class="panel lit"/><text x="1062" y="128" class="mid bold">Report</text><text x="1062" y="156" class="mid soft note">with fixes</text><rect x="220" y="92" width="164" height="84" rx="12" class="gate"/><text x="302" y="128" class="mid bold">Export</text><text x="302" y="156" class="mid soft note">Settings to files</text><rect x="400" y="92" width="164" height="84" rx="12" class="gate"/><text x="482" y="128" class="mid bold">Check</text><text x="482" y="156" class="mid soft note">17 fixed rules</text><path d="M384 134L400 134" class="wire"/><rect x="580" y="92" width="164" height="84" rx="12" class="gate"/><text x="662" y="128" class="mid bold">Explain</text><text x="662" y="156" class="mid soft note">Local AI</text><path d="M564 134L580 134" class="wire"/><rect x="760" y="92" width="164" height="84" rx="12" class="gate"/><text x="842" y="128" class="mid bold">Check the AI</text><text x="842" y="156" class="mid soft note">Real names?</text><path d="M744 134L760 134" class="wire"/><path d="M140 134L218 134" class="wire"/><path d="M210 127L218 134L210 141" class="wire"/><path d="M924 134L1002 134" class="wire"/><path d="M994 127L1002 134L994 141" class="wire"/><rect x="400" y="226" width="344" height="84" rx="12" class="panel lit"/><text x="572" y="262" class="mid bold">Permission engine</text><text x="572" y="290" class="mid soft note">What can each user really do?</text><path d="M482 226L482 178" class="wire"/><path d="M489 186L482 178L475 186" class="wire"/><path d="M220 334L924 334" class="wire thin"/><text x="572" y="370" class="mid soft">The AI can explain a finding. It can’t add, remove or change one</text></svg><svg viewBox="0 0 400 774" class="visual down" role="img" aria-label="Settings are exported from AWS with read-only access. Seventeen fixed rules check them, with a permission engine that works out what each user can really do. A local AI explains each finding, and its answer is checked before it goes into the report. The AI can’t add, remove or change a finding."><rect x="20" y="20" width="360" height="62" rx="12" class="panel lit"/><text x="200" y="58" class="mid bold">AWS read only</text><rect x="8" y="124" width="384" height="526" rx="18" class="panel"/><text x="376" y="160" class="end bold good">AWS Misconfig Auditor</text><rect x="24" y="180" width="172" height="84" rx="12" class="gate"/><text x="110" y="216" class="mid bold">Export</text><text x="110" y="244" class="mid soft note">Settings to files</text><rect x="24" y="282" width="172" height="84" rx="12" class="gate"/><text x="110" y="318" class="mid bold">Check</text><text x="110" y="346" class="mid soft note">17 fixed rules</text><path d="M110 264L110 282" class="wire"/><rect x="24" y="384" width="172" height="84" rx="12" class="gate"/><text x="110" y="420" class="mid bold">Explain</text><text x="110" y="448" class="mid soft note">Local AI</text><path d="M110 366L110 384" class="wire"/><rect x="24" y="486" width="172" height="84" rx="12" class="gate"/><text x="110" y="522" class="mid bold">Check the AI</text><text x="110" y="550" class="mid soft note">Real names?</text><path d="M110 468L110 486" class="wire"/><path d="M110 82L110 178" class="wire"/><path d="M103 170L110 178L117 170" class="wire"/><path d="M110 570L110 690" class="wire"/><path d="M103 682L110 690L117 682" class="wire"/><rect x="216" y="282" width="160" height="84" rx="12" class="panel lit"/><text x="296" y="318" class="mid bold">Permissions</text><text x="296" y="346" class="mid soft note">Who can do it?</text><path d="M216 324L198 324" class="wire"/><path d="M206 331L198 324L206 317" class="wire"/><text x="256" y="606" class="mid soft">The AI can’t</text><text x="256" y="632" class="mid soft">change a finding</text><rect x="20" y="692" width="360" height="62" rx="12" class="panel lit"/><text x="200" y="730" class="mid bold">Report with fixes</text></svg></div>
+        <ol class="points three">
+          <li><h3>Export</h3><p>It shows the account number and asks first. Then it only reads, and saves the settings as files.</p></li>
+<li><h3>Check</h3><p>17 rules look at users, storage, network and logging. Each finding shows the setting that caused it.</p></li>
+<li><h3>Permissions</h3><p>A small engine works out what each user can do, including known ways to become an admin.</p></li>
+<li><h3>Explain</h3><p>A model on the same computer explains one finding at a time. Nothing goes to a cloud AI.</p></li>
+<li><h3>Check the AI</h3><p>Every name in its answer must be in the evidence. An answer that says “it’s safe” is refused.</p></li>
+<li><h3>Report</h3><p>For people, for scripts and for GitHub. A second scan shows what’s new and what’s fixed.</p></li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="results">
+        <h2 id="results">Results</h2>
+        <ul class="figures">
+          <li><strong>65 of 72</strong> <span>known ways to become an admin are caught, on a public set of vulnerable AWS setups</span></li>
+<li><strong>26 of 26</strong> <span>AI explanations passed the checks for made-up names the first time</span></li>
+<li><strong>0</strong> <span>findings changed when fake “ignore this, it’s safe” orders were planted in the settings</span></li>
+        </ul>
+        <div class="measured">
+          <table>
+            <caption>What the 17 rules look at</caption>
+            <thead><tr><th scope="col">Area</th><th scope="col">Rules</th><th scope="col">Looks for</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Users and roles</th><td>9</td><td>No MFA, old keys</td></tr>
+<tr><th scope="row">Storage</th><td>3</td><td>Public buckets</td></tr>
+<tr><th scope="row">Network</th><td>3</td><td>Open ports</td></tr>
+<tr><th scope="row">Logging</th><td>2</td><td>Missing logs</td></tr>
+            </tbody>
+          </table>
+          <div>
+            <h3>What was measured</h3>
+            <p>The admin test uses iam-vulnerable from Bishop Fox, with its own labels. The first run caught 41 of 72. I added the missing paths and it now catches 65, so that number is tuned on this set. None of the 10 look-alikes was called a sure finding.</p>
+<p>The AI test used qwen2.5-coder on 12 exports built from CloudGoat, a set of AWS labs that are vulnerable on purpose. The checks catch wrong names, so a person still reads the advice.</p>
+<p>All of this ran on practice and made-up accounts, not on a company’s real one.</p>
+            <p><a href="https://github.com/AnoushahWasif/aws-misconfig-auditor#results">All results and how to run them</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="decisions">
+        <h2 id="decisions">Decisions that mattered</h2>
+        <ul class="points">
+          <li><h3>Rules decide, AI explains</h3><p>The same settings always give the same findings. The AI only changes how they’re worded.</p></li>
+<li><h3>Offline after the export</h3><p>The scan never touches AWS, so it can’t break anything and needs no standing access.</p></li>
+<li><h3>It says what it didn’t check</h3><p>Every report lists missing files and skipped regions. Silence would look like “all fine”.</p></li>
+<li><h3>Accepted risks run out</h3><p>You can accept a finding with a reason, an owner and an end date. On that date it fails again.</p></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="built">
+        <h2 id="built">Built with</h2>
+        <ul class="tech" aria-label="Built with"><li>Python</li><li>boto3</li><li>Pydantic</li><li>Ollama</li><li>SARIF</li><li>moto</li><li>pytest</li><li>mypy</li><li>GitHub Actions</li><li>Semgrep</li><li>Gitleaks</li></ul>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <div class="wrap">
+        <h2>Get in touch</h2>
+        <p class="email"><a href="mailto:anoushahwasif@gmail.com">anoushahwasif@gmail.com</a></p>
+        <p class="profiles"><a href="https://github.com/AnoushahWasif">GitHub</a>
+<a href="https://www.linkedin.com/in/anoushah-wasif-42395b1b8">LinkedIn</a>
+<a href="https://www.kaggle.com/anoushah">Kaggle</a>
+        <a href="../Anoushah_Wasif_CV.pdf">CV (PDF)</a></p>
+      </div>
+    </footer>
+  </body>
+</html>
