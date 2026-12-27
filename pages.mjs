@@ -605,4 +605,71 @@ export const pages = {
       ],
     },
   },
+  'phishing-url-detector': {
+    description: 'A Chrome extension and API that warn about phishing from the link alone. Catches 62.5% of phishing hosts it has never seen at a 0.99% false-alarm rate.',
+    tech: ['Python', 'scikit-learn', 'LightGBM', 'FastAPI', 'TypeScript', 'Chrome Manifest V3', 'Docker', 'pytest', 'Vitest', 'Semgrep', 'Trivy'],
+    more: [['The design', 'docs/ARCHITECTURE.md']],
+    demo: { off: 'The link', on: 'The answer', caption: 'A real answer from the scoring API. The address is a private one, used as an example.' },
+    facts: [
+      ['Made for', 'Anyone who clicks links'],
+      ['Runs as', 'Chrome extension and API'],
+      ['Data', 'About 235,000 links'],
+      ['Automated tests', '270'],
+    ],
+    problem: {
+      title: 'The problem',
+      text: [
+        'A fake sign-in page only has to fool someone once. The best time to warn them is before they type anything.',
+        'The link is the first clue, and three things get in the way of using it:',
+      ],
+      points: [
+        ['Visiting is a risk', 'Fetching the page tells the attacker someone is there, and it’s slow.'],
+        ['Links are private', 'A full link can hold a reset code or a name. A checker shouldn’t collect those.'],
+        ['The data can cheat', 'In this public dataset, a one-line rule scores 99.56% by looking at how the links are written.'],
+      ],
+    },
+    how: {
+      title: 'How it works',
+      text: 'The extension sends only the site’s address to a small API. The API scores the letters in it and answers with a label and the reasons.',
+      alt: 'A link in Chrome goes to the detector. It keeps only the host name, converts look-alike letters to the form DNS uses, scores groups of letters with a trained model, and answers with reasons. Chrome shows a warning on the page. The detector never visits the site.',
+      steps: [
+        ['Keep the host', 'The path and everything after it are dropped in the browser. Home and office addresses are never sent.'],
+        ['Fix lookalikes', 'A Cyrillic “а” looks like an “a”. The name is turned into the form DNS uses, so the trick shows.'],
+        ['Score it', 'The model looks at groups of 2 to 5 letters. No list of known bad sites is needed.'],
+        ['Know when not to guess', 'Short links like bit.ly answer “unknown”, because the real address is hidden.'],
+        ['Warn', 'A banner on the page and a red mark on the toolbar. It warns and never blocks.'],
+        ['Forget', 'The API never logs the addresses people visit. The browser keeps answers for 10 minutes, in memory.'],
+      ],
+    },
+    results: {
+      title: 'Results',
+      figures: [
+        ['62.5%', 'of phishing links caught on sites the model had never seen, from the host name alone'],
+        ['0.99%', 'of normal sites flagged by mistake in the same test'],
+        ['15.8% to 0%', 'of caught phishing that got past with look-alike letters, before and after my fix'],
+      ],
+      caption: 'Four models on the same test',
+      columns: ['Model', 'Caught', 'False alarms', 'Training'],
+      rows: [
+        ['Letter groups, in use', '62.5%', '0.99%', '9 s'],
+        ['LightGBM', '61.7%', '1.00%', '8 s'],
+        ['Random forest', '60.3%', '0.92%', '61 s'],
+        ['Logistic regression', '57.9%', '1.15%', '4 s'],
+      ],
+      measured: [
+        'The test is 47,000 links from the public PhiUSIIL dataset. No site in it was used for training. Mixing pages of the same site into both would have made two of the scores 4 to 6 points higher.',
+        'The host name alone can’t give every fake away: about 40% of them look like any other name. Moving a caught site to a .com gets 16% of them past this model.',
+        'The alert limit was set for at most 1% false alarms on separate data, then left alone.',
+      ],
+    },
+    decisions: {
+      title: 'Decisions that mattered',
+      items: [
+        ['A lower, honest score', 'The easy 99.56% came from how the dataset was made. Training on host names only took that shortcut away.'],
+        ['Send as little as possible', 'The model needs only the host, so that’s all the browser sends.'],
+        ['Attack my own model', 'I tried five tricks an attacker controls. One of them led to the look-alike letters fix.'],
+        ['The model file is checked', 'Loading this kind of file can run code, so its hash is checked first. A changed file stops the server.'],
+      ],
+    },
+  },
 };

@@ -1,0 +1,157 @@
+<!doctype html>
+<!-- Written by build.mjs from data.mjs and pages.mjs. Change those, not this file. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'" />
+    <title>Phishing URL Detector, Anoushah Wasif</title>
+    <meta name="description" content="A Chrome extension and API that warn about phishing from the link alone. Catches 62.5% of phishing hosts it has never seen at a 0.99% false-alarm rate." />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:title" content="Phishing URL Detector, Anoushah Wasif" />
+    <meta property="og:description" content="A Chrome extension and API that warn about phishing from the link alone. Catches 62.5% of phishing hosts it has never seen at a 0.99% false-alarm rate." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://anoushahwasif.github.io/projects/phishing-url-detector.html" />
+    <meta property="og:image" content="https://anoushahwasif.github.io/img/share.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://anoushahwasif.github.io/projects/phishing-url-detector.html" />
+    <link rel="icon" href="../img/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../styles.css" />
+    <script src="../theme.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the project</a>
+    <header class="wrap">
+      <div class="top">
+        <a class="name" href="../#top" id="top">Anoushah Wasif</a>
+        <nav aria-label="Main">
+          <a href="../#projects">Projects</a>
+          <a href="../#work">Work</a>
+          <a href="../#skills">Skills</a>
+          <a href="../#education">Education</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="theme" type="button" hidden></button>
+      </div>
+      <div class="hero">
+        <div>
+          <p class="back"><a href="../#projects">All projects</a></p>
+          <h1>Phishing URL Detector</h1>
+          <p>Warns about phishing from the link alone, in a Chrome extension. Catches 62.5% of phishing hosts it has never seen at a 0.99% false-alarm rate.</p>
+          <p class="actions">
+            <a class="main" href="https://github.com/AnoushahWasif/phishing-url-detector">See the code</a>
+            <a href="https://github.com/AnoushahWasif/phishing-url-detector/blob/main/docs/ARCHITECTURE.md">The design</a>
+          </p>
+        </div>
+        <div class="demo">
+          <fieldset>
+            <legend class="hidden">Phishing URL Detector</legend>
+            <label><input type="radio" name="demo" value="off" /> The link</label>
+            <label><input type="radio" name="demo" value="on" checked /> The answer</label>
+          </fieldset>
+          <svg viewBox="0 0 640 444" class="visual" role="img" aria-label="A link to a bank page uses a raw IP address. The detector scores it 0.997 for phishing and gives two reasons, from the address alone.">
+    <text x="28" y="50" class="soft">A link</text><rect x="28" y="66" width="584" height="84" rx="12" class="panel"/><text x="50" y="116" class="mono">http://192.168.4.20/bank</text>
+    <g class="scene-off">
+    <text x="28" y="196" class="soft">What the link tells you</text>
+    <rect x="28" y="212" width="584" height="150" rx="12" class="panel"/><text x="50" y="262" class="bold">It says “bank”.</text><text x="50" y="310" class="soft">It doesn’t say whose bank.</text>
+    <text x="28" y="412" class="bold">Would you trust it?</text></g><g class="scene-on">
+    <text x="28" y="196" class="soft">The answer</text>
+    <rect x="28" y="212" width="584" height="150" rx="12" class="tint-bad box-bad"/><text x="50" y="254" class="bold bad">Phishing</text><text x="590" y="254" class="end bold bad">Score 0.997</text>
+    <text x="50" y="298" class="">A raw IP address, not a name</text><text x="50" y="336" class="">Lots of digits in the host</text>
+    <text x="28" y="412" class="bold good">Flagged from the address alone.</text></g>
+  </svg>
+          <p>A real answer from the scoring API. The address is a private one, used as an example.</p>
+        </div>
+      </div>
+      <dl class="facts">
+        <div><dt>Made for</dt><dd>Anyone who clicks links</dd></div>
+<div><dt>Runs as</dt><dd>Chrome extension and API</dd></div>
+<div><dt>Data</dt><dd>About 235,000 links</dd></div>
+<div><dt>Automated tests</dt><dd>270</dd></div>
+      </dl>
+    </header>
+
+    <main class="wrap" id="main">
+      <section aria-labelledby="problem">
+        <h2 id="problem">The problem</h2>
+        <div class="prose"><p>A fake sign-in page only has to fool someone once. The best time to warn them is before they type anything.</p>
+<p>The link is the first clue, and three things get in the way of using it:</p></div>
+        <ul class="points three">
+          <li><h3>Visiting is a risk</h3><p>Fetching the page tells the attacker someone is there, and it’s slow.</p></li>
+<li><h3>Links are private</h3><p>A full link can hold a reset code or a name. A checker shouldn’t collect those.</p></li>
+<li><h3>The data can cheat</h3><p>In this public dataset, a one-line rule scores 99.56% by looking at how the links are written.</p></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="how">
+        <h2 id="how">How it works</h2>
+        <div class="prose"><p>The extension sends only the site’s address to a small API. The API scores the letters in it and answers with a label and the reasons.</p></div>
+        <div class="flow"><svg viewBox="0 0 1144 420" class="visual across" role="img" aria-label="A link in Chrome goes to the detector. It keeps only the host name, converts look-alike letters to the form DNS uses, scores groups of letters with a trained model, and answers with reasons. Chrome shows a warning on the page. The detector never visits the site."><rect x="196" y="28" width="752" height="364" rx="18" class="panel"/><text x="220" y="66" class="bold good">Phishing URL Detector</text><rect x="24" y="92" width="116" height="84" rx="12" class="panel lit"/><text x="82" y="128" class="mid bold">Link</text><text x="82" y="156" class="mid soft note">in Chrome</text><rect x="1004" y="92" width="116" height="84" rx="12" class="panel lit"/><text x="1062" y="128" class="mid bold">Warning</text><text x="1062" y="156" class="mid soft note">on the page</text><rect x="220" y="92" width="164" height="84" rx="12" class="gate"/><text x="302" y="128" class="mid bold">Keep the host</text><text x="302" y="156" class="mid soft note">Drop the rest</text><rect x="400" y="92" width="164" height="84" rx="12" class="gate"/><text x="482" y="128" class="mid bold">Fix lookalikes</text><text x="482" y="156" class="mid soft note">As DNS sees it</text><path d="M384 134L400 134" class="wire"/><rect x="580" y="92" width="164" height="84" rx="12" class="gate"/><text x="662" y="128" class="mid bold">Score it</text><text x="662" y="156" class="mid soft note">Letter groups</text><path d="M564 134L580 134" class="wire"/><rect x="760" y="92" width="164" height="84" rx="12" class="gate"/><text x="842" y="128" class="mid bold">Answer</text><text x="842" y="156" class="mid soft note">With reasons</text><path d="M744 134L760 134" class="wire"/><path d="M140 134L218 134" class="wire"/><path d="M210 127L218 134L210 141" class="wire"/><path d="M924 134L1002 134" class="wire"/><path d="M994 127L1002 134L994 141" class="wire"/><rect x="400" y="226" width="344" height="84" rx="12" class="panel lit"/><text x="572" y="262" class="mid bold">Trained model</text><text x="572" y="290" class="mid soft note">Checked for changes when it loads</text><path d="M662 226L662 178" class="wire"/><path d="M669 186L662 178L655 186" class="wire"/><path d="M220 334L924 334" class="wire thin"/><text x="572" y="370" class="mid soft">The detector never visits the site. It only sees the address</text></svg><svg viewBox="0 0 400 774" class="visual down" role="img" aria-label="A link in Chrome goes to the detector. It keeps only the host name, converts look-alike letters to the form DNS uses, scores groups of letters with a trained model, and answers with reasons. Chrome shows a warning on the page. The detector never visits the site."><rect x="20" y="20" width="360" height="62" rx="12" class="panel lit"/><text x="200" y="58" class="mid bold">Link in Chrome</text><rect x="8" y="124" width="384" height="526" rx="18" class="panel"/><text x="376" y="160" class="end bold good">Phishing URL Detector</text><rect x="24" y="180" width="172" height="84" rx="12" class="gate"/><text x="110" y="216" class="mid bold">Keep the host</text><text x="110" y="244" class="mid soft note">Drop the rest</text><rect x="24" y="282" width="172" height="84" rx="12" class="gate"/><text x="110" y="318" class="mid bold">Fix lookalikes</text><text x="110" y="346" class="mid soft note">As DNS sees it</text><path d="M110 264L110 282" class="wire"/><rect x="24" y="384" width="172" height="84" rx="12" class="gate"/><text x="110" y="420" class="mid bold">Score it</text><text x="110" y="448" class="mid soft note">Letter groups</text><path d="M110 366L110 384" class="wire"/><rect x="24" y="486" width="172" height="84" rx="12" class="gate"/><text x="110" y="522" class="mid bold">Answer</text><text x="110" y="550" class="mid soft note">With reasons</text><path d="M110 468L110 486" class="wire"/><path d="M110 82L110 178" class="wire"/><path d="M103 170L110 178L117 170" class="wire"/><path d="M110 570L110 690" class="wire"/><path d="M103 682L110 690L117 682" class="wire"/><rect x="216" y="384" width="160" height="84" rx="12" class="panel lit"/><text x="296" y="420" class="mid bold">Model</text><text x="296" y="448" class="mid soft note">Checked on load</text><path d="M216 426L198 426" class="wire"/><path d="M206 433L198 426L206 419" class="wire"/><text x="256" y="606" class="mid soft">It never</text><text x="256" y="632" class="mid soft">visits the site</text><rect x="20" y="692" width="360" height="62" rx="12" class="panel lit"/><text x="200" y="730" class="mid bold">Warning on the page</text></svg></div>
+        <ol class="points three">
+          <li><h3>Keep the host</h3><p>The path and everything after it are dropped in the browser. Home and office addresses are never sent.</p></li>
+<li><h3>Fix lookalikes</h3><p>A Cyrillic “а” looks like an “a”. The name is turned into the form DNS uses, so the trick shows.</p></li>
+<li><h3>Score it</h3><p>The model looks at groups of 2 to 5 letters. No list of known bad sites is needed.</p></li>
+<li><h3>Know when not to guess</h3><p>Short links like bit.ly answer “unknown”, because the real address is hidden.</p></li>
+<li><h3>Warn</h3><p>A banner on the page and a red mark on the toolbar. It warns and never blocks.</p></li>
+<li><h3>Forget</h3><p>The API never logs the addresses people visit. The browser keeps answers for 10 minutes, in memory.</p></li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="results">
+        <h2 id="results">Results</h2>
+        <ul class="figures">
+          <li><strong>62.5%</strong> <span>of phishing links caught on sites the model had never seen, from the host name alone</span></li>
+<li><strong>0.99%</strong> <span>of normal sites flagged by mistake in the same test</span></li>
+<li><strong>15.8% to 0%</strong> <span>of caught phishing that got past with look-alike letters, before and after my fix</span></li>
+        </ul>
+        <div class="measured">
+          <table>
+            <caption>Four models on the same test</caption>
+            <thead><tr><th scope="col">Model</th><th scope="col">Caught</th><th scope="col">False alarms</th><th scope="col">Training</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Letter groups, in use</th><td>62.5%</td><td>0.99%</td><td>9 s</td></tr>
+<tr><th scope="row">LightGBM</th><td>61.7%</td><td>1.00%</td><td>8 s</td></tr>
+<tr><th scope="row">Random forest</th><td>60.3%</td><td>0.92%</td><td>61 s</td></tr>
+<tr><th scope="row">Logistic regression</th><td>57.9%</td><td>1.15%</td><td>4 s</td></tr>
+            </tbody>
+          </table>
+          <div>
+            <h3>What was measured</h3>
+            <p>The test is 47,000 links from the public PhiUSIIL dataset. No site in it was used for training. Mixing pages of the same site into both would have made two of the scores 4 to 6 points higher.</p>
+<p>The host name alone can’t give every fake away: about 40% of them look like any other name. Moving a caught site to a .com gets 16% of them past this model.</p>
+<p>The alert limit was set for at most 1% false alarms on separate data, then left alone.</p>
+            <p><a href="https://github.com/AnoushahWasif/phishing-url-detector#results">All results and how to run them</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="decisions">
+        <h2 id="decisions">Decisions that mattered</h2>
+        <ul class="points">
+          <li><h3>A lower, honest score</h3><p>The easy 99.56% came from how the dataset was made. Training on host names only took that shortcut away.</p></li>
+<li><h3>Send as little as possible</h3><p>The model needs only the host, so that’s all the browser sends.</p></li>
+<li><h3>Attack my own model</h3><p>I tried five tricks an attacker controls. One of them led to the look-alike letters fix.</p></li>
+<li><h3>The model file is checked</h3><p>Loading this kind of file can run code, so its hash is checked first. A changed file stops the server.</p></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="built">
+        <h2 id="built">Built with</h2>
+        <ul class="tech" aria-label="Built with"><li>Python</li><li>scikit-learn</li><li>LightGBM</li><li>FastAPI</li><li>TypeScript</li><li>Chrome Manifest V3</li><li>Docker</li><li>pytest</li><li>Vitest</li><li>Semgrep</li><li>Trivy</li></ul>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <div class="wrap">
+        <h2>Get in touch</h2>
+        <p class="email"><a href="mailto:anoushahwasif@gmail.com">anoushahwasif@gmail.com</a></p>
+        <p class="profiles"><a href="https://github.com/AnoushahWasif">GitHub</a>
+<a href="https://www.linkedin.com/in/anoushah-wasif-42395b1b8">LinkedIn</a>
+<a href="https://www.kaggle.com/anoushah">Kaggle</a>
+        <a href="../Anoushah_Wasif_CV.pdf">CV (PDF)</a></p>
+      </div>
+    </footer>
+  </body>
+</html>
