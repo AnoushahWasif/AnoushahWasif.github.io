@@ -1,0 +1,156 @@
+<!doctype html>
+<!-- Written by build.mjs from data.mjs and pages.mjs. Change those, not this file. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'" />
+    <title>Fraud Detection Pipeline, Anoushah Wasif</title>
+    <meta name="description" content="A card-fraud model with checked data, tracked experiments and a scoring API. Catches 37 of 52 test frauds at about 1 alert per 1,000 transactions." />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:title" content="Fraud Detection Pipeline, Anoushah Wasif" />
+    <meta property="og:description" content="A card-fraud model with checked data, tracked experiments and a scoring API. Catches 37 of 52 test frauds at about 1 alert per 1,000 transactions." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://anoushahwasif.github.io/projects/fraud-detection-pipeline.html" />
+    <meta property="og:image" content="https://anoushahwasif.github.io/img/share.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://anoushahwasif.github.io/projects/fraud-detection-pipeline.html" />
+    <link rel="icon" href="../img/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../styles.css" />
+    <script src="../theme.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the project</a>
+    <header class="wrap">
+      <div class="top">
+        <a class="name" href="../#top" id="top">Anoushah Wasif</a>
+        <nav aria-label="Main">
+          <a href="../#projects">Projects</a>
+          <a href="../#work">Work</a>
+          <a href="../#skills">Skills</a>
+          <a href="../#education">Education</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="theme" type="button" hidden></button>
+      </div>
+      <div class="hero">
+        <div>
+          <p class="back"><a href="../#projects">All projects</a></p>
+          <h1>Fraud Detection Pipeline</h1>
+          <p>Card-fraud model with checked data, tracked experiments and a scoring API. Catches 37 of 52 test frauds at about 1 alert per 1,000 transactions.</p>
+          <p class="actions">
+            <a class="main" href="https://github.com/AnoushahWasif/fraud-detection-pipeline">See the code</a>
+            <a href="https://github.com/AnoushahWasif/fraud-detection-pipeline/blob/main/MODEL_CARD.md">Model card</a>
+          </p>
+        </div>
+        <div class="demo">
+          <fieldset>
+            <legend class="hidden">Fraud Detection Pipeline</legend>
+            <label><input type="radio" name="demo" value="off" /> The payments</label>
+            <label><input type="radio" name="demo" value="on" checked /> The scores</label>
+          </fieldset>
+          <svg viewBox="0 0 640 394" class="visual" role="img" aria-label="Four card payments, two of them fraud. The model scores the two frauds 0.965 and 0.9997 and raises an alert. The two normal payments score almost zero.">
+    <g class="scene-off">
+    <text x="28" y="50" class="soft">Four card payments</text>
+    <rect x="28" y="66" width="584" height="52" rx="12" class="panel"/><text x="50" y="100" class="">Payment 1</text><text x="590" y="100" class="end soft">Fraud?</text><rect x="28" y="130" width="584" height="52" rx="12" class="panel"/><text x="50" y="164" class="">Payment 2</text><text x="590" y="164" class="end soft">Fraud?</text><rect x="28" y="194" width="584" height="52" rx="12" class="panel"/><text x="50" y="228" class="">Payment 3</text><text x="590" y="228" class="end soft">Fraud?</text><rect x="28" y="258" width="584" height="52" rx="12" class="panel"/><text x="50" y="292" class="">Payment 4</text><text x="590" y="292" class="end soft">Fraud?</text>
+    <text x="28" y="362" class="bold">Two of these are fraud.</text></g><g class="scene-on">
+    <text x="28" y="50" class="soft">The score for each one</text>
+    <rect x="28" y="66" width="584" height="52" rx="12" class="tint-bad box-bad"/><text x="50" y="100" class="bold bad">Payment 1</text><text x="330" y="100" class="mono">0.965</text><text x="590" y="100" class="end bold bad">Alert</text><rect x="28" y="130" width="584" height="52" rx="12" class="tint-bad box-bad"/><text x="50" y="164" class="bold bad">Payment 2</text><text x="330" y="164" class="mono">0.9997</text><text x="590" y="164" class="end bold bad">Alert</text><rect x="28" y="194" width="584" height="52" rx="12" class="panel"/><text x="50" y="228" class="">Payment 3</text><text x="330" y="228" class="mono">0.00004</text><text x="590" y="228" class="end soft">Fine</text><rect x="28" y="258" width="584" height="52" rx="12" class="panel"/><text x="50" y="292" class="">Payment 4</text><text x="330" y="292" class="mono">0.00002</text><text x="590" y="292" class="end soft">Fine</text>
+    <text x="28" y="362" class="bold good">Both frauds flagged, both normal ones left alone.</text></g>
+  </svg>
+          <p>Four real payments from the validation data, scored by the API.</p>
+        </div>
+      </div>
+      <dl class="facts">
+        <div><dt>Made for</dt><dd>Teams that review payments</dd></div>
+<div><dt>Data</dt><dd>Real card payments from 2013</dd></div>
+<div><dt>Runs as</dt><dd>An API in Docker</dd></div>
+<div><dt>Automated tests</dt><dd>More than 100</dd></div>
+      </dl>
+    </header>
+
+    <main class="wrap" id="main">
+      <section aria-labelledby="problem">
+        <h2 id="problem">The problem</h2>
+        <div class="prose"><p>Fraud is rare, so a model that says “never fraud” is right almost every time and catches nothing.</p>
+<p>It’s also easy to fool yourself with a good score:</p></div>
+        <ul class="points three">
+          <li><h3>Test data leaks in</h3><p>One common mistake turned a real score of 0.761 into a fake 0.983.</p></li>
+<li><h3>Mistakes cost money</h3><p>Missing a €1,000 fraud and checking a normal payment aren’t equally bad.</p></li>
+<li><h3>Nobody can repeat it</h3><p>Without the exact data, settings and code, a model’s score is only a claim.</p></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="how">
+        <h2 id="how">How it works</h2>
+        <div class="prose"><p>One settings file drives everything: it gets the data, checks it, trains, picks the alert limit by cost, and serves the model from an API.</p></div>
+        <div class="flow"><svg viewBox="0 0 1144 420" class="visual across" role="img" aria-label="Payments ordered by time go in. The pipeline checks the data and stops if it is wrong, trains on the past after a leak check, sets the alert limit by cost, and tests once on later payments. The model is then served by an API in Docker."><rect x="196" y="28" width="752" height="364" rx="18" class="panel"/><text x="220" y="66" class="bold good">Fraud Detection</text><rect x="24" y="92" width="116" height="84" rx="12" class="panel lit"/><text x="82" y="128" class="mid bold">Payments</text><text x="82" y="156" class="mid soft note">by time</text><rect x="1004" y="92" width="116" height="84" rx="12" class="panel lit"/><text x="1062" y="128" class="mid bold">API</text><text x="1062" y="156" class="mid soft note">in Docker</text><rect x="220" y="92" width="164" height="84" rx="12" class="gate"/><text x="302" y="128" class="mid bold">Check the data</text><text x="302" y="156" class="mid soft note">Or stop</text><rect x="400" y="92" width="164" height="84" rx="12" class="gate"/><text x="482" y="128" class="mid bold">Train</text><text x="482" y="156" class="mid soft note">On the past</text><path d="M384 134L400 134" class="wire"/><rect x="580" y="92" width="164" height="84" rx="12" class="gate"/><text x="662" y="128" class="mid bold">Set the limit</text><text x="662" y="156" class="mid soft note">By cost</text><path d="M564 134L580 134" class="wire"/><rect x="760" y="92" width="164" height="84" rx="12" class="gate"/><text x="842" y="128" class="mid bold">Test once</text><text x="842" y="156" class="mid soft note">On the future</text><path d="M744 134L760 134" class="wire"/><path d="M140 134L218 134" class="wire"/><path d="M210 127L218 134L210 141" class="wire"/><path d="M924 134L1002 134" class="wire"/><path d="M994 127L1002 134L994 141" class="wire"/><rect x="400" y="226" width="344" height="84" rx="12" class="panel lit"/><text x="572" y="262" class="mid bold">Leak check</text><text x="572" y="290" class="mid soft note">Runs before every training</text><path d="M482 226L482 178" class="wire"/><path d="M489 186L482 178L475 186" class="wire"/><path d="M220 334L924 334" class="wire thin"/><text x="572" y="370" class="mid soft">Every model is saved with the data, settings and code that made it</text></svg><svg viewBox="0 0 400 774" class="visual down" role="img" aria-label="Payments ordered by time go in. The pipeline checks the data and stops if it is wrong, trains on the past after a leak check, sets the alert limit by cost, and tests once on later payments. The model is then served by an API in Docker."><rect x="20" y="20" width="360" height="62" rx="12" class="panel lit"/><text x="200" y="58" class="mid bold">Payments by time</text><rect x="8" y="124" width="384" height="526" rx="18" class="panel"/><text x="376" y="160" class="end bold good">Fraud Detection</text><rect x="24" y="180" width="172" height="84" rx="12" class="gate"/><text x="110" y="216" class="mid bold">Check the data</text><text x="110" y="244" class="mid soft note">Or stop</text><rect x="24" y="282" width="172" height="84" rx="12" class="gate"/><text x="110" y="318" class="mid bold">Train</text><text x="110" y="346" class="mid soft note">On the past</text><path d="M110 264L110 282" class="wire"/><rect x="24" y="384" width="172" height="84" rx="12" class="gate"/><text x="110" y="420" class="mid bold">Set the limit</text><text x="110" y="448" class="mid soft note">By cost</text><path d="M110 366L110 384" class="wire"/><rect x="24" y="486" width="172" height="84" rx="12" class="gate"/><text x="110" y="522" class="mid bold">Test once</text><text x="110" y="550" class="mid soft note">On the future</text><path d="M110 468L110 486" class="wire"/><path d="M110 82L110 178" class="wire"/><path d="M103 170L110 178L117 170" class="wire"/><path d="M110 570L110 690" class="wire"/><path d="M103 682L110 690L117 682" class="wire"/><rect x="216" y="282" width="160" height="84" rx="12" class="panel lit"/><text x="296" y="318" class="mid bold">Leak check</text><text x="296" y="346" class="mid soft note">Every time</text><path d="M216 324L198 324" class="wire"/><path d="M206 331L198 324L206 317" class="wire"/><text x="256" y="606" class="mid soft">Every model has</text><text x="256" y="632" class="mid soft">its history</text><rect x="20" y="692" width="360" height="62" rx="12" class="panel lit"/><text x="200" y="730" class="mid bold">API in Docker</text></svg></div>
+        <ol class="points three">
+          <li><h3>Get the data</h3><p>The download must match a saved fingerprint, and every column has to pass its checks.</p></li>
+<li><h3>Split by time</h3><p>Train on earlier payments, test on later ones. A guard stops the run if anything leaks across.</p></li>
+<li><h3>Compare</h3><p>Seven ways of handling the few frauds were compared on the same data and tracked in MLflow.</p></li>
+<li><h3>Set the limit by cost</h3><p>A missed fraud costs its amount. A false alarm costs €5 of someone’s time.</p></li>
+<li><h3>Test once</h3><p>The last part of the data was scored one time, at the end.</p></li>
+<li><h3>Serve it</h3><p>The API needs a key, takes 100 payments at a time and never logs what’s in them.</p></li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="results">
+        <h2 id="results">Results</h2>
+        <ul class="figures">
+          <li><strong>37 of 52</strong> <span>frauds caught in the test</span></li>
+<li><strong>1.1</strong> <span>alerts for every 1,000 payments</span></li>
+<li><strong>56%</strong> <span>lower cost than with no model, on the test. It was 95% on the validation data</span></li>
+        </ul>
+        <div class="measured">
+          <table>
+            <caption>Ways to handle rare fraud</caption>
+            <thead><tr><th scope="col">Model</th><th scope="col">Cross-validation</th><th scope="col">Validation</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Boosting, weights (used)</th><td>0.791</td><td>0.847</td></tr>
+<tr><th scope="row">Boosting, SMOTE</th><td>0.779</td><td>0.848</td></tr>
+<tr><th scope="row">Logistic, SMOTE</th><td>0.747</td><td>0.813</td></tr>
+<tr><th scope="row">Logistic, weights</th><td>0.725</td><td>0.839</td></tr>
+<tr><th scope="row">Boosting, no weights</th><td>0.589</td><td>0.002</td></tr>
+            </tbody>
+          </table>
+          <div>
+            <h3>What was measured</h3>
+            <p>The scores in the table are PR-AUC, where 1 is perfect and guessing is close to 0. The chosen model got 0.73 on the test, with a likely range of 0.60 to 0.84.</p>
+<p>The data is two days of payments from one card company. With about 50 frauds in the test, four large ones that slipped through made most of the difference in cost.</p>
+<p>The €5 for a false alarm is my assumption, and it’s one line in the settings file.</p>
+            <p><a href="https://github.com/AnoushahWasif/fraud-detection-pipeline#results">All results and how to run them</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="decisions">
+        <h2 id="decisions">Decisions that mattered</h2>
+        <ul class="points">
+          <li><h3>Cost picks the limit</h3><p>Half of the frauds are under €10, so checking all of them would cost more than it saves.</p></li>
+<li><h3>Copies only inside training</h3><p>Making extra fraud examples before the split is what gave the fake 0.983.</p></li>
+<li><h3>Stop on bad data</h3><p>A missing or extra column ends the run. A wrong model is worse than no model.</p></li>
+<li><h3>Know what you serve</h3><p>The API only loads a model whose fingerprint matches, and every answer names its version.</p></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="built">
+        <h2 id="built">Built with</h2>
+        <ul class="tech" aria-label="Built with"><li>Python</li><li>scikit-learn</li><li>imbalanced-learn</li><li>Pandera</li><li>Pydantic</li><li>MLflow</li><li>FastAPI</li><li>Docker</li><li>pytest</li><li>GitHub Actions</li><li>Trivy</li></ul>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <div class="wrap">
+        <h2>Get in touch</h2>
+        <p class="email"><a href="mailto:anoushahwasif@gmail.com">anoushahwasif@gmail.com</a></p>
+        <p class="profiles"><a href="https://github.com/AnoushahWasif">GitHub</a>
+<a href="https://www.linkedin.com/in/anoushah-wasif-42395b1b8">LinkedIn</a>
+<a href="https://www.kaggle.com/anoushah">Kaggle</a>
+        <a href="../Anoushah_Wasif_CV.pdf">CV (PDF)</a></p>
+      </div>
+    </footer>
+  </body>
+</html>
