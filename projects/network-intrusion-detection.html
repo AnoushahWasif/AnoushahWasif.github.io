@@ -1,0 +1,157 @@
+<!doctype html>
+<!-- Written by build.mjs from data.mjs and pages.mjs. Change those, not this file. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'" />
+    <title>Network Intrusion Detection, Anoushah Wasif</title>
+    <meta name="description" content="Spots attacks in network traffic records and says why. Caught 91.1% of attacks at a 4.7% false-alarm rate on the official UNSW-NB15 test file." />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:title" content="Network Intrusion Detection, Anoushah Wasif" />
+    <meta property="og:description" content="Spots attacks in network traffic records and says why. Caught 91.1% of attacks at a 4.7% false-alarm rate on the official UNSW-NB15 test file." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://anoushahwasif.github.io/projects/network-intrusion-detection.html" />
+    <meta property="og:image" content="https://anoushahwasif.github.io/img/share.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://anoushahwasif.github.io/projects/network-intrusion-detection.html" />
+    <link rel="icon" href="../img/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../styles.css" />
+    <script src="../theme.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the project</a>
+    <header class="wrap">
+      <div class="top">
+        <a class="name" href="../#top" id="top">Anoushah Wasif</a>
+        <nav aria-label="Main">
+          <a href="../#projects">Projects</a>
+          <a href="../#work">Work</a>
+          <a href="../#skills">Skills</a>
+          <a href="../#education">Education</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="theme" type="button" hidden></button>
+      </div>
+      <div class="hero">
+        <div>
+          <p class="back"><a href="../#projects">All projects</a></p>
+          <h1>Network Intrusion Detection</h1>
+          <p>Spots attacks in network traffic and says why. Caught 91.1% of attacks at a 4.7% false-alarm rate on the official UNSW-NB15 test file.</p>
+          <p class="actions">
+            <a class="main" href="https://github.com/AnoushahWasif/network-intrusion-detection">See the code</a>
+            <a href="https://github.com/AnoushahWasif/network-intrusion-detection/blob/main/docs/ARCHITECTURE.md">The design</a>
+          </p>
+        </div>
+        <div class="demo">
+          <fieldset>
+            <legend class="hidden">Network Intrusion Detection</legend>
+            <label><input type="radio" name="demo" value="off" /> The record</label>
+            <label><input type="radio" name="demo" value="on" checked /> The alert</label>
+          </fieldset>
+          <svg viewBox="0 0 640 338" class="visual" role="img" aria-label="Three numbers from one network connection. The detector raises an alert and gives three reasons: nothing came back, only 200 bytes were sent, and one recent connection between the two addresses. It was a real denial of service attack.">
+    <g class="scene-off">
+    <text x="28" y="50" class="soft">One connection, as recorded</text><rect x="28" y="66" width="584" height="190" rx="12" class="panel"/>
+    <text x="50" y="114" class="mono">dload</text><text x="590" y="114" class="end mono">0</text><text x="50" y="166" class="mono">sbytes</text><text x="590" y="166" class="end mono">200</text><text x="50" y="218" class="mono">ct_dst_src_ltm</text><text x="590" y="218" class="end mono">1</text>
+    <text x="28" y="306" class="bold">Just numbers. Is it an attack?</text></g><g class="scene-on">
+    <text x="28" y="50" class="soft">The same connection</text><rect x="28" y="66" width="584" height="190" rx="12" class="tint-bad box-bad"/>
+    <text x="50" y="106" class="bold bad">Alert</text><text x="590" y="106" class="end bold bad">It was a DoS attack</text>
+    <text x="50" y="152" class="">Nothing came back from the other side</text><text x="50" y="190" class="">Only 200 bytes were sent</text><text x="50" y="228" class="">One recent connection between the two</text>
+    <text x="28" y="306" class="bold good">Caught, with the three main reasons.</text></g>
+  </svg>
+          <p>A real alert from the UNSW-NB15 research data, with the model’s own reasons in plain words.</p>
+        </div>
+      </div>
+      <dl class="facts">
+        <div><dt>Made for</dt><dd>People who watch alerts</dd></div>
+<div><dt>Data</dt><dd>UNSW-NB15, 257,673 records</dd></div>
+<div><dt>Finds</dt><dd>9 kinds of attack</dd></div>
+<div><dt>Automated tests</dt><dd>More than 230</dd></div>
+      </dl>
+    </header>
+
+    <main class="wrap" id="main">
+      <section aria-labelledby="problem">
+        <h2 id="problem">The problem</h2>
+        <div class="prose"><p>A person can only look at so many alerts a day. A detector that finds every attack but cries wolf all day gets ignored.</p>
+<p>Many results for this dataset look near perfect. I wanted to check three things behind numbers like that:</p></div>
+        <ul class="points three">
+          <li><h3>Does it cheat?</h3><p>One column, the TTL, comes from how the test lab was built. A model can learn the lab instead of the attack.</p></li>
+<li><h3>How many false alarms?</h3><p>Accuracy hides them. I count attacks caught while keeping false alarms near 1%.</p></li>
+<li><h3>What about new attacks?</h3><p>A detector is only useful if it also notices kinds it was never shown.</p></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="how">
+        <h2 id="how">How it works</h2>
+        <div class="prose"><p>Each network connection is a row of numbers. A model scores how much it looks like an attack, and anything over the limit becomes an alert with its reasons.</p></div>
+        <div class="flow"><svg viewBox="0 0 1144 420" class="visual across" role="img" aria-label="Recorded traffic goes in. The project checks the data so copies don’t leak between training and testing, scores each connection with a LightGBM model, sets an alert limit on known data, and names the top three reasons. The alert appears on a dashboard that replays recorded traffic."><rect x="196" y="28" width="752" height="364" rx="18" class="panel"/><text x="220" y="66" class="bold good">Intrusion Detection</text><rect x="24" y="92" width="116" height="84" rx="12" class="panel lit"/><text x="82" y="128" class="mid bold">Traffic</text><text x="82" y="156" class="mid soft note">as records</text><rect x="1004" y="92" width="116" height="84" rx="12" class="panel lit"/><text x="1062" y="128" class="mid bold">Alert</text><text x="1062" y="156" class="mid soft note">on a page</text><rect x="220" y="92" width="164" height="84" rx="12" class="gate"/><text x="302" y="128" class="mid bold">Check the data</text><text x="302" y="156" class="mid soft note">No copies leak</text><rect x="400" y="92" width="164" height="84" rx="12" class="gate"/><text x="482" y="128" class="mid bold">Score it</text><text x="482" y="156" class="mid soft note">Attack or not</text><path d="M384 134L400 134" class="wire"/><rect x="580" y="92" width="164" height="84" rx="12" class="gate"/><text x="662" y="128" class="mid bold">Set the limit</text><text x="662" y="156" class="mid soft note">On known data</text><path d="M564 134L580 134" class="wire"/><rect x="760" y="92" width="164" height="84" rx="12" class="gate"/><text x="842" y="128" class="mid bold">Say why</text><text x="842" y="156" class="mid soft note">Top 3 reasons</text><path d="M744 134L760 134" class="wire"/><path d="M140 134L218 134" class="wire"/><path d="M210 127L218 134L210 141" class="wire"/><path d="M924 134L1002 134" class="wire"/><path d="M994 127L1002 134L994 141" class="wire"/><rect x="400" y="226" width="344" height="84" rx="12" class="panel lit"/><text x="572" y="262" class="mid bold">LightGBM model</text><text x="572" y="290" class="mid soft note">Trained on labelled traffic</text><path d="M482 226L482 178" class="wire"/><path d="M489 186L482 178L475 186" class="wire"/><path d="M220 334L924 334" class="wire thin"/><text x="572" y="370" class="mid soft">The dashboard replays recorded traffic and explains each alert</text></svg><svg viewBox="0 0 400 774" class="visual down" role="img" aria-label="Recorded traffic goes in. The project checks the data so copies don’t leak between training and testing, scores each connection with a LightGBM model, sets an alert limit on known data, and names the top three reasons. The alert appears on a dashboard that replays recorded traffic."><rect x="20" y="20" width="360" height="62" rx="12" class="panel lit"/><text x="200" y="58" class="mid bold">Traffic as records</text><rect x="8" y="124" width="384" height="526" rx="18" class="panel"/><text x="376" y="160" class="end bold good">Intrusion Detection</text><rect x="24" y="180" width="172" height="84" rx="12" class="gate"/><text x="110" y="216" class="mid bold">Check the data</text><text x="110" y="244" class="mid soft note">No copies leak</text><rect x="24" y="282" width="172" height="84" rx="12" class="gate"/><text x="110" y="318" class="mid bold">Score it</text><text x="110" y="346" class="mid soft note">Attack or not</text><path d="M110 264L110 282" class="wire"/><rect x="24" y="384" width="172" height="84" rx="12" class="gate"/><text x="110" y="420" class="mid bold">Set the limit</text><text x="110" y="448" class="mid soft note">On known data</text><path d="M110 366L110 384" class="wire"/><rect x="24" y="486" width="172" height="84" rx="12" class="gate"/><text x="110" y="522" class="mid bold">Say why</text><text x="110" y="550" class="mid soft note">Top 3 reasons</text><path d="M110 468L110 486" class="wire"/><path d="M110 82L110 178" class="wire"/><path d="M103 170L110 178L117 170" class="wire"/><path d="M110 570L110 690" class="wire"/><path d="M103 682L110 690L117 682" class="wire"/><rect x="216" y="282" width="160" height="84" rx="12" class="panel lit"/><text x="296" y="318" class="mid bold">LightGBM</text><text x="296" y="346" class="mid soft note">From labels</text><path d="M216 324L198 324" class="wire"/><path d="M206 331L198 324L206 317" class="wire"/><text x="256" y="606" class="mid soft">Each alert</text><text x="256" y="632" class="mid soft">has its reasons</text><rect x="20" y="692" width="360" height="62" rx="12" class="panel lit"/><text x="200" y="730" class="mid bold">Alert on a page</text></svg></div>
+        <ol class="points three">
+          <li><h3>Check the data</h3><p>The files must match a saved hash. Copies of a connection stay on one side of the split.</p></li>
+<li><h3>Drop the shortcut</h3><p>The TTL columns are left out. That costs less than 1 point of attacks caught.</p></li>
+<li><h3>Score it</h3><p>Three kinds of model were compared. LightGBM caught the most.</p></li>
+<li><h3>Set the limit</h3><p>The alert limit is chosen on separate data, so that 1 in 100 normal connections raises an alert.</p></li>
+<li><h3>Say why</h3><p>Each alert lists the three numbers that pushed it over, so a person can judge it.</p></li>
+<li><h3>Replay it</h3><p>A dashboard plays recorded traffic back and counts alerts, false alarms and misses.</p></li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="results">
+        <h2 id="results">Results</h2>
+        <ul class="figures">
+          <li><strong>91.1%</strong> <span>of 45,332 attacks caught on the official test file, scored once at the end</span></li>
+<li><strong>4.7%</strong> <span>of normal connections flagged there. The limit had been set for 1% on other data</span></li>
+<li><strong>1.0%</strong> <span>after setting the limit again with 1,000 normal connections from the new traffic. It then catches 86.0%</span></li>
+        </ul>
+        <div class="measured">
+          <table>
+            <caption>Attacks caught, by kind</caption>
+            <thead><tr><th scope="col">Kind of attack</th><th scope="col">Seen</th><th scope="col">Never seen</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Backdoor</th><td>99.4%</td><td>98.6%</td></tr>
+<tr><th scope="row">DoS</th><td>99.0%</td><td>97.8%</td></tr>
+<tr><th scope="row">Exploits</th><td>97.0%</td><td>90.6%</td></tr>
+<tr><th scope="row">Reconnaissance</th><td>99.3%</td><td>76.2%</td></tr>
+<tr><th scope="row">Fuzzers</th><td>40.0%</td><td>16.1%</td></tr>
+            </tbody>
+          </table>
+          <div>
+            <h3>What was measured</h3>
+            <p>The big numbers are for the model without TTL, on the test file’s 82,332 records. The middle number is the lesson: normal traffic had changed, so a limit set once doesn’t stay right.</p>
+<p>The table is from the validation data at 1% false alarms, with the TTL columns kept. “Never seen” means the model was trained again without that kind. Five of the nine kinds are shown.</p>
+<p>All the traffic comes from one research lab, so a real network would need its own test and its own limit.</p>
+            <p><a href="https://github.com/AnoushahWasif/network-intrusion-detection#results">All results and how to run them</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="decisions">
+        <h2 id="decisions">Decisions that mattered</h2>
+        <ul class="points">
+          <li><h3>Count alerts, not accuracy</h3><p>Every model gets the same budget of false alarms. That’s closer to how an alert queue feels.</p></li>
+<li><h3>One look at the test file</h3><p>The scoring script refuses to run twice, so nothing could be tuned on the final test.</p></li>
+<li><h3>Reasons a person can use</h3><p>With TTL, nearly every alert gave the same useless reason. Without it, they describe behaviour.</p></li>
+<li><h3>No model file to swap</h3><p>The dashboard trains when it starts, so there’s no saved file that someone could replace.</p></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="built">
+        <h2 id="built">Built with</h2>
+        <ul class="tech" aria-label="Built with"><li>Python</li><li>LightGBM</li><li>scikit-learn</li><li>SHAP</li><li>pandas</li><li>Streamlit</li><li>pytest</li><li>GitHub Actions</li><li>Semgrep</li><li>Gitleaks</li></ul>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <div class="wrap">
+        <h2>Get in touch</h2>
+        <p class="email"><a href="mailto:anoushahwasif@gmail.com">anoushahwasif@gmail.com</a></p>
+        <p class="profiles"><a href="https://github.com/AnoushahWasif">GitHub</a>
+<a href="https://www.linkedin.com/in/anoushah-wasif-42395b1b8">LinkedIn</a>
+<a href="https://www.kaggle.com/anoushah">Kaggle</a>
+        <a href="../Anoushah_Wasif_CV.pdf">CV (PDF)</a></p>
+      </div>
+    </footer>
+  </body>
+</html>
