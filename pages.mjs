@@ -672,4 +672,72 @@ export const pages = {
       ],
     },
   },
+  'network-intrusion-detection': {
+    description: 'Spots attacks in network traffic records and says why. Caught 91.1% of attacks at a 4.7% false-alarm rate on the official UNSW-NB15 test file.',
+    tech: ['Python', 'LightGBM', 'scikit-learn', 'SHAP', 'pandas', 'Streamlit', 'pytest', 'GitHub Actions', 'Semgrep', 'Gitleaks'],
+    more: [['The design', 'docs/ARCHITECTURE.md']],
+    demo: { off: 'The record', on: 'The alert', caption: 'A real alert from the UNSW-NB15 research data, with the model’s own reasons in plain words.' },
+    facts: [
+      ['Made for', 'People who watch alerts'],
+      ['Data', 'UNSW-NB15, 257,673 records'],
+      ['Finds', '9 kinds of attack'],
+      ['Automated tests', 'More than 230'],
+    ],
+    problem: {
+      title: 'The problem',
+      text: [
+        'A person can only look at so many alerts a day. A detector that finds every attack but cries wolf all day gets ignored.',
+        'Many results for this dataset look near perfect. I wanted to check three things behind numbers like that:',
+      ],
+      points: [
+        ['Does it cheat?', 'One column, the TTL, comes from how the test lab was built. A model can learn the lab instead of the attack.'],
+        ['How many false alarms?', 'Accuracy hides them. I count attacks caught while keeping false alarms near 1%.'],
+        ['What about new attacks?', 'A detector is only useful if it also notices kinds it was never shown.'],
+      ],
+    },
+    how: {
+      title: 'How it works',
+      text: 'Each network connection is a row of numbers. A model scores how much it looks like an attack, and anything over the limit becomes an alert with its reasons.',
+      alt: 'Recorded traffic goes in. The project checks the data so copies don’t leak between training and testing, scores each connection with a LightGBM model, sets an alert limit on known data, and names the top three reasons. The alert appears on a dashboard that replays recorded traffic.',
+      steps: [
+        ['Check the data', 'The files must match a saved hash. Copies of a connection stay on one side of the split.'],
+        ['Drop the shortcut', 'The TTL columns are left out. That costs less than 1 point of attacks caught.'],
+        ['Score it', 'Three kinds of model were compared. LightGBM caught the most.'],
+        ['Set the limit', 'The alert limit is chosen on separate data, so that 1 in 100 normal connections raises an alert.'],
+        ['Say why', 'Each alert lists the three numbers that pushed it over, so a person can judge it.'],
+        ['Replay it', 'A dashboard plays recorded traffic back and counts alerts, false alarms and misses.'],
+      ],
+    },
+    results: {
+      title: 'Results',
+      figures: [
+        ['91.1%', 'of 45,332 attacks caught on the official test file, scored once at the end'],
+        ['4.7%', 'of normal connections flagged there. The limit had been set for 1% on other data'],
+        ['1.0%', 'after setting the limit again with 1,000 normal connections from the new traffic. It then catches 86.0%'],
+      ],
+      caption: 'Attacks caught, by kind',
+      columns: ['Kind of attack', 'Seen', 'Never seen'],
+      rows: [
+        ['Backdoor', '99.4%', '98.6%'],
+        ['DoS', '99.0%', '97.8%'],
+        ['Exploits', '97.0%', '90.6%'],
+        ['Reconnaissance', '99.3%', '76.2%'],
+        ['Fuzzers', '40.0%', '16.1%'],
+      ],
+      measured: [
+        'The big numbers are for the model without TTL, on the test file’s 82,332 records. The middle number is the lesson: normal traffic had changed, so a limit set once doesn’t stay right.',
+        'The table is from the validation data at 1% false alarms, with the TTL columns kept. “Never seen” means the model was trained again without that kind. Five of the nine kinds are shown.',
+        'All the traffic comes from one research lab, so a real network would need its own test and its own limit.',
+      ],
+    },
+    decisions: {
+      title: 'Decisions that mattered',
+      items: [
+        ['Count alerts, not accuracy', 'Every model gets the same budget of false alarms. That’s closer to how an alert queue feels.'],
+        ['One look at the test file', 'The scoring script refuses to run twice, so nothing could be tuned on the final test.'],
+        ['Reasons a person can use', 'With TTL, nearly every alert gave the same useless reason. Without it, they describe behaviour.'],
+        ['No model file to swap', 'The dashboard trains when it starts, so there’s no saved file that someone could replace.'],
+      ],
+    },
+  },
 };
