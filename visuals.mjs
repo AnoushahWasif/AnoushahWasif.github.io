@@ -375,8 +375,35 @@ const promptGuardFlow = pipeline({
   footLines: ['No answer', 'means “block”'],
 });
 
-export const demos = { 'agent-firewall': firewallDemo, threatlens: threatlensDemo, 'access-review': accessReviewDemo, 'mcp-security-scanner': scannerDemo, 'islamabad-open-world': islamabadDemo, 'two-pots': twoPotsDemo, 'vuln-triage': vulnTriageDemo, 'aws-misconfig-auditor': awsAuditorDemo, 'prompt-injection-guard': promptGuardDemo };
-export const flows = { 'agent-firewall': firewallFlow, threatlens: threatlensFlow, 'access-review': accessReviewFlow, 'mcp-security-scanner': scannerFlow, 'islamabad-open-world': islamabadFlow, 'two-pots': twoPotsFlow, 'vuln-triage': vulnTriageFlow, 'aws-misconfig-auditor': awsAuditorFlow, 'prompt-injection-guard': promptGuardFlow };
+// The example request and answer in the project's README.
+function phishingDemo() {
+  const off = `
+    ${text(28, 196, 'What the link tells you', 'soft')}
+    ${box(28, 212, 584, 150)}${text(50, 262, 'It says “bank”.', 'bold')}${text(50, 310, 'It doesn’t say whose bank.', 'soft')}
+    ${text(28, 412, 'Would you trust it?', 'bold')}`;
+  const on = `
+    ${text(28, 196, 'The answer', 'soft')}
+    ${box(28, 212, 584, 150, 'tint-bad box-bad')}${text(50, 254, 'Phishing', 'bold bad')}${text(590, 254, 'Score 0.997', 'end bold bad')}
+    ${text(50, 298, 'A raw IP address, not a name')}${text(50, 336, 'Lots of digits in the host')}
+    ${text(28, 412, 'Flagged from the address alone.', 'bold good')}`;
+  return `<svg viewBox="0 0 640 444" class="visual" role="img" aria-label="A link to a bank page uses a raw IP address. The detector scores it 0.997 for phishing and gives two reasons, from the address alone.">
+    ${text(28, 50, 'A link', 'soft')}${box(28, 66, 584, 84)}${text(50, 116, 'http://192.168.4.20/bank', 'mono')}
+    <g class="scene-off">${off}</g><g class="scene-on">${on}</g>
+  </svg>`;
+}
+
+const phishingFlow = pipeline({
+  title: 'Phishing URL Detector',
+  from: ['Link', 'in Chrome'],
+  steps: [['Keep the host', 'Drop the rest'], ['Fix lookalikes', 'As DNS sees it'], ['Score it', 'Letter groups'], ['Answer', 'With reasons']],
+  to: ['Warning', 'on the page'],
+  side: { at: 2, name: 'Trained model', note: 'Checked for changes when it loads', short: ['Model', 'Checked on load'] },
+  foot: 'The detector never visits the site. It only sees the address',
+  footLines: ['It never', 'visits the site'],
+});
+
+export const demos = { 'agent-firewall': firewallDemo, threatlens: threatlensDemo, 'access-review': accessReviewDemo, 'mcp-security-scanner': scannerDemo, 'islamabad-open-world': islamabadDemo, 'two-pots': twoPotsDemo, 'vuln-triage': vulnTriageDemo, 'aws-misconfig-auditor': awsAuditorDemo, 'prompt-injection-guard': promptGuardDemo, 'phishing-url-detector': phishingDemo };
+export const flows = { 'agent-firewall': firewallFlow, threatlens: threatlensFlow, 'access-review': accessReviewFlow, 'mcp-security-scanner': scannerFlow, 'islamabad-open-world': islamabadFlow, 'two-pots': twoPotsFlow, 'vuln-triage': vulnTriageFlow, 'aws-misconfig-auditor': awsAuditorFlow, 'prompt-injection-guard': promptGuardFlow, 'phishing-url-detector': phishingFlow };
 
 const wide = {
   'agent-firewall': () => `
