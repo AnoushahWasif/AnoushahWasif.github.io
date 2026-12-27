@@ -1010,4 +1010,72 @@ export const pages = {
       ],
     },
   },
+  'fraud-detection-pipeline': {
+    description: 'A card-fraud model with checked data, tracked experiments and a scoring API. Catches 37 of 52 test frauds at about 1 alert per 1,000 transactions.',
+    tech: ['Python', 'scikit-learn', 'imbalanced-learn', 'Pandera', 'Pydantic', 'MLflow', 'FastAPI', 'Docker', 'pytest', 'GitHub Actions', 'Trivy'],
+    more: [['Model card', 'MODEL_CARD.md']],
+    demo: { off: 'The payments', on: 'The scores', caption: 'Four real payments from the validation data, scored by the API.' },
+    facts: [
+      ['Made for', 'Teams that review payments'],
+      ['Data', 'Real card payments from 2013'],
+      ['Runs as', 'An API in Docker'],
+      ['Automated tests', 'More than 100'],
+    ],
+    problem: {
+      title: 'The problem',
+      text: [
+        'Fraud is rare, so a model that says “never fraud” is right almost every time and catches nothing.',
+        'It’s also easy to fool yourself with a good score:',
+      ],
+      points: [
+        ['Test data leaks in', 'One common mistake turned a real score of 0.761 into a fake 0.983.'],
+        ['Mistakes cost money', 'Missing a €1,000 fraud and checking a normal payment aren’t equally bad.'],
+        ['Nobody can repeat it', 'Without the exact data, settings and code, a model’s score is only a claim.'],
+      ],
+    },
+    how: {
+      title: 'How it works',
+      text: 'One settings file drives everything: it gets the data, checks it, trains, picks the alert limit by cost, and serves the model from an API.',
+      alt: 'Payments ordered by time go in. The pipeline checks the data and stops if it is wrong, trains on the past after a leak check, sets the alert limit by cost, and tests once on later payments. The model is then served by an API in Docker.',
+      steps: [
+        ['Get the data', 'The download must match a saved fingerprint, and every column has to pass its checks.'],
+        ['Split by time', 'Train on earlier payments, test on later ones. A guard stops the run if anything leaks across.'],
+        ['Compare', 'Seven ways of handling the few frauds were compared on the same data and tracked in MLflow.'],
+        ['Set the limit by cost', 'A missed fraud costs its amount. A false alarm costs €5 of someone’s time.'],
+        ['Test once', 'The last part of the data was scored one time, at the end.'],
+        ['Serve it', 'The API needs a key, takes 100 payments at a time and never logs what’s in them.'],
+      ],
+    },
+    results: {
+      title: 'Results',
+      figures: [
+        ['37 of 52', 'frauds caught in the test'],
+        ['1.1', 'alerts for every 1,000 payments'],
+        ['56%', 'lower cost than with no model, on the test. It was 95% on the validation data'],
+      ],
+      caption: 'Ways to handle rare fraud',
+      columns: ['Model', 'Cross-validation', 'Validation'],
+      rows: [
+        ['Boosting, weights (used)', '0.791', '0.847'],
+        ['Boosting, SMOTE', '0.779', '0.848'],
+        ['Logistic, SMOTE', '0.747', '0.813'],
+        ['Logistic, weights', '0.725', '0.839'],
+        ['Boosting, no weights', '0.589', '0.002'],
+      ],
+      measured: [
+        'The scores in the table are PR-AUC, where 1 is perfect and guessing is close to 0. The chosen model got 0.73 on the test, with a likely range of 0.60 to 0.84.',
+        'The data is two days of payments from one card company. With about 50 frauds in the test, four large ones that slipped through made most of the difference in cost.',
+        'The €5 for a false alarm is my assumption, and it’s one line in the settings file.',
+      ],
+    },
+    decisions: {
+      title: 'Decisions that mattered',
+      items: [
+        ['Cost picks the limit', 'Half of the frauds are under €10, so checking all of them would cost more than it saves.'],
+        ['Copies only inside training', 'Making extra fraud examples before the split is what gave the fake 0.983.'],
+        ['Stop on bad data', 'A missing or extra column ends the run. A wrong model is worse than no model.'],
+        ['Know what you serve', 'The API only loads a model whose fingerprint matches, and every answer names its version.'],
+      ],
+    },
+  },
 };

@@ -536,8 +536,35 @@ const secureApiFlow = pipeline({
   footLines: ['One finding', 'stops it'],
 });
 
-export const demos = { 'agent-firewall': firewallDemo, threatlens: threatlensDemo, 'access-review': accessReviewDemo, 'mcp-security-scanner': scannerDemo, 'islamabad-open-world': islamabadDemo, 'two-pots': twoPotsDemo, 'vuln-triage': vulnTriageDemo, 'aws-misconfig-auditor': awsAuditorDemo, 'prompt-injection-guard': promptGuardDemo, 'phishing-url-detector': phishingDemo, 'network-intrusion-detection': intrusionDemo, 'log-anomaly-detection': logAnomalyDemo, 'dns-server-python': dnsServerDemo, 'home-security-lab': homeLabDemo, 'secure-fastapi-template': secureApiDemo };
-export const flows = { 'agent-firewall': firewallFlow, threatlens: threatlensFlow, 'access-review': accessReviewFlow, 'mcp-security-scanner': scannerFlow, 'islamabad-open-world': islamabadFlow, 'two-pots': twoPotsFlow, 'vuln-triage': vulnTriageFlow, 'aws-misconfig-auditor': awsAuditorFlow, 'prompt-injection-guard': promptGuardFlow, 'phishing-url-detector': phishingFlow, 'network-intrusion-detection': intrusionFlow, 'log-anomaly-detection': logAnomalyFlow, 'dns-server-python': dnsServerFlow, 'home-security-lab': homeLabFlow, 'secure-fastapi-template': secureApiFlow };
+// The README's example call: two real frauds and two normal payments from the validation data.
+function fraudDemo() {
+  const scores = [['Payment 1', '0.965', true], ['Payment 2', '0.9997', true], ['Payment 3', '0.00004', false], ['Payment 4', '0.00002', false]];
+  const rows = draw => scores.map((row, i) => draw(row, 66 + i * 64)).join('');
+  const off = `
+    ${text(28, 50, 'Four card payments', 'soft')}
+    ${rows(([name], y) => box(28, y, 584, 52) + text(50, y + 34, name) + text(590, y + 34, 'Fraud?', 'end soft'))}
+    ${text(28, 362, 'Two of these are fraud.', 'bold')}`;
+  const on = `
+    ${text(28, 50, 'The score for each one', 'soft')}
+    ${rows(([name, score, alert], y) => box(28, y, 584, 52, alert ? 'tint-bad box-bad' : 'panel') + text(50, y + 34, name, alert ? 'bold bad' : '') + text(330, y + 34, score, 'mono') + text(590, y + 34, alert ? 'Alert' : 'Fine', alert ? 'end bold bad' : 'end soft'))}
+    ${text(28, 362, 'Both frauds flagged, both normal ones left alone.', 'bold good')}`;
+  return `<svg viewBox="0 0 640 394" class="visual" role="img" aria-label="Four card payments, two of them fraud. The model scores the two frauds 0.965 and 0.9997 and raises an alert. The two normal payments score almost zero.">
+    <g class="scene-off">${off}</g><g class="scene-on">${on}</g>
+  </svg>`;
+}
+
+const fraudFlow = pipeline({
+  title: 'Fraud Detection',
+  from: ['Payments', 'by time'],
+  steps: [['Check the data', 'Or stop'], ['Train', 'On the past'], ['Set the limit', 'By cost'], ['Test once', 'On the future']],
+  to: ['API', 'in Docker'],
+  side: { at: 1, name: 'Leak check', note: 'Runs before every training', short: ['Leak check', 'Every time'] },
+  foot: 'Every model is saved with the data, settings and code that made it',
+  footLines: ['Every model has', 'its history'],
+});
+
+export const demos = { 'agent-firewall': firewallDemo, threatlens: threatlensDemo, 'access-review': accessReviewDemo, 'mcp-security-scanner': scannerDemo, 'islamabad-open-world': islamabadDemo, 'two-pots': twoPotsDemo, 'vuln-triage': vulnTriageDemo, 'aws-misconfig-auditor': awsAuditorDemo, 'prompt-injection-guard': promptGuardDemo, 'phishing-url-detector': phishingDemo, 'network-intrusion-detection': intrusionDemo, 'log-anomaly-detection': logAnomalyDemo, 'dns-server-python': dnsServerDemo, 'home-security-lab': homeLabDemo, 'secure-fastapi-template': secureApiDemo, 'fraud-detection-pipeline': fraudDemo };
+export const flows = { 'agent-firewall': firewallFlow, threatlens: threatlensFlow, 'access-review': accessReviewFlow, 'mcp-security-scanner': scannerFlow, 'islamabad-open-world': islamabadFlow, 'two-pots': twoPotsFlow, 'vuln-triage': vulnTriageFlow, 'aws-misconfig-auditor': awsAuditorFlow, 'prompt-injection-guard': promptGuardFlow, 'phishing-url-detector': phishingFlow, 'network-intrusion-detection': intrusionFlow, 'log-anomaly-detection': logAnomalyFlow, 'dns-server-python': dnsServerFlow, 'home-security-lab': homeLabFlow, 'secure-fastapi-template': secureApiFlow, 'fraud-detection-pipeline': fraudFlow };
 
 const wide = {
   'agent-firewall': () => `
