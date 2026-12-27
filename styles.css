@@ -153,6 +153,7 @@ h1 { font-size: clamp(40px, 5.4vw, 68px); font-weight: 700; line-height: 1.02; l
 .visual .tint-good { fill: var(--gate); }
 .visual .tint-bad { fill: var(--tint-bad); }
 .visual .tint-warn { fill: var(--tint-warn); }
+.visual .box-good { stroke: var(--good); stroke-width: 2; }
 .visual .box-bad { stroke: var(--bad); stroke-width: 2; }
 .visual .box-warn { stroke: var(--warn); stroke-width: 2; }
 .visual path { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
