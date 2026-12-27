@@ -83,8 +83,8 @@ export const projects = [
   {
     repo: 'two-pots', name: 'Two Pots', areas: ['web'], featured: true,
     line: 'One bank account, split into two clear balances',
-    text: 'Keeps my money and family money apart inside one account. Works offline, syncs phone and laptop through a Google Sheet, and has an Android app.',
-    result: { figure: '144', label: 'web tests, covering two devices in sync and changes made offline' },
+    text: 'Keeps my money and family money apart inside one account. Shows what came in and went out between any two dates. Works offline, syncs through a Google Sheet, and has an Android app.',
+    result: { figure: '181', label: 'web tests, covering two devices in sync and changes made offline' },
     tech: ['React', 'TypeScript', 'Java', 'Apps Script'],
     image: 'two-pots.webp', alt: 'Home screen with two drawn pots and made-up demo balances', demo: 'https://anoushahwasif.github.io/two-pots/?demo', demoLabel: 'Try the demo',
   },
