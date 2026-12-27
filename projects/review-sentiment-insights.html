@@ -1,0 +1,156 @@
+<!doctype html>
+<!-- Written by build.mjs from data.mjs and pages.mjs. Change those, not this file. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'" />
+    <title>Review Sentiment Insights, Anoushah Wasif</title>
+    <meta name="description" content="Reads Amazon reviews and names what unhappy customers complain about. 93.2% accurate on 400,000 held-out reviews." />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:title" content="Review Sentiment Insights, Anoushah Wasif" />
+    <meta property="og:description" content="Reads Amazon reviews and names what unhappy customers complain about. 93.2% accurate on 400,000 held-out reviews." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://anoushahwasif.github.io/projects/review-sentiment-insights.html" />
+    <meta property="og:image" content="https://anoushahwasif.github.io/img/share.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://anoushahwasif.github.io/projects/review-sentiment-insights.html" />
+    <link rel="icon" href="../img/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../styles.css" />
+    <script src="../theme.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the project</a>
+    <header class="wrap">
+      <div class="top">
+        <a class="name" href="../#top" id="top">Anoushah Wasif</a>
+        <nav aria-label="Main">
+          <a href="../#projects">Projects</a>
+          <a href="../#work">Work</a>
+          <a href="../#skills">Skills</a>
+          <a href="../#education">Education</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="theme" type="button" hidden></button>
+      </div>
+      <div class="hero">
+        <div>
+          <p class="back"><a href="../#projects">All projects</a></p>
+          <h1>Review Sentiment Insights</h1>
+          <p>Reads Amazon reviews and names what unhappy customers complain about. 93.2% accurate on 400,000 held-out reviews.</p>
+          <p class="actions">
+            <a class="main" href="https://github.com/AnoushahWasif/review-sentiment-insights">See the code</a>
+            <a href="https://github.com/AnoushahWasif/review-sentiment-insights/blob/main/docs/ARCHITECTURE.md">The design</a>
+          </p>
+        </div>
+        <div class="demo">
+          <fieldset>
+            <legend class="hidden">Review Sentiment Insights</legend>
+            <label><input type="radio" name="demo" value="off" /> One word</label>
+            <label><input type="radio" name="demo" value="on" checked /> Word groups</label>
+          </fieldset>
+          <svg viewBox="0 0 640 390" class="visual" role="img" aria-label="A review says: not bad at all, sturdy and works well. The word bad alone looks like a complaint. Read in groups of up to three words, the model scores it 0.99 positive.">
+    <text x="28" y="50" class="soft">A review</text><rect x="28" y="66" width="584" height="96" rx="12" class="panel"/><g class="scene-off">
+    <rect x="42" y="90" width="58" height="48" rx="12" class="panel"/><text x="71" y="121" class="mid">Not</text><rect x="108" y="90" width="58" height="48" rx="12" class="tint-bad box-bad"/><text x="137" y="121" class="mid bold bad">bad</text><rect x="174" y="90" width="42" height="48" rx="12" class="panel"/><text x="195" y="121" class="mid">at</text><rect x="224" y="90" width="46" height="48" rx="12" class="panel"/><text x="247" y="121" class="mid">all</text><rect x="278" y="90" width="84" height="48" rx="12" class="panel"/><text x="320" y="121" class="mid">sturdy</text><rect x="370" y="90" width="58" height="48" rx="12" class="panel"/><text x="399" y="121" class="mid">and</text><rect x="436" y="90" width="80" height="48" rx="12" class="panel"/><text x="476" y="121" class="mid">works</text><rect x="524" y="90" width="62" height="48" rx="12" class="panel"/><text x="555" y="121" class="mid">well</text>
+    <text x="28" y="208" class="soft">One word at a time</text><rect x="28" y="224" width="584" height="84" rx="12" class="tint-bad box-bad"/><text x="50" y="274" class="bold bad">Looks like a complaint</text>
+    <text x="28" y="358" class="bold">But that isn’t what the review says.</text></g><g class="scene-on">
+    <text x="50" y="121" class="bold">“Not bad at all, sturdy and works well”</text>
+    <text x="28" y="208" class="soft">Up to three words together</text><rect x="28" y="224" width="584" height="84" rx="12" class="tint-good box-good"/><text x="50" y="274" class="bold good">Positive</text><text x="590" y="274" class="end bold good">Score 0.99</text>
+    <text x="28" y="358" class="bold good">“Not bad” is read as praise.</text></g>
+  </svg>
+          <p>The review and its score are from the example in the README.</p>
+        </div>
+      </div>
+      <dl class="facts">
+        <div><dt>Made for</dt><dd>Shops with many reviews</dd></div>
+<div><dt>Data</dt><dd>Public Amazon reviews</dd></div>
+<div><dt>Runs as</dt><dd>A command-line tool</dd></div>
+<div><dt>Automated tests</dt><dd>More than 140</dd></div>
+      </dl>
+    </header>
+
+    <main class="wrap" id="main">
+      <section aria-labelledby="problem">
+        <h2 id="problem">The problem</h2>
+        <div class="prose"><p>A shop with thousands of reviews can see its star rating, but not what to fix. Reading them all takes too long.</p>
+<p>Letting a computer read them has its own problems:</p></div>
+        <ul class="points three">
+          <li><h3>Words change meaning</h3><p>“Bad” is a complaint. “Not bad” is praise. A simple word list gets it wrong.</p></li>
+<li><h3>The same review twice</h3><p>If a review is in both training and test, the score is too good.</p></li>
+<li><h3>Topics nobody can name</h3><p>Automatic topics are often a pile of words. They only help if a person can name them.</p></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="how">
+        <h2 id="how">How it works</h2>
+        <div class="prose"><p>Give it a file of reviews. It marks each one as positive or negative, then names the main complaint in the negative ones.</p></div>
+        <div class="flow"><svg viewBox="0 0 1144 420" class="visual across" role="img" aria-label="A file of reviews goes in. The tool checks the file, scores each review as good or bad with a model that reads one to three words together, keeps the bad ones, and gives each a topic from a list of 15. The result says what customers complain about, most common first."><rect x="196" y="28" width="752" height="364" rx="18" class="panel"/><text x="220" y="66" class="bold good">Review Sentiment</text><rect x="24" y="92" width="116" height="84" rx="12" class="panel lit"/><text x="82" y="128" class="mid bold">Reviews</text><text x="82" y="156" class="mid soft note">in a file</text><rect x="1004" y="92" width="116" height="84" rx="12" class="panel lit"/><text x="1062" y="128" class="mid bold">Top issues</text><text x="1062" y="156" class="mid soft note">in order</text><rect x="220" y="92" width="164" height="84" rx="12" class="gate"/><text x="302" y="128" class="mid bold">Check the file</text><text x="302" y="156" class="mid soft note">Clear errors</text><rect x="400" y="92" width="164" height="84" rx="12" class="gate"/><text x="482" y="128" class="mid bold">Score each one</text><text x="482" y="156" class="mid soft note">Good or bad</text><path d="M384 134L400 134" class="wire"/><rect x="580" y="92" width="164" height="84" rx="12" class="gate"/><text x="662" y="128" class="mid bold">Keep the bad</text><text x="662" y="156" class="mid soft note">Complaints</text><path d="M564 134L580 134" class="wire"/><rect x="760" y="92" width="164" height="84" rx="12" class="gate"/><text x="842" y="128" class="mid bold">Name the topic</text><text x="842" y="156" class="mid soft note">15 topics</text><path d="M744 134L760 134" class="wire"/><path d="M140 134L218 134" class="wire"/><path d="M210 127L218 134L210 141" class="wire"/><path d="M924 134L1002 134" class="wire"/><path d="M994 127L1002 134L994 141" class="wire"/><rect x="400" y="226" width="344" height="84" rx="12" class="panel lit"/><text x="572" y="262" class="mid bold">Trained model</text><text x="572" y="290" class="mid soft note">Reads one to three words together</text><path d="M482 226L482 178" class="wire"/><path d="M489 186L482 178L475 186" class="wire"/><path d="M220 334L924 334" class="wire thin"/><text x="572" y="370" class="mid soft">It counts what unhappy customers complain about, most common first</text></svg><svg viewBox="0 0 400 774" class="visual down" role="img" aria-label="A file of reviews goes in. The tool checks the file, scores each review as good or bad with a model that reads one to three words together, keeps the bad ones, and gives each a topic from a list of 15. The result says what customers complain about, most common first."><rect x="20" y="20" width="360" height="62" rx="12" class="panel lit"/><text x="200" y="58" class="mid bold">Reviews in a file</text><rect x="8" y="124" width="384" height="526" rx="18" class="panel"/><text x="376" y="160" class="end bold good">Review Sentiment</text><rect x="24" y="180" width="172" height="84" rx="12" class="gate"/><text x="110" y="216" class="mid bold">Check the file</text><text x="110" y="244" class="mid soft note">Clear errors</text><rect x="24" y="282" width="172" height="84" rx="12" class="gate"/><text x="110" y="318" class="mid bold">Score each one</text><text x="110" y="346" class="mid soft note">Good or bad</text><path d="M110 264L110 282" class="wire"/><rect x="24" y="384" width="172" height="84" rx="12" class="gate"/><text x="110" y="420" class="mid bold">Keep the bad</text><text x="110" y="448" class="mid soft note">Complaints</text><path d="M110 366L110 384" class="wire"/><rect x="24" y="486" width="172" height="84" rx="12" class="gate"/><text x="110" y="522" class="mid bold">Name the topic</text><text x="110" y="550" class="mid soft note">15 topics</text><path d="M110 468L110 486" class="wire"/><path d="M110 82L110 178" class="wire"/><path d="M103 170L110 178L117 170" class="wire"/><path d="M110 570L110 690" class="wire"/><path d="M103 682L110 690L117 682" class="wire"/><rect x="216" y="282" width="160" height="84" rx="12" class="panel lit"/><text x="296" y="318" class="mid bold">Model</text><text x="296" y="346" class="mid soft note">1 to 3 words</text><path d="M216 324L198 324" class="wire"/><path d="M206 331L198 324L206 317" class="wire"/><text x="256" y="606" class="mid soft">Most common</text><text x="256" y="632" class="mid soft">complaint first</text><rect x="20" y="692" width="360" height="62" rx="12" class="panel lit"/><text x="200" y="730" class="mid bold">Top issues in order</text></svg></div>
+        <ol class="points three">
+          <li><h3>Check the file</h3><p>Broken rows are refused with a message, not guessed at.</p></li>
+<li><h3>Score</h3><p>The model looks at groups of one to three words, in the title and the text.</p></li>
+<li><h3>Give a chance</h3><p>Each score is a real chance. When it says 80%, it’s right about 80% of the time.</p></li>
+<li><h3>Name the complaint</h3><p>Negative reviews get one of 15 topics. I read and named each topic by hand.</p></li>
+<li><h3>Count them</h3><p>The list starts with the most common complaint, such as “order never arrived”.</p></li>
+<li><h3>Safe to open</h3><p>A review that starts like a spreadsheet formula is written as plain text.</p></li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="results">
+        <h2 id="results">Results</h2>
+        <ul class="figures">
+          <li><strong>93.2%</strong> <span>right on 400,000 test reviews, scored once at the end</span></li>
+<li><strong>21 points</strong> <span>better than a ready-made word list on the validation reviews</span></li>
+<li><strong>15</strong> <span>complaint topics, each named by hand</span></li>
+        </ul>
+        <div class="measured">
+          <table>
+            <caption>Models on 20,000 validation reviews</caption>
+            <thead><tr><th scope="col">Model</th><th scope="col">Right</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Word groups, in use</th><td>93.5%</td></tr>
+<tr><th scope="row">Linear SVM</th><td>93.1%</td></tr>
+<tr><th scope="row">Single words</th><td>90.4%</td></tr>
+<tr><th scope="row">Sentence embeddings</th><td>87.0%</td></tr>
+<tr><th scope="row">Word list (VADER)</th><td>72.1%</td></tr>
+            </tbody>
+          </table>
+          <div>
+            <h3>What was measured</h3>
+            <p>The reviews are from the public amazon_polarity set, in English and mostly from before 2014. It has only clearly good and clearly bad ones. 13 reviews that were also in the test were taken out of training.</p>
+<p>I read 50 of its mistakes by hand. Most were mixed reviews, or praise and blame aimed at something else, like the seller.</p>
+<p>With books, films and music set aside, delivery problems and “too small, flimsy” were the most common complaints, at 10.7% each.</p>
+            <p><a href="https://github.com/AnoushahWasif/review-sentiment-insights#results">All results and how to run them</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="decisions">
+        <h2 id="decisions">Decisions that mattered</h2>
+        <ul class="points">
+          <li><h3>Word groups fix “not good”</h3><p>On reviews with words like that, accuracy went from 88.9% to 93.9%.</p></li>
+<li><h3>The bigger model lost</h3><p>Sentence embeddings came out 6.5 points lower and took two hours to compute on a laptop.</p></li>
+<li><h3>One look at the test</h3><p>The tool refuses to score the test reviews a second time.</p></li>
+<li><h3>Topics need a name</h3><p>A topic that a person can’t name after reading its reviews isn’t a finding, so it isn’t reported.</p></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="built">
+        <h2 id="built">Built with</h2>
+        <ul class="tech" aria-label="Built with"><li>Python</li><li>scikit-learn</li><li>PyTorch</li><li>Transformers</li><li>pandas</li><li>uv</li><li>pytest</li><li>GitHub Actions</li><li>Gitleaks</li></ul>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <div class="wrap">
+        <h2>Get in touch</h2>
+        <p class="email"><a href="mailto:anoushahwasif@gmail.com">anoushahwasif@gmail.com</a></p>
+        <p class="profiles"><a href="https://github.com/AnoushahWasif">GitHub</a>
+<a href="https://www.linkedin.com/in/anoushah-wasif-42395b1b8">LinkedIn</a>
+<a href="https://www.kaggle.com/anoushah">Kaggle</a>
+        <a href="../Anoushah_Wasif_CV.pdf">CV (PDF)</a></p>
+      </div>
+    </footer>
+  </body>
+</html>
