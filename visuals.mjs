@@ -584,8 +584,30 @@ const churnFlow = pipeline({
   footLines: ['New costs,', 'new cut-off'],
 });
 
-export const demos = { 'agent-firewall': firewallDemo, threatlens: threatlensDemo, 'access-review': accessReviewDemo, 'mcp-security-scanner': scannerDemo, 'islamabad-open-world': islamabadDemo, 'two-pots': twoPotsDemo, 'vuln-triage': vulnTriageDemo, 'aws-misconfig-auditor': awsAuditorDemo, 'prompt-injection-guard': promptGuardDemo, 'phishing-url-detector': phishingDemo, 'network-intrusion-detection': intrusionDemo, 'log-anomaly-detection': logAnomalyDemo, 'dns-server-python': dnsServerDemo, 'home-security-lab': homeLabDemo, 'secure-fastapi-template': secureApiDemo, 'fraud-detection-pipeline': fraudDemo, 'customer-churn-prediction': churnDemo };
-export const flows = { 'agent-firewall': firewallFlow, threatlens: threatlensFlow, 'access-review': accessReviewFlow, 'mcp-security-scanner': scannerFlow, 'islamabad-open-world': islamabadFlow, 'two-pots': twoPotsFlow, 'vuln-triage': vulnTriageFlow, 'aws-misconfig-auditor': awsAuditorFlow, 'prompt-injection-guard': promptGuardFlow, 'phishing-url-detector': phishingFlow, 'network-intrusion-detection': intrusionFlow, 'log-anomaly-detection': logAnomalyFlow, 'dns-server-python': dnsServerFlow, 'home-security-lab': homeLabFlow, 'secure-fastapi-template': secureApiFlow, 'fraud-detection-pipeline': fraudFlow, 'customer-churn-prediction': churnFlow };
+// Holdout errors from the README. The best model depends on what you forecast.
+function demandDemo() {
+  const bars = (rows, scale) => rows.map(([name, value, best], i) => {
+    const y = 78 + i * 84;
+    return `${text(28, y + 6, name, best ? 'bold good' : '')}${text(612, y + 6, value.toFixed(2), `end ${best ? 'bold good' : 'bold'}`)}${box(28, y + 20, Math.round(value * scale), 24, best ? 'tint-good box-good' : 'panel')}`;
+  }).join('');
+  return `<svg viewBox="0 0 640 370" class="visual" role="img" aria-label="Forecast error in the final test. For each product, LightGBM is lowest at 0.79. For the whole shop, a simpler method is lowest at 0.22.">
+    <g class="scene-off">${text(28, 40, 'Error for the whole shop', 'soft')}${bars([['LightGBM', 0.24], ['Exponential smoothing', 0.22, true], ['Average of 4 weeks', 0.24]], 640)}${text(28, 344, 'All three are about the same here.', 'bold')}</g>
+    <g class="scene-on">${text(28, 40, 'Error for each product', 'soft')}${bars([['LightGBM', 0.79, true], ['Exponential smoothing', 0.83], ['Average of 4 weeks', 0.90]], 640)}${text(28, 344, 'LightGBM is best for single products.', 'bold good')}</g>
+  </svg>`;
+}
+
+const demandFlow = pipeline({
+  title: 'Demand Forecasting',
+  from: ['Sales', 'of two years'],
+  steps: [['Clean them', 'Match returns'], ['Hide the future', '26 test dates'], ['Compare', 'With baselines'], ['Test once', 'Last 8 weeks']],
+  to: ['Forecast', 'for 14 days'],
+  side: { at: 1, name: 'Future check', note: 'Later sales can’t change a forecast', short: ['Future check', 'Every model'] },
+  foot: 'Each forecast comes with a range, not only one number',
+  footLines: ['Each forecast', 'has a range'],
+});
+
+export const demos = { 'agent-firewall': firewallDemo, threatlens: threatlensDemo, 'access-review': accessReviewDemo, 'mcp-security-scanner': scannerDemo, 'islamabad-open-world': islamabadDemo, 'two-pots': twoPotsDemo, 'vuln-triage': vulnTriageDemo, 'aws-misconfig-auditor': awsAuditorDemo, 'prompt-injection-guard': promptGuardDemo, 'phishing-url-detector': phishingDemo, 'network-intrusion-detection': intrusionDemo, 'log-anomaly-detection': logAnomalyDemo, 'dns-server-python': dnsServerDemo, 'home-security-lab': homeLabDemo, 'secure-fastapi-template': secureApiDemo, 'fraud-detection-pipeline': fraudDemo, 'customer-churn-prediction': churnDemo, 'demand-forecasting': demandDemo };
+export const flows = { 'agent-firewall': firewallFlow, threatlens: threatlensFlow, 'access-review': accessReviewFlow, 'mcp-security-scanner': scannerFlow, 'islamabad-open-world': islamabadFlow, 'two-pots': twoPotsFlow, 'vuln-triage': vulnTriageFlow, 'aws-misconfig-auditor': awsAuditorFlow, 'prompt-injection-guard': promptGuardFlow, 'phishing-url-detector': phishingFlow, 'network-intrusion-detection': intrusionFlow, 'log-anomaly-detection': logAnomalyFlow, 'dns-server-python': dnsServerFlow, 'home-security-lab': homeLabFlow, 'secure-fastapi-template': secureApiFlow, 'fraud-detection-pipeline': fraudFlow, 'customer-churn-prediction': churnFlow, 'demand-forecasting': demandFlow };
 
 const wide = {
   'agent-firewall': () => `
