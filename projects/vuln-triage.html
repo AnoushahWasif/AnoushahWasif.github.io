@@ -1,0 +1,157 @@
+<!doctype html>
+<!-- Written by build.mjs from data.mjs and pages.mjs. Change those, not this file. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'" />
+    <title>Vuln Triage, Anoushah Wasif</title>
+    <meta name="description" content="Ranks the known security bugs in a project’s packages by what to fix first, using real attack data and not only severity." />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:title" content="Vuln Triage, Anoushah Wasif" />
+    <meta property="og:description" content="Ranks the known security bugs in a project’s packages by what to fix first, using real attack data and not only severity." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://anoushahwasif.github.io/projects/vuln-triage.html" />
+    <meta property="og:image" content="https://anoushahwasif.github.io/img/share.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://anoushahwasif.github.io/projects/vuln-triage.html" />
+    <link rel="icon" href="../img/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../styles.css" />
+    <script src="../theme.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the project</a>
+    <header class="wrap">
+      <div class="top">
+        <a class="name" href="../#top" id="top">Anoushah Wasif</a>
+        <nav aria-label="Main">
+          <a href="../#projects">Projects</a>
+          <a href="../#work">Work</a>
+          <a href="../#skills">Skills</a>
+          <a href="../#education">Education</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="theme" type="button" hidden></button>
+      </div>
+      <div class="hero">
+        <div>
+          <p class="back"><a href="../#projects">All projects</a></p>
+          <h1>Vuln Triage</h1>
+          <p>Ranks the vulnerabilities in a lockfile or SBOM by what to fix first. On four old public projects it put the 139 most dangerous findings at the top.</p>
+          <p class="actions">
+            <a class="main" href="https://github.com/AnoushahWasif/vuln-triage">See the code</a>
+            <a href="https://github.com/AnoushahWasif/vuln-triage/blob/main/docs/ARCHITECTURE.md">The design</a>
+          </p>
+        </div>
+        <div class="demo">
+          <fieldset>
+            <legend class="hidden">Vuln Triage</legend>
+            <label><input type="radio" name="demo" value="off" /> By severity</label>
+            <label><input type="radio" name="demo" value="on" checked /> Vuln Triage</label>
+          </fieldset>
+          <svg viewBox="0 0 640 390" class="visual" role="img" aria-label="Two bugs in LangChain 0.0.200 are already used in attacks. Sorted by severity they are in rows 150 and 456. Vuln Triage puts them in the first two rows.">
+    <g class="scene-off">
+    <rect x="28" y="28" width="584" height="60" rx="12" class="panel"/><text x="50" y="66" class="bold">1</text><text x="134" y="66" class="mono">another bug</text><text x="590" y="66" class="end soft">No known attacks</text><text x="320" y="122" class="mid soft">148 more</text>
+    <rect x="28" y="140" width="584" height="60" rx="12" class="tint-warn box-warn"/><text x="50" y="178" class="bold">150</text><text x="134" y="178" class="mono">pillow 9.5.0</text><text x="590" y="178" class="end bold warn">Used in attacks</text><text x="320" y="234" class="mid soft">305 more</text>
+    <rect x="28" y="252" width="584" height="60" rx="12" class="tint-warn box-warn"/><text x="50" y="290" class="bold">456</text><text x="134" y="290" class="mono">starlette</text><text x="590" y="290" class="end bold warn">Used in attacks</text>
+    <text x="28" y="358" class="bold bad">The two that matter most are far down the list.</text></g><g class="scene-on">
+    <text x="28" y="50" class="soft">The first two rows</text>
+    <rect x="28" y="68" width="584" height="60" rx="12" class="tint-warn box-warn"/><text x="50" y="106" class="bold">Top</text><text x="134" y="106" class="mono">pillow 9.5.0</text><text x="590" y="106" class="end bold warn">Used in attacks</text><rect x="28" y="140" width="584" height="60" rx="12" class="tint-warn box-warn"/><text x="50" y="178" class="bold">Top</text><text x="134" y="178" class="mono">starlette</text><text x="590" y="178" class="end bold warn">Used in attacks</text>
+    <rect x="28" y="212" width="584" height="100" rx="12" class="panel"/><text x="320" y="270" class="mid soft">then the other 597 findings</text>
+    <text x="28" y="358" class="bold good">The two already used in attacks come first.</text></g>
+  </svg>
+          <p>A real scan of LangChain 0.0.200, an old release with 599 findings.</p>
+        </div>
+      </div>
+      <dl class="facts">
+        <div><dt>Made for</dt><dd>Developers with too many alerts</dd></div>
+<div><dt>Reads</dt><dd>Python and npm lockfiles, SBOMs</dd></div>
+<div><dt>Runs as</dt><dd>Command, web page, GitHub Action</dd></div>
+<div><dt>Automated tests</dt><dd>More than 880</dd></div>
+      </dl>
+    </header>
+
+    <main class="wrap" id="main">
+      <section aria-labelledby="problem">
+        <h2 id="problem">The problem</h2>
+        <div class="prose"><p>Scan an old project for known bugs and you get hundreds of results. Nobody can fix them all this week.</p>
+<p>Most tools sort them by severity. That doesn’t help enough:</p></div>
+        <ul class="points three">
+          <li><h3>Too many on top</h3><p>Four old projects had 781 findings rated critical or high. That isn’t a to-do list.</p></li>
+<li><h3>The real danger hides</h3><p>A bug that attackers already use can be rated “moderate” and sit in row 456.</p></li>
+<li><h3>No clear next step</h3><p>A list of bugs doesn’t say which upgrade clears the most of them.</p></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="how">
+        <h2 id="how">How it works</h2>
+        <div class="prose"><p>Give it the file that lists a project’s packages. It looks up the known bugs, checks which ones attackers use, and puts the list in order.</p></div>
+        <div class="flow"><svg viewBox="0 0 1144 420" class="visual across" role="img" aria-label="A lockfile or SBOM goes in. The tool reads the package names and versions, finds known bugs in the OSV database, adds attack data from EPSS and the CISA KEV list, and ranks them. The result is a fix list in order. Only package names, versions and bug ids leave the computer."><rect x="196" y="28" width="752" height="364" rx="18" class="panel"/><text x="220" y="66" class="bold good">Vuln Triage</text><rect x="24" y="92" width="116" height="84" rx="12" class="panel lit"/><text x="82" y="128" class="mid bold">Lockfile</text><text x="82" y="156" class="mid soft note">or SBOM</text><rect x="1004" y="92" width="116" height="84" rx="12" class="panel lit"/><text x="1062" y="128" class="mid bold">Fix list</text><text x="1062" y="156" class="mid soft note">in order</text><rect x="220" y="92" width="164" height="84" rx="12" class="gate"/><text x="302" y="128" class="mid bold">Read it</text><text x="302" y="156" class="mid soft note">Names, versions</text><rect x="400" y="92" width="164" height="84" rx="12" class="gate"/><text x="482" y="128" class="mid bold">Find the bugs</text><text x="482" y="156" class="mid soft note">OSV database</text><path d="M384 134L400 134" class="wire"/><rect x="580" y="92" width="164" height="84" rx="12" class="gate"/><text x="662" y="128" class="mid bold">Add the danger</text><text x="662" y="156" class="mid soft note">EPSS and KEV</text><path d="M564 134L580 134" class="wire"/><rect x="760" y="92" width="164" height="84" rx="12" class="gate"/><text x="842" y="128" class="mid bold">Rank them</text><text x="842" y="156" class="mid soft note">Worst first</text><path d="M744 134L760 134" class="wire"/><path d="M140 134L218 134" class="wire"/><path d="M210 127L218 134L210 141" class="wire"/><path d="M924 134L1002 134" class="wire"/><path d="M994 127L1002 134L994 141" class="wire"/><rect x="400" y="226" width="344" height="84" rx="12" class="panel lit"/><text x="572" y="262" class="mid bold">Attack data</text><text x="572" y="290" class="mid soft note">Used in attacks now, or likely soon</text><path d="M662 226L662 178" class="wire"/><path d="M669 186L662 178L655 186" class="wire"/><path d="M220 334L924 334" class="wire thin"/><text x="572" y="370" class="mid soft">Only package names, versions and bug ids leave the computer</text></svg><svg viewBox="0 0 400 774" class="visual down" role="img" aria-label="A lockfile or SBOM goes in. The tool reads the package names and versions, finds known bugs in the OSV database, adds attack data from EPSS and the CISA KEV list, and ranks them. The result is a fix list in order. Only package names, versions and bug ids leave the computer."><rect x="20" y="20" width="360" height="62" rx="12" class="panel lit"/><text x="200" y="58" class="mid bold">Lockfile or SBOM</text><rect x="8" y="124" width="384" height="526" rx="18" class="panel"/><text x="376" y="160" class="end bold good">Vuln Triage</text><rect x="24" y="180" width="172" height="84" rx="12" class="gate"/><text x="110" y="216" class="mid bold">Read it</text><text x="110" y="244" class="mid soft note">Names, versions</text><rect x="24" y="282" width="172" height="84" rx="12" class="gate"/><text x="110" y="318" class="mid bold">Find the bugs</text><text x="110" y="346" class="mid soft note">OSV database</text><path d="M110 264L110 282" class="wire"/><rect x="24" y="384" width="172" height="84" rx="12" class="gate"/><text x="110" y="420" class="mid bold">Add the danger</text><text x="110" y="448" class="mid soft note">EPSS and KEV</text><path d="M110 366L110 384" class="wire"/><rect x="24" y="486" width="172" height="84" rx="12" class="gate"/><text x="110" y="522" class="mid bold">Rank them</text><text x="110" y="550" class="mid soft note">Worst first</text><path d="M110 468L110 486" class="wire"/><path d="M110 82L110 178" class="wire"/><path d="M103 170L110 178L117 170" class="wire"/><path d="M110 570L110 690" class="wire"/><path d="M103 682L110 690L117 682" class="wire"/><rect x="216" y="384" width="160" height="84" rx="12" class="panel lit"/><text x="296" y="420" class="mid bold">Attack data</text><text x="296" y="448" class="mid soft note">Now or soon</text><path d="M216 426L198 426" class="wire"/><path d="M206 433L198 426L206 419" class="wire"/><text x="256" y="606" class="mid soft">The file stays</text><text x="256" y="632" class="mid soft">on the computer</text><rect x="20" y="692" width="360" height="62" rx="12" class="panel lit"/><text x="200" y="730" class="mid bold">Fix list in order</text></svg></div>
+        <ol class="points three">
+          <li><h3>Read it</h3><p>It finds every package and its exact version. Lines it can’t read are listed, not guessed.</p></li>
+<li><h3>Find the bugs</h3><p>Each package is looked up in OSV, an open database of known bugs.</p></li>
+<li><h3>Add the danger</h3><p>CISA’s KEV list says what is used in attacks now. EPSS gives the chance that it will be soon.</p></li>
+<li><h3>Rank them</h3><p>Four groups: used now, likely, possible, and unknown. Packages used only in development come last in their group.</p></li>
+<li><h3>Name the upgrade</h3><p>For each package, the smallest upgrade that clears everything fixable.</p></li>
+<li><h3>Stop a bad build</h3><p>It can fail a build when a dangerous bug shows up. A scan that couldn’t finish never passes.</p></li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="results">
+        <h2 id="results">Results</h2>
+        <ul class="figures">
+          <li><strong>139</strong> <span>findings to fix first, out of 1,563 in four old projects. They fill the top rows</span></li>
+<li><strong>655</strong> <span>findings rated critical or high that can wait, because they aren’t used in attacks or likely to be soon</span></li>
+<li><strong>Under 0.5 s</strong> <span>to scan a small project again offline, from the saved answers</span></li>
+        </ul>
+        <div class="measured">
+          <table>
+            <caption>Where the ones to fix first end up</caption>
+            <thead><tr><th scope="col">Project</th><th scope="col">Fix first</th><th scope="col">Last one, by severity</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Apache Superset 2.0.0</th><td>9 of 156</td><td>Row 156</td></tr>
+<tr><th scope="row">LangChain 0.0.200</th><td>30 of 599</td><td>Row 570</td></tr>
+<tr><th scope="row">Bitwarden web 2023.1.0</th><td>33 of 442</td><td>Row 212</td></tr>
+<tr><th scope="row">OWASP NodeGoat</th><td>67 of 366</td><td>Row 329</td></tr>
+            </tbody>
+          </table>
+          <div>
+            <h3>What was measured</h3>
+            <p>The files are public and were scanned on 20 December 2026. “Fix first” means on the KEV list, in the top 10% for EPSS, or critical with a fix ready. That’s my own rule.</p>
+<p>The table shows how far down you’d have to read in a list sorted by severity. Here, the same findings are the first 9, 30, 33 and 67 rows.</p>
+<p>I also ran two current projects as a check. One had 43 findings and the other none, and nothing in either was urgent.</p>
+            <p><a href="https://github.com/AnoushahWasif/vuln-triage#results">All results and how to run them</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="decisions">
+        <h2 id="decisions">Decisions that mattered</h2>
+        <ul class="points">
+          <li><h3>The order comes from data</h3><p>A local AI model can write a short note for each bug, but it can’t change the order.</p></li>
+<li><h3>The AI’s notes are checked</h3><p>A note that names an id, version or link that isn’t in the data is thrown away, and a plain template is used.</p></li>
+<li><h3>The file stays home</h3><p>Only names, versions and bug ids are looked up. The lockfile itself is never sent to those services.</p></li>
+<li><h3>Unfinished isn’t safe</h3><p>If a lookup fails, the build check fails too. A missing answer never turns a build green.</p></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="built">
+        <h2 id="built">Built with</h2>
+        <ul class="tech" aria-label="Built with"><li>Python</li><li>FastAPI</li><li>React</li><li>TypeScript</li><li>SQLite</li><li>Ollama</li><li>Docker</li><li>SARIF</li><li>pytest</li><li>GitHub Actions</li><li>Semgrep</li><li>Trivy</li></ul>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <div class="wrap">
+        <h2>Get in touch</h2>
+        <p class="email"><a href="mailto:anoushahwasif@gmail.com">anoushahwasif@gmail.com</a></p>
+        <p class="profiles"><a href="https://github.com/AnoushahWasif">GitHub</a>
+<a href="https://www.linkedin.com/in/anoushah-wasif-42395b1b8">LinkedIn</a>
+<a href="https://www.kaggle.com/anoushah">Kaggle</a>
+        <a href="../Anoushah_Wasif_CV.pdf">CV (PDF)</a></p>
+      </div>
+    </footer>
+  </body>
+</html>
