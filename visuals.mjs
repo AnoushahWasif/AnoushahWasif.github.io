@@ -653,8 +653,32 @@ const nbaFlow = pipeline({
   footLines: ['Only games', 'from before'],
 });
 
-export const demos = { 'agent-firewall': firewallDemo, threatlens: threatlensDemo, 'access-review': accessReviewDemo, 'mcp-security-scanner': scannerDemo, 'islamabad-open-world': islamabadDemo, 'two-pots': twoPotsDemo, 'vuln-triage': vulnTriageDemo, 'aws-misconfig-auditor': awsAuditorDemo, 'prompt-injection-guard': promptGuardDemo, 'phishing-url-detector': phishingDemo, 'network-intrusion-detection': intrusionDemo, 'log-anomaly-detection': logAnomalyDemo, 'dns-server-python': dnsServerDemo, 'home-security-lab': homeLabDemo, 'secure-fastapi-template': secureApiDemo, 'fraud-detection-pipeline': fraudDemo, 'customer-churn-prediction': churnDemo, 'demand-forecasting': demandDemo, 'review-sentiment-insights': sentimentDemo, 'nba-match-predictor': nbaDemo };
-export const flows = { 'agent-firewall': firewallFlow, threatlens: threatlensFlow, 'access-review': accessReviewFlow, 'mcp-security-scanner': scannerFlow, 'islamabad-open-world': islamabadFlow, 'two-pots': twoPotsFlow, 'vuln-triage': vulnTriageFlow, 'aws-misconfig-auditor': awsAuditorFlow, 'prompt-injection-guard': promptGuardFlow, 'phishing-url-detector': phishingFlow, 'network-intrusion-detection': intrusionFlow, 'log-anomaly-detection': logAnomalyFlow, 'dns-server-python': dnsServerFlow, 'home-security-lab': homeLabFlow, 'secure-fastapi-template': secureApiFlow, 'fraud-detection-pipeline': fraudFlow, 'customer-churn-prediction': churnFlow, 'demand-forecasting': demandFlow, 'review-sentiment-insights': sentimentFlow, 'nba-match-predictor': nbaFlow };
+// An example sentence, drawn the way the review page shows cuts.
+function vidcutDemo() {
+  const line = (y, parts) => parts.map(([x, word, cut, width]) => cut ? box(x - 8, y - 28, width, 42, 'tint-bad box-bad') + text(x + width / 2 - 8, y, word, 'mid bold bad') : text(x, y, word)).join('');
+  const off = `
+    ${box(28, 66, 584, 168)}${text(50, 118, 'So, um, the first thing we need')}${text(50, 166, '(a long silence)', 'soft')}${text(50, 212, 'is, uh, a clean recording.')}
+    ${text(28, 284, 'Two “um”s and a gap to cut by hand.', 'bold')}`;
+  const on = `
+    ${box(28, 66, 584, 168)}${line(118, [[50, 'So,'], [96, 'um', true, 52], [152, 'the first thing we need']])}${line(166, [[58, '1.3 s silence', true, 148]])}${line(212, [[50, 'is,'], [88, 'uh', true, 48], [140, 'a clean recording.']])}
+    ${text(28, 284, 'Three cuts found. You decide on each one.', 'bold good')}`;
+  return `<svg viewBox="0 0 640 316" class="visual" role="img" aria-label="A sentence from a talk with two filler words and a long silence. The tool marks all three as cuts, and a person decides on each one.">
+    ${text(28, 50, 'A piece of the talk', 'soft')}<g class="scene-off">${off}</g><g class="scene-on">${on}</g>
+  </svg>`;
+}
+
+const vidcutFlow = pipeline({
+  title: 'Video Auto Editor',
+  from: ['Video', 'of a talk'],
+  steps: [['Write it down', 'Every word'], ['Find the cuts', 'Gaps and “um”s'], ['Check them', 'You decide', true], ['Render', 'Clean joins']],
+  to: ['Edit', 'and subtitles'],
+  side: { at: 1, name: 'The sound itself', note: 'Cuts go where it’s quiet', short: ['The sound', 'Cut where quiet'] },
+  foot: 'It won’t render until a person has checked the cuts',
+  footLines: ['No render before', 'you’ve checked'],
+});
+
+export const demos = { 'agent-firewall': firewallDemo, threatlens: threatlensDemo, 'access-review': accessReviewDemo, 'mcp-security-scanner': scannerDemo, 'islamabad-open-world': islamabadDemo, 'two-pots': twoPotsDemo, 'vuln-triage': vulnTriageDemo, 'aws-misconfig-auditor': awsAuditorDemo, 'prompt-injection-guard': promptGuardDemo, 'phishing-url-detector': phishingDemo, 'network-intrusion-detection': intrusionDemo, 'log-anomaly-detection': logAnomalyDemo, 'dns-server-python': dnsServerDemo, 'home-security-lab': homeLabDemo, 'secure-fastapi-template': secureApiDemo, 'fraud-detection-pipeline': fraudDemo, 'customer-churn-prediction': churnDemo, 'demand-forecasting': demandDemo, 'review-sentiment-insights': sentimentDemo, 'nba-match-predictor': nbaDemo, 'video-auto-editor': vidcutDemo };
+export const flows = { 'agent-firewall': firewallFlow, threatlens: threatlensFlow, 'access-review': accessReviewFlow, 'mcp-security-scanner': scannerFlow, 'islamabad-open-world': islamabadFlow, 'two-pots': twoPotsFlow, 'vuln-triage': vulnTriageFlow, 'aws-misconfig-auditor': awsAuditorFlow, 'prompt-injection-guard': promptGuardFlow, 'phishing-url-detector': phishingFlow, 'network-intrusion-detection': intrusionFlow, 'log-anomaly-detection': logAnomalyFlow, 'dns-server-python': dnsServerFlow, 'home-security-lab': homeLabFlow, 'secure-fastapi-template': secureApiFlow, 'fraud-detection-pipeline': fraudFlow, 'customer-churn-prediction': churnFlow, 'demand-forecasting': demandFlow, 'review-sentiment-insights': sentimentFlow, 'nba-match-predictor': nbaFlow, 'video-auto-editor': vidcutFlow };
 
 const wide = {
   'agent-firewall': () => `

@@ -1348,4 +1348,71 @@ export const pages = {
       ],
     },
   },
+  'video-auto-editor': {
+    description: 'Finds the silences and “um”s in a talk, lets you check every cut in the browser, then renders the edit. All on your own laptop.',
+    tech: ['Python', 'faster-whisper', 'FFmpeg', 'PyAV', 'NumPy', 'Ollama', 'HTML', 'JavaScript', 'pytest', 'GitHub Actions', 'Gitleaks'],
+    more: [['The design', 'docs/ARCHITECTURE.md']],
+    demo: { off: 'The talk', on: 'The cuts', caption: 'An example sentence, drawn like the review page.' },
+    facts: [
+      ['Made for', 'Long talks and lessons'],
+      ['Runs on', 'Your own laptop, no upload'],
+      ['Needs', 'No graphics card'],
+      ['Automated tests', 'More than 460'],
+    ],
+    problem: {
+      title: 'The problem',
+      text: [
+        'Editing a long talk is mostly removing silences and “um”s, one at a time. It takes much longer than the talk itself.',
+        'Tools that do it for you have their own problems:',
+      ],
+      points: [
+        ['They cut words', 'Speech tools are often late by a fraction of a second, enough to clip the next word.'],
+        ['They don’t ask', 'You find out what was removed when you watch the result.'],
+        ['They want an upload', 'A private recording goes to someone else’s server.'],
+      ],
+    },
+    how: {
+      title: 'How it works',
+      text: 'It writes down what was said, finds what to cut and shows you the list. When you’ve checked it, it makes the edited video.',
+      alt: 'A video of a talk goes in. The tool writes down every word, finds gaps and filler words using the sound itself, and shows the cuts to a person who decides. Only then does it render the edit with clean joins and subtitles.',
+      steps: [
+        ['Write it down', 'A speech model on the laptop turns the talk into words, each with its time.'],
+        ['Find the cuts', 'Long silences and filler words go on a list, each with a reason.'],
+        ['Cut where it’s quiet', 'Each cut is moved to a quiet spot in the sound. With no quiet spot, it’s left for you.'],
+        ['Check', 'A page in the browser shows the text with the cuts marked. One click keeps or cuts.'],
+        ['Suggest chapters', 'A local AI can suggest chapters. It can only point at lines, never make up a time.'],
+        ['Render', 'Joins get a short fade, subtitles follow the edit, and sound and picture are checked.'],
+      ],
+    },
+    results: {
+      title: 'Results',
+      figures: [
+        ['27 to 3', 'cuts that clipped other speech, after cutting at quiet spots'],
+        ['110 s', 'to write down 4.7 minutes of speech on a laptop without a graphics card'],
+        ['1 ms', 'between sound and picture after 58 pieces were joined'],
+      ],
+      caption: 'Cutting 29 filler words, two ways',
+      columns: ['Filler words', 'By transcript', 'By sound'],
+      rows: [
+        ['Cut by itself', '28', '16'],
+        ['Left for a person', '0', '12'],
+        ['Clipped other speech', '27', '3'],
+        ['Speech lost, middle value', '140 ms', '0 ms'],
+      ],
+      measured: [
+        '“Clipped” means that more than 30 ms of other speech was lost. Cutting by sound does less by itself and leaves the unclear ones to you, and that’s the point.',
+        'The tests use a computer voice reading a script, so the right answer is known to the millisecond. Real speech is messier, and that test comes next.',
+        'The settings were chosen on one set of recordings and scored once on another.',
+      ],
+    },
+    decisions: {
+      title: 'Decisions that mattered',
+      items: [
+        ['A person approves', 'The video isn’t made until the list is marked as checked, and a list for another file is refused.'],
+        ['Don’t trust the word times', 'The speech model was late by 170 ms in the middle case, so the cuts come from the sound.'],
+        ['The AI can only point', 'It picks line numbers. Anything else in its answer is dropped, with the reason shown.'],
+        ['Render in small pieces', 'Joining 423 pieces in one go took 709 seconds. In groups of 20 it took 60.'],
+      ],
+    },
+  },
 };
