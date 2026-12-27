@@ -402,8 +402,34 @@ const phishingFlow = pipeline({
   footLines: ['It never', 'visits the site'],
 });
 
-export const demos = { 'agent-firewall': firewallDemo, threatlens: threatlensDemo, 'access-review': accessReviewDemo, 'mcp-security-scanner': scannerDemo, 'islamabad-open-world': islamabadDemo, 'two-pots': twoPotsDemo, 'vuln-triage': vulnTriageDemo, 'aws-misconfig-auditor': awsAuditorDemo, 'prompt-injection-guard': promptGuardDemo, 'phishing-url-detector': phishingDemo };
-export const flows = { 'agent-firewall': firewallFlow, threatlens: threatlensFlow, 'access-review': accessReviewFlow, 'mcp-security-scanner': scannerFlow, 'islamabad-open-world': islamabadFlow, 'two-pots': twoPotsFlow, 'vuln-triage': vulnTriageFlow, 'aws-misconfig-auditor': awsAuditorFlow, 'prompt-injection-guard': promptGuardFlow, 'phishing-url-detector': phishingFlow };
+// The first DoS alert in the validation data, with the reasons the model without TTL gave (README, day 7).
+function intrusionDemo() {
+  const off = `
+    ${text(28, 50, 'One connection, as recorded', 'soft')}${box(28, 66, 584, 190)}
+    ${[['dload', '0'], ['sbytes', '200'], ['ct_dst_src_ltm', '1']].map(([name, value], i) => text(50, 114 + i * 52, name, 'mono') + text(590, 114 + i * 52, value, 'end mono')).join('')}
+    ${text(28, 306, 'Just numbers. Is it an attack?', 'bold')}`;
+  const on = `
+    ${text(28, 50, 'The same connection', 'soft')}${box(28, 66, 584, 190, 'tint-bad box-bad')}
+    ${text(50, 106, 'Alert', 'bold bad')}${text(590, 106, 'It was a DoS attack', 'end bold bad')}
+    ${text(50, 152, 'Nothing came back from the other side')}${text(50, 190, 'Only 200 bytes were sent')}${text(50, 228, 'One recent connection between the two')}
+    ${text(28, 306, 'Caught, with the three main reasons.', 'bold good')}`;
+  return `<svg viewBox="0 0 640 338" class="visual" role="img" aria-label="Three numbers from one network connection. The detector raises an alert and gives three reasons: nothing came back, only 200 bytes were sent, and one recent connection between the two addresses. It was a real denial of service attack.">
+    <g class="scene-off">${off}</g><g class="scene-on">${on}</g>
+  </svg>`;
+}
+
+const intrusionFlow = pipeline({
+  title: 'Intrusion Detection',
+  from: ['Traffic', 'as records'],
+  steps: [['Check the data', 'No copies leak'], ['Score it', 'Attack or not'], ['Set the limit', 'On known data'], ['Say why', 'Top 3 reasons']],
+  to: ['Alert', 'on a page'],
+  side: { at: 1, name: 'LightGBM model', note: 'Trained on labelled traffic', short: ['LightGBM', 'From labels'] },
+  foot: 'The dashboard replays recorded traffic and explains each alert',
+  footLines: ['Each alert', 'has its reasons'],
+});
+
+export const demos = { 'agent-firewall': firewallDemo, threatlens: threatlensDemo, 'access-review': accessReviewDemo, 'mcp-security-scanner': scannerDemo, 'islamabad-open-world': islamabadDemo, 'two-pots': twoPotsDemo, 'vuln-triage': vulnTriageDemo, 'aws-misconfig-auditor': awsAuditorDemo, 'prompt-injection-guard': promptGuardDemo, 'phishing-url-detector': phishingDemo, 'network-intrusion-detection': intrusionDemo };
+export const flows = { 'agent-firewall': firewallFlow, threatlens: threatlensFlow, 'access-review': accessReviewFlow, 'mcp-security-scanner': scannerFlow, 'islamabad-open-world': islamabadFlow, 'two-pots': twoPotsFlow, 'vuln-triage': vulnTriageFlow, 'aws-misconfig-auditor': awsAuditorFlow, 'prompt-injection-guard': promptGuardFlow, 'phishing-url-detector': phishingFlow, 'network-intrusion-detection': intrusionFlow };
 
 const wide = {
   'agent-firewall': () => `
