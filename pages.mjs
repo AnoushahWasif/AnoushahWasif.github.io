@@ -162,7 +162,7 @@ export const pages = {
     },
     how: {
       title: 'How it works',
-      text: 'An admin starts a review, and each manager goes through the access of their own people. The app only reads from other systems. A person removes the access, and the app checks.',
+      text: 'An admin starts a review, and each manager goes through the access of their own people. Once a mail server is set up, the app emails them at the start, 3 days before the due date and when it’s overdue. The app only reads from other systems. A person removes the access, and the app checks.',
       alt: 'Access data comes from GitHub and CSV files. The app takes a copy, the manager keeps or revokes each item with the help of risk hints, the owner removes the access, and the next sync checks that it is gone. If it is still there, it goes back to the owner. Auditors get the evidence. Every decision is logged.',
       steps: [
         ['Take a copy', 'The review works on a fixed copy, so an auditor later sees exactly what the manager saw.'],
@@ -177,7 +177,7 @@ export const pages = {
       title: 'Results',
       figures: [
         ['317', 'access grants for 120 made-up people, loaded and ready to review in about a minute'],
-        ['724', 'server tests pass on a real PostgreSQL database, plus 195 for the web app'],
+        ['758', 'server tests pass on a real PostgreSQL database, plus 196 for the web app'],
         ['0', 'serious accessibility problems found by axe on the 12 pages it checks'],
       ],
       caption: 'The demo company',
@@ -192,7 +192,7 @@ export const pages = {
       measured: [
         'The company is made up and loaded through the app’s own API, the way an admin would do it. “Matched” means the account was linked to a person by email.',
         'The four accounts without a person are bots and a partner’s integration. They’re in the data on purpose, because real companies have them too.',
-        'Test numbers are from the automatic run on 27 December 2026. One test tries every address of the API as seven kinds of user and checks who gets in.',
+        'Test numbers are from the automatic run on 28 December 2026. One test tries every address of the API as seven kinds of user and checks who gets in.',
       ],
     },
     decisions: {
@@ -749,7 +749,7 @@ export const pages = {
       ['Made for', 'People who read logs'],
       ['Data', '11.2 million lines, 575,061 blocks'],
       ['Compared', '14 detectors on one test'],
-      ['Automated tests', 'More than 490'],
+      ['Automated tests', 'More than 500'],
     ],
     problem: {
       title: 'The problem',
@@ -795,6 +795,7 @@ export const pages = {
       measured: [
         'The log is HDFS from Loghub, 38.7 hours of one system. The models train on the first 60% of blocks and are tested on the last 20%, as in real life, where the future is unknown.',
         '“Normal blocks” means someone already sorted out the failures. The first three methods don’t need that, though a labelled part in the middle was used to choose the settings. The ranked list at the top and the 57 seconds use “Order alone”.',
+        'It also reads AWS CloudTrail logs, the record of who did what in an AWS account. One command ranks the newest sessions with a reason for each, as a list to review and not an alarm. A public log of 1.9 million events takes 22 seconds on a laptop.',
         'I looked at the test results while I was building, so they’re careful development numbers. The labels come from Loghub’s own rules.',
       ],
     },
