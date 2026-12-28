@@ -162,7 +162,7 @@ export const pages = {
     },
     how: {
       title: 'How it works',
-      text: 'An admin starts a review, and each manager goes through the access of their own people. The app only reads from other systems. A person removes the access, and the app checks.',
+      text: 'An admin starts a review, and each manager goes through the access of their own people. Once a mail server is set up, the app emails them at the start, 3 days before the due date and when it’s overdue. The app only reads from other systems. A person removes the access, and the app checks.',
       alt: 'Access data comes from GitHub and CSV files. The app takes a copy, the manager keeps or revokes each item with the help of risk hints, the owner removes the access, and the next sync checks that it is gone. If it is still there, it goes back to the owner. Auditors get the evidence. Every decision is logged.',
       steps: [
         ['Take a copy', 'The review works on a fixed copy, so an auditor later sees exactly what the manager saw.'],
@@ -177,7 +177,7 @@ export const pages = {
       title: 'Results',
       figures: [
         ['317', 'access grants for 120 made-up people, loaded and ready to review in about a minute'],
-        ['724', 'server tests pass on a real PostgreSQL database, plus 195 for the web app'],
+        ['758', 'server tests pass on a real PostgreSQL database, plus 196 for the web app'],
         ['0', 'serious accessibility problems found by axe on the 12 pages it checks'],
       ],
       caption: 'The demo company',
@@ -192,7 +192,7 @@ export const pages = {
       measured: [
         'The company is made up and loaded through the app’s own API, the way an admin would do it. “Matched” means the account was linked to a person by email.',
         'The four accounts without a person are bots and a partner’s integration. They’re in the data on purpose, because real companies have them too.',
-        'Test numbers are from the automatic run on 27 December 2026. One test tries every address of the API as seven kinds of user and checks who gets in.',
+        'Test numbers are from the automatic run on 28 December 2026. One test tries every address of the API as seven kinds of user and checks who gets in.',
       ],
     },
     decisions: {
