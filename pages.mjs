@@ -749,7 +749,7 @@ export const pages = {
       ['Made for', 'People who read logs'],
       ['Data', '11.2 million lines, 575,061 blocks'],
       ['Compared', '14 detectors on one test'],
-      ['Automated tests', 'More than 490'],
+      ['Automated tests', 'More than 500'],
     ],
     problem: {
       title: 'The problem',
@@ -795,6 +795,7 @@ export const pages = {
       measured: [
         'The log is HDFS from Loghub, 38.7 hours of one system. The models train on the first 60% of blocks and are tested on the last 20%, as in real life, where the future is unknown.',
         '“Normal blocks” means someone already sorted out the failures. The first three methods don’t need that, though a labelled part in the middle was used to choose the settings. The ranked list at the top and the 57 seconds use “Order alone”.',
+        'It also reads AWS CloudTrail logs, the record of who did what in an AWS account. One command ranks the newest sessions with a reason for each, as a list to review and not an alarm. A public log of 1.9 million events takes 22 seconds on a laptop.',
         'I looked at the test results while I was building, so they’re careful development numbers. The labels come from Loghub’s own rules.',
       ],
     },
