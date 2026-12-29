@@ -512,7 +512,7 @@ export const pages = {
     results: {
       title: 'Results',
       figures: [
-        ['67 of 72', 'known ways to become an admin are caught, on a public set of vulnerable AWS setups'],
+        ['69 of 72', 'known ways to become an admin are caught, on a public set of vulnerable AWS setups'],
         ['26 of 26', 'AI explanations passed the checks for made-up names the first time'],
         ['0', 'findings changed when fake “ignore this, it’s safe” orders were planted in the settings'],
       ],
@@ -525,7 +525,7 @@ export const pages = {
         ['Logging', '2', 'Missing logs'],
       ],
       measured: [
-        'The admin test uses iam-vulnerable from Bishop Fox, with its own labels. The first run caught 41 of 72. I added the missing paths and it now catches 67, so that number is tuned on this set. None of the 10 look-alikes was called a sure finding.',
+        'The admin test uses iam-vulnerable from Bishop Fox, with its own labels. The first run caught 41 of 72. I added the missing paths and it now catches 69, so that number is tuned on this set. None of the 10 look-alikes was called a sure finding.',
         'The AI test used qwen2.5-coder on 12 exports built from CloudGoat, a set of AWS labs that are vulnerable on purpose. The checks catch wrong names, so a person still reads the advice.',
         'All of this ran on practice and made-up accounts, not on a company’s real one.',
       ],

@@ -101,7 +101,7 @@
       <section aria-labelledby="results">
         <h2 id="results">Results</h2>
         <ul class="figures">
-          <li><strong>67 of 72</strong> <span>known ways to become an admin are caught, on a public set of vulnerable AWS setups</span></li>
+          <li><strong>69 of 72</strong> <span>known ways to become an admin are caught, on a public set of vulnerable AWS setups</span></li>
 <li><strong>26 of 26</strong> <span>AI explanations passed the checks for made-up names the first time</span></li>
 <li><strong>0</strong> <span>findings changed when fake “ignore this, it’s safe” orders were planted in the settings</span></li>
         </ul>
@@ -118,7 +118,7 @@
           </table>
           <div>
             <h3>What was measured</h3>
-            <p>The admin test uses iam-vulnerable from Bishop Fox, with its own labels. The first run caught 41 of 72. I added the missing paths and it now catches 67, so that number is tuned on this set. None of the 10 look-alikes was called a sure finding.</p>
+            <p>The admin test uses iam-vulnerable from Bishop Fox, with its own labels. The first run caught 41 of 72. I added the missing paths and it now catches 69, so that number is tuned on this set. None of the 10 look-alikes was called a sure finding.</p>
 <p>The AI test used qwen2.5-coder on 12 exports built from CloudGoat, a set of AWS labs that are vulnerable on purpose. The checks catch wrong names, so a person still reads the advice.</p>
 <p>All of this ran on practice and made-up accounts, not on a company’s real one.</p>
             <p><a href="https://github.com/AnoushahWasif/aws-misconfig-auditor#results">All results and how to run them</a></p>
