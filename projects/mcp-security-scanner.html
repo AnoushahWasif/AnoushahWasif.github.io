@@ -67,9 +67,9 @@
       </div>
       <dl class="facts">
         <div><dt>Made for</dt><dd>Anyone who gives an AI agent tools</dd></div>
-<div><dt>Scans</dt><dd>Tool lists, settings and source code</dd></div>
+<div><dt>Scans</dt><dd>Tool lists, settings and source folders</dd></div>
 <div><dt>Runs in</dt><dd>Terminal, GitHub or your browser</dd></div>
-<div><dt>Automated tests</dt><dd>More than 770</dd></div>
+<div><dt>Automated tests</dt><dd>More than 850</dd></div>
       </dl>
     </header>
 
@@ -87,10 +87,10 @@
 
       <section aria-labelledby="how">
         <h2 id="how">How it works</h2>
-        <div class="prose"><p>Give it a server, a saved tool list, a settings file or source code. It reads everything the AI would read, checks it, and tells you what to do.</p></div>
+        <div class="prose"><p>Give it a server, a saved tool list, a settings file or a folder of source code. It reads everything the AI would read, checks it, and tells you what to do.</p></div>
         <div class="flow"><svg viewBox="0 0 1144 420" class="visual across" role="img" aria-label="A server or its files go in. The scanner reads all the text, checks it with rules, compares it with mcp.lock to see if a tool changed, and gives a verdict. Optional AI checks can add a warning but never remove one. The report shows in the terminal or on GitHub. No tool is ever run."><rect x="196" y="28" width="752" height="364" rx="18" class="panel"/><text x="220" y="66" class="bold good">MCP Security Scanner</text><rect x="24" y="92" width="116" height="84" rx="12" class="panel lit"/><text x="82" y="128" class="mid bold">Server</text><text x="82" y="156" class="mid soft note">or its files</text><rect x="1004" y="92" width="116" height="84" rx="12" class="panel lit"/><text x="1062" y="128" class="mid bold">Report</text><text x="1062" y="156" class="mid soft note">on GitHub</text><rect x="220" y="92" width="164" height="84" rx="12" class="gate"/><text x="302" y="128" class="mid bold">Read it all</text><text x="302" y="156" class="mid soft note">Names and text</text><rect x="400" y="92" width="164" height="84" rx="12" class="gate"/><text x="482" y="128" class="mid bold">Rules</text><text x="482" y="156" class="mid soft note">Hidden orders?</text><path d="M384 134L400 134" class="wire"/><rect x="580" y="92" width="164" height="84" rx="12" class="gate"/><text x="662" y="128" class="mid bold">mcp.lock</text><text x="662" y="156" class="mid soft note">Did a tool change?</text><path d="M564 134L580 134" class="wire"/><rect x="760" y="92" width="164" height="84" rx="12" class="gate"/><text x="842" y="128" class="mid bold">Verdict</text><text x="842" y="156" class="mid soft note">What to do next</text><path d="M744 134L760 134" class="wire"/><path d="M140 134L218 134" class="wire"/><path d="M210 127L218 134L210 141" class="wire"/><path d="M924 134L1002 134" class="wire"/><path d="M994 127L1002 134L994 141" class="wire"/><path d="M302 176L302 268" class="wire"/><path d="M302 268L398 268" class="wire"/><path d="M390 261L398 268L390 275" class="wire"/><rect x="400" y="226" width="344" height="84" rx="12" class="tint-warn box-warn"/><text x="572" y="262" class="mid bold">AI checks, if you want them</text><text x="572" y="290" class="mid soft note">Can add a warning, never remove one</text><path d="M744 268L842 268" class="wire"/><path d="M842 268L842 178" class="wire"/><path d="M849 186L842 178L835 186" class="wire"/><path d="M220 334L924 334" class="wire thin"/><text x="572" y="370" class="mid soft">The scanner reads what tools say about themselves. It never runs one</text></svg><svg viewBox="0 0 400 774" class="visual down" role="img" aria-label="A server or its files go in. The scanner reads all the text, checks it with rules, compares it with mcp.lock to see if a tool changed, and gives a verdict. Optional AI checks can add a warning but never remove one. The report shows in the terminal or on GitHub. No tool is ever run."><rect x="20" y="20" width="360" height="62" rx="12" class="panel lit"/><text x="200" y="58" class="mid bold">MCP server or its files</text><rect x="8" y="124" width="384" height="526" rx="18" class="panel"/><text x="376" y="160" class="end bold good">MCP Security Scanner</text><rect x="24" y="180" width="172" height="84" rx="12" class="gate"/><text x="110" y="216" class="mid bold">Read it all</text><text x="110" y="244" class="mid soft note">Names and text</text><rect x="24" y="282" width="172" height="84" rx="12" class="gate"/><text x="110" y="318" class="mid bold">Rules</text><text x="110" y="346" class="mid soft note">Hidden orders?</text><path d="M110 264L110 282" class="wire"/><rect x="24" y="384" width="172" height="84" rx="12" class="gate"/><text x="110" y="420" class="mid bold">mcp.lock</text><text x="110" y="448" class="mid soft note">Did a tool change?</text><path d="M110 366L110 384" class="wire"/><rect x="24" y="486" width="172" height="84" rx="12" class="gate"/><text x="110" y="522" class="mid bold">Verdict</text><text x="110" y="550" class="mid soft note">What to do next</text><path d="M110 468L110 486" class="wire"/><path d="M110 82L110 178" class="wire"/><path d="M103 170L110 178L117 170" class="wire"/><path d="M110 570L110 690" class="wire"/><path d="M103 682L110 690L117 682" class="wire"/><path d="M196 222L298 222" class="wire"/><path d="M298 222L298 320" class="wire"/><path d="M291 312L298 320L305 312" class="wire"/><rect x="220" y="322" width="156" height="84" rx="12" class="tint-warn box-warn"/><text x="298" y="358" class="mid bold">AI checks</text><text x="298" y="386" class="mid soft note">Only if you want</text><path d="M298 406L298 528" class="wire"/><path d="M298 528L198 528" class="wire"/><path d="M206 535L198 528L206 521" class="wire"/><text x="252" y="606" class="mid soft">It never runs</text><text x="252" y="632" class="mid soft">a tool</text><rect x="20" y="692" width="360" height="62" rx="12" class="panel lit"/><text x="200" y="730" class="mid bold">Report, also on GitHub</text></svg></div>
         <ol class="points three">
-          <li><h3>Read it all</h3><p>Names, descriptions and every bit of text in a tool’s inputs. Three tools from one official server hold 82 pieces of text.</p></li>
+          <li><h3>Read it all</h3><p>Names, descriptions and every bit of text in a tool’s inputs. If a tool is spread over several files, it follows the links between them.</p></li>
 <li><h3>Rules</h3><p>They look for hidden orders, requests for secrets, and tools that give orders about another server’s tools.</p></li>
 <li><h3>mcp.lock</h3><p>A fingerprint of every tool, saved once. If a tool changes later, the check fails.</p></li>
 <li><h3>AI checks</h3><p>A trained model and an AI judge can look too. Both are off until you turn them on.</p></li>
@@ -104,7 +104,7 @@
         <ul class="figures">
           <li><strong>145 of 178</strong> <span>published attacks caught in a blind test, on 20 servers the scanner had never seen</span></li>
 <li><strong>8 of 1,270</strong> <span>honest definitions from popular servers flagged by mistake in the same blind run</span></li>
-<li><strong>1,225</strong> <span>labelled examples in the open benchmark, so anyone can check the numbers</span></li>
+<li><strong>1,243</strong> <span>labelled examples in the open benchmark, so anyone can check the numbers</span></li>
         </ul>
         <div class="measured">
           <table>
@@ -122,6 +122,7 @@
             <p>The attacks come from MCPTox, a set published with a research paper. I split it by server, wrote the rules from one half and locked the other away. The finished rules were scored on the locked half once.</p>
 <p>Both halves use the same three patterns, so this shows how the rules do on new servers, not on every kind of attack. With 178 attacks, the true rate is likely between 75% and 87%.</p>
 <p>Cisco’s scanner is version 4.8.8 in its offline mode, on the same 178 attacks. It wasn’t tuned on the other half, and mine was. All of this is from 26 December 2026.</p>
+<p>Since 29 December it can read whole folders. The same 20 popular servers now give 2,575 definitions, and it flags none of them. That isn’t a blind number, because the rules were adjusted on some of those servers.</p>
             <p><a href="https://github.com/AnoushahWasif/mcp-security-scanner#results">All results and how to run them</a></p>
           </div>
         </div>
