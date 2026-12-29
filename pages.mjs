@@ -177,7 +177,7 @@ export const pages = {
       title: 'Results',
       figures: [
         ['317', 'access grants for 120 made-up people, loaded and ready to review in about a minute'],
-        ['781', 'server tests pass on a real PostgreSQL database, plus 211 for the web app'],
+        ['797', 'server tests pass on a real PostgreSQL database, plus 215 for the web app'],
         ['0', 'serious accessibility problems found by axe on the 12 pages it checks'],
       ],
       caption: 'The demo company',
