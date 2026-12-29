@@ -106,7 +106,7 @@
         <h2 id="results">Results</h2>
         <ul class="figures">
           <li><strong>317</strong> <span>access grants for 120 made-up people, loaded and ready to review in about a minute</span></li>
-<li><strong>758</strong> <span>server tests pass on a real PostgreSQL database, plus 196 for the web app</span></li>
+<li><strong>781</strong> <span>server tests pass on a real PostgreSQL database, plus 211 for the web app</span></li>
 <li><strong>0</strong> <span>serious accessibility problems found by axe on the 12 pages it checks</span></li>
         </ul>
         <div class="measured">
@@ -125,7 +125,7 @@
             <h3>What was measured</h3>
             <p>The company is made up and loaded through the app’s own API, the way an admin would do it. “Matched” means the account was linked to a person by email.</p>
 <p>The four accounts without a person are bots and a partner’s integration. They’re in the data on purpose, because real companies have them too.</p>
-<p>Test numbers are from the automatic run on 28 December 2026. One test tries every address of the API as seven kinds of user and checks who gets in.</p>
+<p>Test numbers are from the automatic run on 29 December 2026. One test tries every address of the API as seven kinds of user and checks who gets in.</p>
             <p><a href="https://github.com/AnoushahWasif/access-review#results">All results and how to run them</a></p>
           </div>
         </div>
@@ -137,6 +137,7 @@
           <li><h3>It can only read</h3><p>An app that can remove people holds a key that can remove everyone. This one asks a person to do it, then checks that it happened.</p></li>
 <li><h3>Rules, not an AI score</h3><p>A manager can’t do much with “anomaly 0.83”. “2 of 14 in Engineering have this” is something they can check.</p></li>
 <li><h3>The database says no</h3><p>A closed review can’t be changed and the log can’t be edited by the app. The database refuses, even if the app has a bug.</p></li>
+<li><h3>Two people for big steps</h3><p>With this setting on, a second admin has to approve closing a review early, moving items to someone else, or making a new admin.</p></li>
 <li><h3>Silence isn’t a yes</h3><p>If a manager never answers, the access is recorded as “not reviewed”. It’s never counted as approved.</p></li>
         </ul>
       </section>

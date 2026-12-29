@@ -177,7 +177,7 @@ export const pages = {
       title: 'Results',
       figures: [
         ['317', 'access grants for 120 made-up people, loaded and ready to review in about a minute'],
-        ['758', 'server tests pass on a real PostgreSQL database, plus 196 for the web app'],
+        ['781', 'server tests pass on a real PostgreSQL database, plus 211 for the web app'],
         ['0', 'serious accessibility problems found by axe on the 12 pages it checks'],
       ],
       caption: 'The demo company',
@@ -192,7 +192,7 @@ export const pages = {
       measured: [
         'The company is made up and loaded through the app’s own API, the way an admin would do it. “Matched” means the account was linked to a person by email.',
         'The four accounts without a person are bots and a partner’s integration. They’re in the data on purpose, because real companies have them too.',
-        'Test numbers are from the automatic run on 28 December 2026. One test tries every address of the API as seven kinds of user and checks who gets in.',
+        'Test numbers are from the automatic run on 29 December 2026. One test tries every address of the API as seven kinds of user and checks who gets in.',
       ],
     },
     decisions: {
@@ -201,6 +201,7 @@ export const pages = {
         ['It can only read', 'An app that can remove people holds a key that can remove everyone. This one asks a person to do it, then checks that it happened.'],
         ['Rules, not an AI score', 'A manager can’t do much with “anomaly 0.83”. “2 of 14 in Engineering have this” is something they can check.'],
         ['The database says no', 'A closed review can’t be changed and the log can’t be edited by the app. The database refuses, even if the app has a bug.'],
+        ['Two people for big steps', 'With this setting on, a second admin has to approve closing a review early, moving items to someone else, or making a new admin.'],
         ['Silence isn’t a yes', 'If a manager never answers, the access is recorded as “not reviewed”. It’s never counted as approved.'],
       ],
     },
