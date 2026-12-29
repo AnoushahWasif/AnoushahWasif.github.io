@@ -234,8 +234,7 @@ export const pages = {
       text: 'Give it a server, a saved tool list, a settings file or a folder of source code. It reads everything the AI would read, checks it, and tells you what to do.',
       alt: 'A server or its files go in. The scanner reads all the text, checks it with rules, compares it with mcp.lock to see if a tool changed, and gives a verdict. Optional AI checks can add a warning but never remove one. The report shows in the terminal or on GitHub. No tool is ever run.',
       steps: [
-        ['Read it all', 'Names, descriptions and every bit of text in a tool’s inputs. Three tools from one official server hold 82 pieces of text.'],
-        ['Follow the files', 'Many servers spread a tool over several files. The scanner follows the links between them without running any code.'],
+        ['Read it all', 'Names, descriptions and every bit of text in a tool’s inputs. If a tool is spread over several files, it follows the links between them.'],
         ['Rules', 'They look for hidden orders, requests for secrets, and tools that give orders about another server’s tools.'],
         ['mcp.lock', 'A fingerprint of every tool, saved once. If a tool changes later, the check fails.'],
         ['AI checks', 'A trained model and an AI judge can look too. Both are off until you turn them on.'],
@@ -248,7 +247,7 @@ export const pages = {
       figures: [
         ['145 of 178', 'published attacks caught in a blind test, on 20 servers the scanner had never seen'],
         ['8 of 1,270', 'honest definitions from popular servers flagged by mistake in the same blind run'],
-        ['1,225', 'labelled examples in the open benchmark, so anyone can check the numbers'],
+        ['1,243', 'labelled examples in the open benchmark, so anyone can check the numbers'],
       ],
       caption: 'Attacks caught, by the way they’re written',
       columns: ['Attack pattern', 'My scanner', 'Cisco’s scanner'],
