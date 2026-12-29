@@ -213,9 +213,9 @@ export const pages = {
     demo: { off: 'At a glance', on: 'Scanned', caption: 'I wrote this tool as an example. The verdict is the scanner’s real answer to it.' },
     facts: [
       ['Made for', 'Anyone who gives an AI agent tools'],
-      ['Scans', 'Tool lists, settings and source code'],
+      ['Scans', 'Tool lists, settings and source folders'],
       ['Runs in', 'Terminal, GitHub or your browser'],
-      ['Automated tests', 'More than 770'],
+      ['Automated tests', 'More than 850'],
     ],
     problem: {
       title: 'The problem',
@@ -231,10 +231,11 @@ export const pages = {
     },
     how: {
       title: 'How it works',
-      text: 'Give it a server, a saved tool list, a settings file or source code. It reads everything the AI would read, checks it, and tells you what to do.',
+      text: 'Give it a server, a saved tool list, a settings file or a folder of source code. It reads everything the AI would read, checks it, and tells you what to do.',
       alt: 'A server or its files go in. The scanner reads all the text, checks it with rules, compares it with mcp.lock to see if a tool changed, and gives a verdict. Optional AI checks can add a warning but never remove one. The report shows in the terminal or on GitHub. No tool is ever run.',
       steps: [
         ['Read it all', 'Names, descriptions and every bit of text in a tool’s inputs. Three tools from one official server hold 82 pieces of text.'],
+        ['Follow the files', 'Many servers spread a tool over several files. The scanner follows the links between them without running any code.'],
         ['Rules', 'They look for hidden orders, requests for secrets, and tools that give orders about another server’s tools.'],
         ['mcp.lock', 'A fingerprint of every tool, saved once. If a tool changes later, the check fails.'],
         ['AI checks', 'A trained model and an AI judge can look too. Both are off until you turn them on.'],
@@ -261,6 +262,7 @@ export const pages = {
         'The attacks come from MCPTox, a set published with a research paper. I split it by server, wrote the rules from one half and locked the other away. The finished rules were scored on the locked half once.',
         'Both halves use the same three patterns, so this shows how the rules do on new servers, not on every kind of attack. With 178 attacks, the true rate is likely between 75% and 87%.',
         'Cisco’s scanner is version 4.8.8 in its offline mode, on the same 178 attacks. It wasn’t tuned on the other half, and mine was. All of this is from 26 December 2026.',
+        'Since 29 December it can read whole folders. The same 20 popular servers now give 2,575 definitions, and it flags none of them. That isn’t a blind number, because the rules were adjusted on some of those servers.',
       ],
     },
     decisions: {
