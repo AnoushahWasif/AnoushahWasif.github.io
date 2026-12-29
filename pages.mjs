@@ -955,7 +955,7 @@ export const pages = {
       ['Made for', 'Starting a new Python API'],
       ['Runs on', 'Docker, or AWS Lambda'],
       ['Build time', 'About 2 minutes'],
-      ['Automated tests', '227, plus 17 for Terraform'],
+      ['Automated tests', '272, plus 17 for Terraform'],
     ],
     problem: {
       title: 'The problem',
@@ -978,7 +978,7 @@ export const pages = {
         ['Check what they may do', 'Every route needs a permission. A test fails if someone adds a route without one.'],
         ['Keep data apart', 'Every query is tied to the signed-in user, so one person can’t reach another’s notes.'],
         ['Say little in errors', 'An error gives a request number and nothing else. Logs only write fields on a list.'],
-        ['Scan everything', 'Secrets, code, packages, the container and the cloud setup each have their own scanner.'],
+        ['Scan everything', 'Secrets, code, packages, the container and the cloud setup each have their own scanner. The build also fails if a container image isn’t pinned to an exact version.'],
         ['Deploy without keys', 'GitHub gets short-lived access to AWS, only from the main branch and only after a person says yes.'],
       ],
     },
@@ -986,7 +986,7 @@ export const pages = {
       title: 'Results',
       figures: [
         ['20', 'things found when the scanners first ran on my own code, all fixed or explained'],
-        ['100%', 'of the app’s lines are covered by its 227 tests'],
+        ['100%', 'of the app’s lines are covered by its 272 tests'],
         ['8', 'CSSLP domains mapped, with where each control is enforced'],
       ],
       caption: 'What the first scans found',
@@ -1007,6 +1007,7 @@ export const pages = {
       title: 'Decisions that mattered',
       items: [
         ['404, not “not allowed”', 'Someone else’s note looks the same as one that doesn’t exist, so nobody can go looking for ids.'],
+        ['New packages wait', 'A new release isn’t used until it’s seven days old, so a bad one has time to be noticed. Urgent fixes can still go in.'],
         ['Exceptions run out', 'An ignored image or cloud finding needs an end date. After it, the build fails again.'],
         ['A small app on purpose', 'It’s only a notes API. The point is what’s around it, so it’s easy to replace.'],
         ['Check the checker', 'One scan stayed green while it only saw “not allowed” pages. Now it fails if it can’t sign in.'],

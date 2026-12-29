@@ -529,7 +529,7 @@ function secureApiDemo() {
 const secureApiFlow = pipeline({
   title: 'Secure Template',
   from: ['A change', 'to the code'],
-  steps: [['Test it', '227 tests'], ['Scan the code', 'Secrets, bugs'], ['Scan the image', 'Known holes'], ['Attack it', 'With OWASP ZAP']],
+  steps: [['Test it', '272 tests'], ['Scan the code', 'Secrets, bugs'], ['Scan the image', 'Known holes'], ['Attack it', 'With OWASP ZAP']],
   to: ['Ready', 'to merge'],
   side: { at: 2, name: 'Locked-down container', note: 'Not root, nothing can be changed', short: ['Container', 'Not root'] },
   foot: 'One finding in any step stops the change',
