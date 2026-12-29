@@ -200,8 +200,7 @@ export const pages = {
       items: [
         ['It can only read', 'An app that can remove people holds a key that can remove everyone. This one asks a person to do it, then checks that it happened.'],
         ['Rules, not an AI score', 'A manager can’t do much with “anomaly 0.83”. “2 of 14 in Engineering have this” is something they can check.'],
-        ['The database says no', 'A closed review can’t be changed and the log can’t be edited by the app. The database refuses, even if the app has a bug.'],
-        ['Two people for big steps', 'With this setting on, a second admin has to approve closing a review early, moving items to someone else, or making a new admin.'],
+        ['The database says no', 'A closed review can’t be changed and the log can’t be edited by the app. The database refuses, even if the app has a bug. Closing a review early can also need a second admin.'],
         ['Silence isn’t a yes', 'If a manager never answers, the access is recorded as “not reviewed”. It’s never counted as approved.'],
       ],
     },
@@ -1009,7 +1008,6 @@ export const pages = {
         ['404, not “not allowed”', 'Someone else’s note looks the same as one that doesn’t exist, so nobody can go looking for ids.'],
         ['New packages wait', 'A new release isn’t used until it’s seven days old, so a bad one has time to be noticed. Urgent fixes can still go in.'],
         ['Exceptions run out', 'An ignored image or cloud finding needs an end date. After it, the build fails again.'],
-        ['A small app on purpose', 'It’s only a notes API. The point is what’s around it, so it’s easy to replace.'],
         ['Check the checker', 'One scan stayed green while it only saw “not allowed” pages. Now it fails if it can’t sign in.'],
       ],
     },
