@@ -1289,9 +1289,9 @@ export const pages = {
     demo: { off: 'Before', on: 'The prediction', caption: 'A real prediction from the tool, using games up to 28 February 2025.' },
     facts: [
       ['Made for', 'Learning honest forecasting'],
-      ['Data', '13,209 games, 11 seasons'],
+      ['Data', '14,439 games, 12 seasons'],
       ['Runs as', 'A command-line tool'],
-      ['Automated tests', '110'],
+      ['Automated tests', '117'],
     ],
     problem: {
       title: 'The problem',
@@ -1308,13 +1308,13 @@ export const pages = {
     how: {
       title: 'How it works',
       text: 'Every team has a rating that goes up or down after each game. The gap between two ratings, plus a bonus for playing at home, becomes a chance of winning.',
-      alt: 'Eleven seasons of past games go in. The tool puts them in order, rates each team after every game, compares the ratings with simple baselines and other models, and tests the chosen one once on the last three seasons. The result is the home team’s chance of winning.',
+      alt: 'Twelve seasons of past games go in. The tool puts them in order, rates each team after every game, compares the ratings with simple baselines and other models, and tests the chosen one once on three later seasons, then once on a newer one. The result is the home team’s chance of winning.',
       steps: [
         ['Collect the games', 'Each season is downloaded once and kept, with a fingerprint to notice changes.'],
         ['Rate the teams', 'An Elo rating, written from scratch, moves after every game by how big the win was.'],
         ['Add the home edge', 'Playing at home is worth 60 points, learned from the training seasons.'],
         ['Try to beat it', 'Two machine-learning models got 12 more facts, such as form and rest days.'],
-        ['Test once', 'The last three seasons were scored one time, at the end.'],
+        ['Test once', 'Three later seasons were scored one time. So was 2025-26, which came after.'],
         ['Ask it', 'Give it two teams and a date. It answers with a chance and what it’s based on.'],
       ],
     },
@@ -1323,7 +1323,7 @@ export const pages = {
       figures: [
         ['64.9%', 'of 3,690 test games called right'],
         ['55.6%', 'if you always pick the home team'],
-        ['3 seasons', 'in the test, scored once: 2022-23 to 2024-25'],
+        ['68.1%', 'of 1,230 games in 2025-26, a season added after the test'],
       ],
       caption: 'Models on 2,310 validation games',
       columns: ['Model', 'Log loss', 'Right'],
@@ -1336,7 +1336,7 @@ export const pages = {
       ],
       measured: [
         'Log loss judges the chance itself, and lower is better. That’s what I used to compare models. The three best are too close to call, so the simplest one stays.',
-        'On the test, the true rate is likely between 63.4% and 66.5%. The tool doesn’t know who is injured or resting, which matters a lot in basketball.',
+        'The 3,690 test games are from 2022-23 to 2024-25, and the true rate there is likely between 63.4% and 66.5%. In 2025-26, always picking the home team got 55.5%. The tool doesn’t know who is injured or resting, which matters a lot in basketball.',
         'The data is from stats.nba.com and isn’t shared in the repo. This isn’t betting advice.',
       ],
     },
@@ -1345,8 +1345,8 @@ export const pages = {
       items: [
         ['Prove there’s no leak', 'A test changes one result and checks that nothing up to that date moves, and that later games do.'],
         ['Keep the simple model', 'Twelve more facts added nothing once the rating was there.'],
-        ['Say it before the test', 'I named one extra idea, tired teams, before opening the test. It helped a little.'],
-        ['Don’t switch afterwards', 'The tool still uses the plain rating. Changing it after seeing the test would spoil the test.'],
+        ['Say it before the test', 'I named one extra idea, tired teams, before opening the test. It helped a little there.'],
+        ['Let a new season decide', 'I published the rule first, then scored 2025-26 once. The tired-teams idea didn’t win, so the plain rating stays.'],
       ],
     },
   },

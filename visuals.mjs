@@ -645,7 +645,7 @@ function nbaDemo() {
 
 const nbaFlow = pipeline({
   title: 'NBA Match Predictor',
-  from: ['Games', '11 seasons'],
+  from: ['Games', '12 seasons'],
   steps: [['Order them', 'By date'], ['Rate teams', 'After each game'], ['Compare', 'With baselines'], ['Test once', 'Last 3 seasons']],
   to: ['Chance', 'to win'],
   side: { at: 1, name: 'No look ahead', note: 'Tests change later games to prove it', short: ['No peeking', 'Tests prove it'] },
