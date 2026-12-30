@@ -89,6 +89,12 @@ export const projects = [
     image: 'two-pots.webp', alt: 'Home screen with two drawn pots and made-up demo balances', demo: 'https://anoushahwasif.github.io/two-pots/?demo', demoLabel: 'Try the demo',
   },
   {
+    repo: 'incident-room', name: 'Incident Room', areas: ['web', 'security'],
+    text: 'A team handles a security incident together and sees every change live. In a test with 100 simulated people, nobody missed one, even when a server was killed.',
+    tech: ['C#', 'SignalR', 'React', 'PostgreSQL'],
+    alt: '285 connections cut and one server killed, with 0 updates missed',
+  },
+  {
     repo: 'vuln-triage', name: 'Vuln Triage', areas: ['security', 'web'],
     text: 'Ranks the vulnerabilities in a lockfile or SBOM by what to fix first. On four old public projects it put the 139 most dangerous findings at the top.',
     tech: ['Python', 'FastAPI', 'React', 'Ollama'], alt: 'The 139 most dangerous findings fill rows 1 to 139; a severity sort spreads them down to row 570',

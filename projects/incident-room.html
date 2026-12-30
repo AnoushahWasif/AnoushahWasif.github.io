@@ -1,0 +1,157 @@
+<!doctype html>
+<!-- Written by build.mjs from data.mjs and pages.mjs. Change those, not this file. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'" />
+    <title>Incident Room, Anoushah Wasif</title>
+    <meta name="description" content="A shared page for handling a security incident. Everyone sees each change live, and a dropped connection never hides one." />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:title" content="Incident Room, Anoushah Wasif" />
+    <meta property="og:description" content="A shared page for handling a security incident. Everyone sees each change live, and a dropped connection never hides one." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://anoushahwasif.github.io/projects/incident-room.html" />
+    <meta property="og:image" content="https://anoushahwasif.github.io/img/share.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://anoushahwasif.github.io/projects/incident-room.html" />
+    <link rel="icon" href="../img/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../styles.css" />
+    <script src="../theme.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the project</a>
+    <header class="wrap">
+      <div class="top">
+        <a class="name" href="../#top" id="top">Anoushah Wasif</a>
+        <nav aria-label="Main">
+          <a href="../#projects">Projects</a>
+          <a href="../#work">Work</a>
+          <a href="../#skills">Skills</a>
+          <a href="../#education">Education</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="theme" type="button" hidden></button>
+      </div>
+      <div class="hero">
+        <div>
+          <p class="back"><a href="../#projects">All projects</a></p>
+          <h1>Incident Room</h1>
+          <p>A team handles a security incident together and sees every change live. In a test with 100 simulated people, nobody missed one, even when a server was killed.</p>
+          <p class="actions">
+            <a class="main" href="https://github.com/AnoushahWasif/incident-room">See the code</a>
+            <a href="https://github.com/AnoushahWasif/incident-room/blob/main/docs/images/two-people.gif">Watch it</a>
+<a href="https://github.com/AnoushahWasif/incident-room/blob/main/docs/MEASUREMENTS.md">Measurements</a>
+          </p>
+        </div>
+        <div class="demo">
+          <fieldset>
+            <legend class="hidden">Incident Room</legend>
+            <label><input type="radio" name="demo" value="off" /> Update lost</label>
+            <label><input type="radio" name="demo" value="on" checked /> Update back</label>
+          </fieldset>
+          <svg viewBox="0 0 640 380" class="visual" role="img" aria-label="Ben’s connection dropped. Without catching up, Ben sees events 40 and 42 and never learns about 41. With catching up, the page notices the gap and fetches 41.">
+    <g class="scene-off">
+    <rect x="28" y="24" width="584" height="278" rx="12" class="panel"/><text x="48" y="62" class="soft">Ben’s screen</text><text x="592" y="62" class="end soft">Back online</text><rect x="48" y="84" width="544" height="56" rx="10" class="dim"/><text x="68" y="120" class="mono bold">40</text><text x="124" y="120" class="">Ada: laptop reported stolen</text>
+    <text x="320" y="188" class="mid bad">Nothing here, and nothing says so</text>
+    <rect x="48" y="224" width="544" height="56" rx="10" class="dim"/><text x="68" y="260" class="mono bold">42</text><text x="124" y="260" class="">Ada: account locked</text>
+    <text x="28" y="350" class="bold bad">Ben never finds out what was missed.</text></g><g class="scene-on">
+    <rect x="28" y="24" width="584" height="278" rx="12" class="panel"/><text x="48" y="62" class="soft">Ben’s screen</text><text x="592" y="62" class="end good">Caught up</text><rect x="48" y="84" width="544" height="56" rx="10" class="dim"/><text x="68" y="120" class="mono bold">40</text><text x="124" y="120" class="">Ada: laptop reported stolen</text>
+    <rect x="48" y="154" width="544" height="56" rx="10" class="tint-good box-good"/><text x="68" y="190" class="mono bold">41</text><text x="124" y="190" class="">Ada: it had customer files on it</text>
+    <rect x="48" y="224" width="544" height="56" rx="10" class="dim"/><text x="68" y="260" class="mono bold">42</text><text x="124" y="260" class="">Ada: account locked</text>
+    <text x="28" y="350" class="bold good">42 came after 40, so the page fetched 41.</text></g>
+  </svg>
+          <p>Ben’s wifi dropped while Ada was writing. Switch between the two things Ben could see. The people and the incident are made up.</p>
+        </div>
+      </div>
+      <dl class="facts">
+        <div><dt>Made for</dt><dd>Teams handling an incident</dd></div>
+<div><dt>Updates arrive</dt><dd>In about 12 ms on one machine</dd></div>
+<div><dt>Servers</dt><dd>Keeps going if one dies</dd></div>
+<div><dt>Automated tests</dt><dd>More than 130</dd></div>
+      </dl>
+    </header>
+
+    <main class="wrap" id="main">
+      <section aria-labelledby="problem">
+        <h2 id="problem">The problem</h2>
+        <div class="prose"><p>When a laptop is stolen or a key leaks, several people work on it at once. They need to know who is doing what, and later they need an honest record of what happened.</p>
+<p>Showing changes live is the easy half. Three things make it hard:</p></div>
+        <ul class="points three">
+          <li><h3>Connections drop</h3><p>Someone’s wifi goes for ten seconds. The page looks fine, but it’s missing a line.</p></li>
+<li><h3>Two people, one task</h3><p>Both edit it at the same moment, and one person’s words disappear.</p></li>
+<li><h3>History gets edited</h3><p>If the timeline can be changed later, nobody can trust it after the incident.</p></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="how">
+        <h2 id="how">How it works</h2>
+        <div class="prose"><p>Every change is a numbered event in the database. A browser that sees 42 after 40 knows it missed one and asks for it.</p></div>
+        <div class="flow"><svg viewBox="0 0 1144 420" class="visual across" role="img" aria-label="Someone makes a change. The server saves it with the next number, the database tells every server, and the servers send it to everyone on the incident. If a number is missing, the page fetches it from the database."><rect x="196" y="28" width="752" height="364" rx="18" class="panel"/><text x="220" y="66" class="bold good">Incident Room</text><rect x="24" y="92" width="116" height="84" rx="12" class="panel lit"/><text x="82" y="128" class="mid bold">A change</text><text x="82" y="156" class="mid soft note">by anyone</text><rect x="1004" y="92" width="116" height="84" rx="12" class="panel lit"/><text x="1062" y="128" class="mid bold">Everyone</text><text x="1062" y="156" class="mid soft note">live</text><rect x="220" y="92" width="164" height="84" rx="12" class="gate"/><text x="302" y="128" class="mid bold">Save</text><text x="302" y="156" class="mid soft note">With a number</text><rect x="400" y="92" width="164" height="84" rx="12" class="gate"/><text x="482" y="128" class="mid bold">Tell servers</text><text x="482" y="156" class="mid soft note">Every copy</text><path d="M384 134L400 134" class="wire"/><rect x="580" y="92" width="164" height="84" rx="12" class="gate"/><text x="662" y="128" class="mid bold">Any gap?</text><text x="662" y="156" class="mid soft note">42 after 40</text><path d="M564 134L580 134" class="wire"/><rect x="760" y="92" width="164" height="84" rx="12" class="gate"/><text x="842" y="128" class="mid bold">Show it</text><text x="842" y="156" class="mid soft note">In order</text><path d="M744 134L760 134" class="wire"/><path d="M140 134L218 134" class="wire"/><path d="M210 127L218 134L210 141" class="wire"/><path d="M924 134L1002 134" class="wire"/><path d="M994 127L1002 134L994 141" class="wire"/><rect x="400" y="226" width="344" height="84" rx="12" class="panel lit"/><text x="572" y="262" class="mid bold">Fetch what’s missing</text><text x="572" y="290" class="mid soft note">From the database</text><path d="M662 226L662 178" class="wire"/><path d="M669 186L662 178L655 186" class="wire"/><path d="M220 334L924 334" class="wire thin"/><text x="572" y="370" class="mid soft">A lost message never means a lost change</text></svg><svg viewBox="0 0 400 774" class="visual down" role="img" aria-label="Someone makes a change. The server saves it with the next number, the database tells every server, and the servers send it to everyone on the incident. If a number is missing, the page fetches it from the database."><rect x="20" y="20" width="360" height="62" rx="12" class="panel lit"/><text x="200" y="58" class="mid bold">A change by anyone</text><rect x="8" y="124" width="384" height="526" rx="18" class="panel"/><text x="376" y="160" class="end bold good">Incident Room</text><rect x="24" y="180" width="172" height="84" rx="12" class="gate"/><text x="110" y="216" class="mid bold">Save</text><text x="110" y="244" class="mid soft note">With a number</text><rect x="24" y="282" width="172" height="84" rx="12" class="gate"/><text x="110" y="318" class="mid bold">Tell servers</text><text x="110" y="346" class="mid soft note">Every copy</text><path d="M110 264L110 282" class="wire"/><rect x="24" y="384" width="172" height="84" rx="12" class="gate"/><text x="110" y="420" class="mid bold">Any gap?</text><text x="110" y="448" class="mid soft note">42 after 40</text><path d="M110 366L110 384" class="wire"/><rect x="24" y="486" width="172" height="84" rx="12" class="gate"/><text x="110" y="522" class="mid bold">Show it</text><text x="110" y="550" class="mid soft note">In order</text><path d="M110 468L110 486" class="wire"/><path d="M110 82L110 178" class="wire"/><path d="M103 170L110 178L117 170" class="wire"/><path d="M110 570L110 690" class="wire"/><path d="M103 682L110 690L117 682" class="wire"/><rect x="216" y="384" width="160" height="84" rx="12" class="panel lit"/><text x="296" y="420" class="mid bold">Fetch it</text><text x="296" y="448" class="mid soft note">From database</text><path d="M216 426L198 426" class="wire"/><path d="M206 433L198 426L206 419" class="wire"/><text x="256" y="606" class="mid soft">A lost message,</text><text x="256" y="632" class="mid soft">not a lost change</text><rect x="20" y="692" width="360" height="62" rx="12" class="panel lit"/><text x="200" y="730" class="mid bold">Everyone live</text></svg></div>
+        <ol class="points three">
+          <li><h3>Give it a number</h3><p>Each change gets the next number for that incident, with no gaps, even when many people save at once.</p></li>
+<li><h3>Tell every server</h3><p>PostgreSQL tells each copy of the server, so it doesn’t matter which one you’re connected to.</p></li>
+<li><h3>Show it live</h3><p>Everyone on the incident sees the change. The page says so when the connection is lost.</p></li>
+<li><h3>Fill the gaps</h3><p>After a drop, the page fetches exactly what it missed and puts it in order.</p></li>
+<li><h3>Settle a clash</h3><p>If someone changed the task first, you keep what you typed, see their version and choose.</p></li>
+<li><h3>Check who’s allowed</h3><p>Viewers read, responders write, leads manage. Someone who is removed gets nothing more, even while connected.</p></li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="results">
+        <h2 id="results">Results</h2>
+        <ul class="figures">
+          <li><strong>0</strong> <span>updates missed by 100 simulated people during 1,400 changes, with 285 connections cut and one server killed</span></li>
+<li><strong>12 ms</strong> <span>from one person’s change to another’s screen with 500 connected, the middle value on one machine</span></li>
+<li><strong>0</strong> <span>updates reached any of the 50 people who were removed during the test</span></li>
+        </ul>
+        <div class="measured">
+          <table>
+            <caption>How fast a change reaches everyone</caption>
+            <thead><tr><th scope="col">People connected</th><th scope="col">Middle</th><th scope="col">95% within</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">10</th><td>6.2 ms</td><td>11 ms</td></tr>
+<tr><th scope="row">100</th><td>7.1 ms</td><td>9.2 ms</td></tr>
+<tr><th scope="row">500</th><td>12 ms</td><td>20 ms</td></tr>
+            </tbody>
+          </table>
+          <div>
+            <h3>What was measured</h3>
+            <p>The same test with catching up switched off finds 5,308 missed updates. That shows the test can really catch a miss.</p>
+<p>Measured on 31 December 2026 on one GitHub machine that ran the servers, the database and all the simulated people. The times don’t include a real network.</p>
+<p>There are 109 server tests and 30 web tests, plus a test where two people use the page in two real browsers while a server is killed.</p>
+            <p><a href="https://github.com/AnoushahWasif/incident-room#results">All results and how to run them</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="decisions">
+        <h2 id="decisions">Decisions that mattered</h2>
+        <ul class="points">
+          <li><h3>The database is the truth</h3><p>A live message is only a shortcut. If one gets lost, it costs a moment and never a change.</p></li>
+<li><h3>The app can’t rewrite history</h3><p>Its database login can add events, but can’t change or delete them.</p></li>
+<li><h3>No extra message system</h3><p>PostgreSQL already tells the servers about changes, so there’s one less thing to run and break.</p></li>
+<li><h3>Measure, then fix</h3><p>The first full test showed that one busy incident could block all the others. Now each change waits its turn in memory.</p></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="built">
+        <h2 id="built">Built with</h2>
+        <ul class="tech" aria-label="Built with"><li>C#</li><li>.NET 10</li><li>ASP.NET Core</li><li>SignalR</li><li>PostgreSQL</li><li>React</li><li>TypeScript</li><li>Docker</li><li>Caddy</li><li>Playwright</li><li>GitHub Actions</li><li>Semgrep</li><li>Trivy</li></ul>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <div class="wrap">
+        <h2>Get in touch</h2>
+        <p class="email"><a href="mailto:anoushahwasif@gmail.com">anoushahwasif@gmail.com</a></p>
+        <p class="profiles"><a href="https://github.com/AnoushahWasif">GitHub</a>
+<a href="https://www.linkedin.com/in/anoushah-wasif-42395b1b8">LinkedIn</a>
+<a href="https://www.kaggle.com/anoushah">Kaggle</a>
+        <a href="../Anoushah_Wasif_CV.pdf">CV (PDF)</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

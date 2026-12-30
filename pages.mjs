@@ -542,6 +542,72 @@ export const pages = {
       ],
     },
   },
+  'incident-room': {
+    description: 'A shared page for handling a security incident. Everyone sees each change live, and a dropped connection never hides one.',
+    tech: ['C#', '.NET 10', 'ASP.NET Core', 'SignalR', 'PostgreSQL', 'React', 'TypeScript', 'Docker', 'Caddy', 'Playwright', 'GitHub Actions', 'Semgrep', 'Trivy'],
+    more: [['Watch it', 'docs/images/two-people.gif'], ['Measurements', 'docs/MEASUREMENTS.md']],
+    demo: { off: 'Update lost', on: 'Update back', caption: 'Ben’s wifi dropped while Ada was writing. Switch between the two things Ben could see. The people and the incident are made up.' },
+    facts: [
+      ['Made for', 'Teams handling an incident'],
+      ['Updates arrive', 'In about 12 ms on one machine'],
+      ['Servers', 'Keeps going if one dies'],
+      ['Automated tests', 'More than 130'],
+    ],
+    problem: {
+      title: 'The problem',
+      text: [
+        'When a laptop is stolen or a key leaks, several people work on it at once. They need to know who is doing what, and later they need an honest record of what happened.',
+        'Showing changes live is the easy half. Three things make it hard:',
+      ],
+      points: [
+        ['Connections drop', 'Someone’s wifi goes for ten seconds. The page looks fine, but it’s missing a line.'],
+        ['Two people, one task', 'Both edit it at the same moment, and one person’s words disappear.'],
+        ['History gets edited', 'If the timeline can be changed later, nobody can trust it after the incident.'],
+      ],
+    },
+    how: {
+      title: 'How it works',
+      text: 'Every change is a numbered event in the database. A browser that sees 42 after 40 knows it missed one and asks for it.',
+      alt: 'Someone makes a change. The server saves it with the next number, the database tells every server, and the servers send it to everyone on the incident. If a number is missing, the page fetches it from the database.',
+      steps: [
+        ['Give it a number', 'Each change gets the next number for that incident, with no gaps, even when many people save at once.'],
+        ['Tell every server', 'PostgreSQL tells each copy of the server, so it doesn’t matter which one you’re connected to.'],
+        ['Show it live', 'Everyone on the incident sees the change. The page says so when the connection is lost.'],
+        ['Fill the gaps', 'After a drop, the page fetches exactly what it missed and puts it in order.'],
+        ['Settle a clash', 'If someone changed the task first, you keep what you typed, see their version and choose.'],
+        ['Check who’s allowed', 'Viewers read, responders write, leads manage. Someone who is removed gets nothing more, even while connected.'],
+      ],
+    },
+    results: {
+      title: 'Results',
+      figures: [
+        ['0', 'updates missed by 100 simulated people during 1,400 changes, with 285 connections cut and one server killed'],
+        ['12 ms', 'from one person’s change to another’s screen with 500 connected, the middle value on one machine'],
+        ['0', 'updates reached any of the 50 people who were removed during the test'],
+      ],
+      caption: 'How fast a change reaches everyone',
+      columns: ['People connected', 'Middle', '95% within'],
+      rows: [
+        ['10', '6.2 ms', '11 ms'],
+        ['100', '7.1 ms', '9.2 ms'],
+        ['500', '12 ms', '20 ms'],
+      ],
+      measured: [
+        'The same test with catching up switched off finds 5,308 missed updates. That shows the test can really catch a miss.',
+        'Measured on 31 December 2026 on one GitHub machine that ran the servers, the database and all the simulated people. The times don’t include a real network.',
+        'There are 109 server tests and 30 web tests, plus a test where two people use the page in two real browsers while a server is killed.',
+      ],
+    },
+    decisions: {
+      title: 'Decisions that mattered',
+      items: [
+        ['The database is the truth', 'A live message is only a shortcut. If one gets lost, it costs a moment and never a change.'],
+        ['The app can’t rewrite history', 'Its database login can add events, but can’t change or delete them.'],
+        ['No extra message system', 'PostgreSQL already tells the servers about changes, so there’s one less thing to run and break.'],
+        ['Measure, then fix', 'The first full test showed that one busy incident could block all the others. Now each change waits its turn in memory.'],
+      ],
+    },
+  },
   'erpnext-invoice-mcp': {
     description: 'Lets Claude read supplier invoices for ERPNext. Plain code checks each one, and nothing is saved until a person approves it.',
     tech: ['Python', 'MCP', 'ERPNext', 'Pydantic', 'SQLite', 'Ed25519 signatures', 'Docker', 'pytest', 'GitHub Actions', 'Gitleaks'],
