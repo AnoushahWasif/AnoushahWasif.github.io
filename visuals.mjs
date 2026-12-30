@@ -353,6 +353,35 @@ function invoiceDemo() {
   </svg>`;
 }
 
+// Events 40 to 42 are the README's own example of a missed number.
+function incidentDemo() {
+  const row = (y, number, words, look = 'dim') => `${box(48, y, 544, 56, look, 10)}${text(68, y + 36, number, 'mono bold')}${text(124, y + 36, words)}`;
+  const frame = (status, look) => `${box(28, 24, 584, 278)}${text(48, 62, 'Ben’s screen', 'soft')}${text(592, 62, status, `end ${look}`)}`;
+  const off = `
+    ${frame('Back online', 'soft')}${row(84, '40', 'Ada: laptop reported stolen')}
+    ${text(320, 188, 'Nothing here, and nothing says so', 'mid bad')}
+    ${row(224, '42', 'Ada: account locked')}
+    ${text(28, 350, 'Ben never finds out what was missed.', 'bold bad')}`;
+  const on = `
+    ${frame('Caught up', 'good')}${row(84, '40', 'Ada: laptop reported stolen')}
+    ${row(154, '41', 'Ada: it had customer files on it', 'tint-good box-good')}
+    ${row(224, '42', 'Ada: account locked')}
+    ${text(28, 350, '42 came after 40, so the page fetched 41.', 'bold good')}`;
+  return `<svg viewBox="0 0 640 380" class="visual" role="img" aria-label="Ben’s connection dropped. Without catching up, Ben sees events 40 and 42 and never learns about 41. With catching up, the page notices the gap and fetches 41.">
+    <g class="scene-off">${off}</g><g class="scene-on">${on}</g>
+  </svg>`;
+}
+
+const incidentFlow = pipeline({
+  title: 'Incident Room',
+  from: ['A change', 'by anyone'],
+  steps: [['Save', 'With a number'], ['Tell servers', 'Every copy'], ['Any gap?', '42 after 40'], ['Show it', 'In order']],
+  to: ['Everyone', 'live'],
+  side: { at: 2, name: 'Fetch what’s missing', note: 'From the database', short: ['Fetch it', 'From database'] },
+  foot: 'A lost message never means a lost change',
+  footLines: ['A lost message,', 'not a lost change'],
+});
+
 const invoiceFlow = pipeline({
   title: 'ERPNext Invoices',
   from: ['Invoice', 'PDF'],
@@ -775,8 +804,8 @@ const csslpFlow = pipeline({
   footLines: ['A script builds', 'the pages'],
 });
 
-export const demos = { 'agent-firewall': firewallDemo, threatlens: threatlensDemo, 'access-review': accessReviewDemo, 'mcp-security-scanner': scannerDemo, 'islamabad-open-world': islamabadDemo, 'two-pots': twoPotsDemo, 'vuln-triage': vulnTriageDemo, 'aws-misconfig-auditor': awsAuditorDemo, 'erpnext-invoice-mcp': invoiceDemo, 'prompt-injection-guard': promptGuardDemo, 'phishing-url-detector': phishingDemo, 'network-intrusion-detection': intrusionDemo, 'log-anomaly-detection': logAnomalyDemo, 'dns-server-python': dnsServerDemo, 'home-security-lab': homeLabDemo, 'secure-fastapi-template': secureApiDemo, 'fraud-detection-pipeline': fraudDemo, 'customer-churn-prediction': churnDemo, 'demand-forecasting': demandDemo, 'review-sentiment-insights': sentimentDemo, 'nba-match-predictor': nbaDemo, 'video-auto-editor': vidcutDemo, 'text-to-print': textPrintDemo, 'auth-system': authDemo, 'csslp-notes': csslpDemo };
-export const flows = { 'agent-firewall': firewallFlow, threatlens: threatlensFlow, 'access-review': accessReviewFlow, 'mcp-security-scanner': scannerFlow, 'islamabad-open-world': islamabadFlow, 'two-pots': twoPotsFlow, 'vuln-triage': vulnTriageFlow, 'aws-misconfig-auditor': awsAuditorFlow, 'erpnext-invoice-mcp': invoiceFlow, 'prompt-injection-guard': promptGuardFlow, 'phishing-url-detector': phishingFlow, 'network-intrusion-detection': intrusionFlow, 'log-anomaly-detection': logAnomalyFlow, 'dns-server-python': dnsServerFlow, 'home-security-lab': homeLabFlow, 'secure-fastapi-template': secureApiFlow, 'fraud-detection-pipeline': fraudFlow, 'customer-churn-prediction': churnFlow, 'demand-forecasting': demandFlow, 'review-sentiment-insights': sentimentFlow, 'nba-match-predictor': nbaFlow, 'video-auto-editor': vidcutFlow, 'text-to-print': textPrintFlow, 'auth-system': authFlow, 'csslp-notes': csslpFlow };
+export const demos = { 'agent-firewall': firewallDemo, threatlens: threatlensDemo, 'access-review': accessReviewDemo, 'mcp-security-scanner': scannerDemo, 'islamabad-open-world': islamabadDemo, 'two-pots': twoPotsDemo, 'vuln-triage': vulnTriageDemo, 'aws-misconfig-auditor': awsAuditorDemo, 'incident-room': incidentDemo, 'erpnext-invoice-mcp': invoiceDemo, 'prompt-injection-guard': promptGuardDemo, 'phishing-url-detector': phishingDemo, 'network-intrusion-detection': intrusionDemo, 'log-anomaly-detection': logAnomalyDemo, 'dns-server-python': dnsServerDemo, 'home-security-lab': homeLabDemo, 'secure-fastapi-template': secureApiDemo, 'fraud-detection-pipeline': fraudDemo, 'customer-churn-prediction': churnDemo, 'demand-forecasting': demandDemo, 'review-sentiment-insights': sentimentDemo, 'nba-match-predictor': nbaDemo, 'video-auto-editor': vidcutDemo, 'text-to-print': textPrintDemo, 'auth-system': authDemo, 'csslp-notes': csslpDemo };
+export const flows = { 'agent-firewall': firewallFlow, threatlens: threatlensFlow, 'access-review': accessReviewFlow, 'mcp-security-scanner': scannerFlow, 'islamabad-open-world': islamabadFlow, 'two-pots': twoPotsFlow, 'vuln-triage': vulnTriageFlow, 'aws-misconfig-auditor': awsAuditorFlow, 'incident-room': incidentFlow, 'erpnext-invoice-mcp': invoiceFlow, 'prompt-injection-guard': promptGuardFlow, 'phishing-url-detector': phishingFlow, 'network-intrusion-detection': intrusionFlow, 'log-anomaly-detection': logAnomalyFlow, 'dns-server-python': dnsServerFlow, 'home-security-lab': homeLabFlow, 'secure-fastapi-template': secureApiFlow, 'fraud-detection-pipeline': fraudFlow, 'customer-churn-prediction': churnFlow, 'demand-forecasting': demandFlow, 'review-sentiment-insights': sentimentFlow, 'nba-match-predictor': nbaFlow, 'video-auto-editor': vidcutFlow, 'text-to-print': textPrintFlow, 'auth-system': authFlow, 'csslp-notes': csslpFlow };
 
 const wide = {
   'agent-firewall': () => `
@@ -812,6 +841,12 @@ const wide = {
 };
 
 const small = {
+  'incident-room': () => `
+    ${text(36, 56, 'What happened during the test', 'soft')}
+    ${text(36, 128, '285', 'figure')}${text(200, 126, 'connections cut', 'soft')}
+    ${text(36, 208, '1', 'figure')}${text(200, 206, 'server killed', 'soft')}
+    ${line(36, 238, 604, 238, 'wire')}
+    ${text(36, 306, '0', 'figure good')}${text(200, 304, 'updates missed by 100 people', 'good bold')}`,
   'vuln-triage': () => `
     ${text(36, 56, 'Where the 139 most dangerous findings land', 'soft')}
     ${text(36, 112, 'Sorted by severity', 'bold')}${box(36, 126, 568, 34, 'tint-bad', 8)}${text(592, 152, 'spread down to row 570', 'end bad')}
