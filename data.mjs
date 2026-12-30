@@ -100,6 +100,12 @@ export const projects = [
     alt: 'Critical finding: root user has no MFA. 14 findings in all, 1 critical, 9 high and 4 medium',
   },
   {
+    repo: 'erpnext-invoice-mcp', name: 'ERPNext Invoices', areas: ['ai'],
+    text: 'Claude reads a supplier invoice, plain code checks it, and a person approves it before ERPNext gets a draft. Tested on a real ERPNext.',
+    tech: ['Python', 'MCP', 'ERPNext', 'Docker'],
+    alt: 'Ten test invoices: five good ones saved as drafts after approval, five bad ones blocked',
+  },
+  {
     repo: 'prompt-injection-guard', name: 'Prompt Injection Guard', areas: ['ai', 'ml'],
     text: 'Flags attempts to hijack a chatbot before they reach it. Catches 97.4% of attacks and flags 0.8% of normal prompts on a random test split of 2,932.',
     tech: ['Python', 'scikit-learn', 'FastAPI'], alt: 'A prompt goes through the guard, which allows it, asks for a review or blocks it',

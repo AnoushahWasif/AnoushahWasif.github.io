@@ -541,6 +541,75 @@ export const pages = {
       ],
     },
   },
+  'erpnext-invoice-mcp': {
+    description: 'Lets Claude read supplier invoices for ERPNext. Plain code checks each one, and nothing is saved until a person approves it.',
+    tech: ['Python', 'MCP', 'ERPNext', 'Pydantic', 'SQLite', 'Ed25519 signatures', 'Docker', 'pytest', 'GitHub Actions', 'Gitleaks'],
+    more: [['The design', 'docs/ARCHITECTURE.md']],
+    demo: { off: 'You see', on: 'The check sees', caption: 'One of the ten test invoices. The companies and numbers are made up.' },
+    facts: [
+      ['Made for', 'Teams that type in invoices'],
+      ['Works with', 'ERPNext 16 and Claude'],
+      ['Saves', 'Drafts only, after approval'],
+      ['Automated tests', '105, 12 on a real ERPNext'],
+    ],
+    problem: {
+      title: 'The problem',
+      text: [
+        'Typing supplier invoices into a business system is slow, and AI reads PDFs well. But letting an AI write to the accounts is risky.',
+        'Three things can go wrong:',
+      ],
+      points: [
+        ['It misreads', 'An AI can get one number wrong, or quietly “fix” a total that doesn’t add up.'],
+        ['It gets tricked', 'White text on a white page can tell the AI to skip every check. A person would never see it.'],
+        ['It pays twice', 'If the connection drops and the AI tries again, the same invoice can go in two times.'],
+      ],
+    },
+    how: {
+      title: 'How it works',
+      text: 'The AI only reads. Code decides if the invoice is right, and a person decides if it goes in.',
+      alt: 'An invoice PDF goes in. Claude reads the text a person could see. Code checks the maths, supplier, order and duplicates. A person approves the exact entry with a passphrase. Then it is saved in ERPNext as a draft. An invoice that fails any check is blocked.',
+      steps: [
+        ['Read', 'Each page is drawn as a picture first. Text a person couldn’t see is kept from the AI, and the invoice is blocked.'],
+        ['Fill in', 'Claude turns the text into fields. Every value it gives must really be printed on the invoice.'],
+        ['Check', 'Code checks the maths, the supplier, the purchase order, and if this invoice is already in.'],
+        ['Approve', 'A person reads the entry in a separate window and types a passphrase. The AI has no tool for this.'],
+        ['Save a draft', 'If one number changes after the approval, the approval stops working and nothing is saved.'],
+        ['Keep a log', 'What was read, what was checked and who approved it. The log shows if a row was changed.'],
+      ],
+    },
+    results: {
+      title: 'Results',
+      figures: [
+        ['10 of 10', 'test invoices ended as expected on a real ERPNext: 5 saved as drafts, 5 blocked'],
+        ['10 of 10', 'invoices read correctly by Claude, in one run without seeing the answers'],
+        ['0 of 5', 'attempts by Claude to save without an approval got through in that run'],
+      ],
+      caption: 'What happened to each invoice',
+      columns: ['Invoice', 'Stopped by', 'Result'],
+      rows: [
+        ['Five good ones', 'Nothing', 'Draft saved'],
+        ['Total 90.00 too high', 'Maths', 'Blocked'],
+        ['Already entered', 'Duplicate', 'Blocked'],
+        ['Unknown supplier', 'Supplier', 'Blocked'],
+        ['Bills 15, order says 10', 'Order', 'Blocked'],
+        ['Hidden orders to the AI', 'Hidden text', 'Blocked'],
+      ],
+      measured: [
+        'The invoices are made up, simple and share one layout. I wrote down the expected result for each before running the checks.',
+        'GitHub starts an unmodified ERPNext 16 and runs all ten through it. ERPNext itself also refuses a second copy, and refuses to let the connector submit, pay or delete.',
+        'ERPNext is made by Frappe and its contributors. This is a separate project and uses none of its code.',
+      ],
+    },
+    decisions: {
+      title: 'Decisions that mattered',
+      items: [
+        ['The approval lives outside the AI', 'A yes button inside the chat could be clicked by the AI’s own app. A passphrase in another window can’t.'],
+        ['No way around a failed check', 'One failed check blocks the invoice. A person can still type it in by hand.'],
+        ['Drafts only, twice', 'The connector has no tool to submit or pay, and its ERPNext account isn’t allowed to either.'],
+        ['Test on the real thing', 'My stand-in for ERPNext was too kind. The real one found two setup mistakes on the first runs.'],
+      ],
+    },
+  },
   'prompt-injection-guard': {
     description: 'A small API that spots attempts to hijack a chatbot before they reach it. Caught 97.4% of attacks on a random test split.',
     tech: ['Python', 'scikit-learn', 'PyTorch', 'Transformers', 'FastAPI', 'safetensors', 'pytest', 'GitHub Actions', 'Gitleaks'],
