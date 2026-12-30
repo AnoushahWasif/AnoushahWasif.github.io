@@ -177,7 +177,7 @@ export const pages = {
       title: 'Results',
       figures: [
         ['317', 'access grants for 120 made-up people, loaded and ready to review in about a minute'],
-        ['827', 'server tests pass on a real PostgreSQL database, plus 230 for the web app'],
+        ['837', 'server tests pass on a real PostgreSQL database, plus 240 for the web app'],
         ['0', 'serious accessibility problems found by axe on the 12 pages it checks'],
       ],
       caption: 'The demo company',
@@ -192,8 +192,8 @@ export const pages = {
       measured: [
         'The company is made up and loaded through the app’s own API, the way an admin would do it. “Matched” means the account was linked to a person by email.',
         'The four accounts without a person are bots and a partner’s integration. They’re in the data on purpose, because real companies have them too.',
-        'Test numbers are from the automatic run on 30 December 2026. One test tries every address of the API as seven kinds of user and checks who gets in.',
-        'People can also sign in with their company account through OpenID Connect. It’s an option an admin turns on, and it was tested against a stand-in sign-in provider.',
+        'Test numbers are from the automatic run on 31 December 2026. One test tries every address of the API as seven kinds of user and checks who gets in.',
+        'People can also join and sign in with their company account through OpenID Connect, without a password. Admins always need one. It’s an option an admin turns on, and it was tested against a stand-in sign-in provider.',
       ],
     },
     decisions: {
@@ -1690,7 +1690,7 @@ export const pages = {
   },
   'csslp-notes': {
     description: 'My notes for the CSSLP secure-software exam: 615 terms across all eight domains, explained in plain words.',
-    tech: ['Markdown', 'Python', 'Git'],
+    tech: ['Markdown', 'Python', 'Haystack', 'pytest', 'Git'],
     more: [['Glossary', 'glossary.md']],
     demo: { off: 'The term', on: 'In plain words', caption: 'A real entry from domain 1, with its exam tip shortened.' },
     facts: [
@@ -1721,7 +1721,7 @@ export const pages = {
         ['Write the lesson', 'A longer explanation for each term, with the date I wrote it.'],
         ['Test myself', 'Each quick check is a question I wrote, with its answer.'],
         ['Rate it', '“Got it” or “shaky”. Shaky terms go on the review list.'],
-        ['Build the pages', 'A small Python script makes the domain pages, the glossary and the review list.'],
+        ['Build and search', 'A Python script makes the pages. A search command then finds a term in about 2 seconds, offline.'],
       ],
     },
     results: {
