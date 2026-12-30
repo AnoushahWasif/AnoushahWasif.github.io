@@ -214,7 +214,7 @@ export const pages = {
       ['Made for', 'Anyone who gives an AI agent tools'],
       ['Scans', 'Tool lists, settings and source folders'],
       ['Runs in', 'Terminal, GitHub or your browser'],
-      ['Automated tests', 'More than 850'],
+      ['Automated tests', 'More than 950'],
     ],
     problem: {
       title: 'The problem',
@@ -233,7 +233,7 @@ export const pages = {
       text: 'Give it a server, a saved tool list, a settings file or a folder of source code. It reads everything the AI would read, checks it, and tells you what to do.',
       alt: 'A server or its files go in. The scanner reads all the text, checks it with rules, compares it with mcp.lock to see if a tool changed, and gives a verdict. Optional AI checks can add a warning but never remove one. The report shows in the terminal or on GitHub. No tool is ever run.',
       steps: [
-        ['Read it all', 'Names, descriptions and every bit of text in a tool’s inputs. If a tool is spread over several files, it follows the links between them.'],
+        ['Read it all', 'Names, descriptions and every bit of text in a tool’s inputs. If a tool is spread over several files, it follows the links between them. If the code swaps the text later, it reads both.'],
         ['Rules', 'They look for hidden orders, requests for secrets, and tools that give orders about another server’s tools.'],
         ['mcp.lock', 'A fingerprint of every tool, saved once. If a tool changes later, the check fails.'],
         ['AI checks', 'A trained model and an AI judge can look too. Both are off until you turn them on.'],
