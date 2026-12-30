@@ -572,7 +572,7 @@ export const pages = {
         ['Clean it', 'Hidden characters are decoded, look-alike letters are swapped back and spaced words are joined.'],
         ['Score it', 'A small model looks at words and letter groups. It learned from attacks and normal questions.'],
         ['Decide', 'The limit is set so that about 1 in 100 normal messages in the validation data would be blocked.'],
-        ['Answer', 'Allow, review or block. The score stays private, because attackers could use it to practise.'],
+        ['Answer', 'Allow, review or block. The score stays private, because attackers could use it to practise. Only the demo page shows it.'],
         ['Block when unsure', 'A timeout or an error counts as “block”, unless the app’s owner chooses otherwise.'],
         ['Attack it again', '30 hand-written tests run in the automatic checks, against a model trained again from the same data.'],
       ],

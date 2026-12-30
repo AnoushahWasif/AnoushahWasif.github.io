@@ -103,6 +103,7 @@ export const projects = [
     repo: 'prompt-injection-guard', name: 'Prompt Injection Guard', areas: ['ai', 'ml'],
     text: 'Flags attempts to hijack a chatbot before they reach it. Catches 97.4% of attacks and flags 0.8% of normal prompts on a random test split of 2,932.',
     tech: ['Python', 'scikit-learn', 'FastAPI'], alt: 'A prompt goes through the guard, which allows it, asks for a review or blocks it',
+    demo: 'https://anoushahwasif.github.io/prompt-injection-guard/', demoLabel: 'Try to beat it',
   },
   {
     repo: 'phishing-url-detector', name: 'Phishing URL Detector', areas: ['ai', 'ml', 'security'],
