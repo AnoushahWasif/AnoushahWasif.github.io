@@ -1690,7 +1690,7 @@ export const pages = {
   },
   'csslp-notes': {
     description: 'My notes for the CSSLP secure-software exam: 615 terms across all eight domains, explained in plain words.',
-    tech: ['Markdown', 'Python', 'Git'],
+    tech: ['Markdown', 'Python', 'Haystack', 'pytest', 'Git'],
     more: [['Glossary', 'glossary.md']],
     demo: { off: 'The term', on: 'In plain words', caption: 'A real entry from domain 1, with its exam tip shortened.' },
     facts: [
@@ -1721,7 +1721,7 @@ export const pages = {
         ['Write the lesson', 'A longer explanation for each term, with the date I wrote it.'],
         ['Test myself', 'Each quick check is a question I wrote, with its answer.'],
         ['Rate it', '“Got it” or “shaky”. Shaky terms go on the review list.'],
-        ['Build the pages', 'A small Python script makes the domain pages, the glossary and the review list.'],
+        ['Build and search', 'A Python script makes the pages. A search command then finds a term in about 2 seconds, offline.'],
       ],
     },
     results: {
