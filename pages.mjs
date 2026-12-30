@@ -146,7 +146,7 @@ export const pages = {
       ['Made for', 'Companies of 20 to 200 people'],
       ['Helps with', 'SOC 2 and ISO 27001 reviews'],
       ['Reads from', 'GitHub and CSV exports'],
-      ['Automated tests', 'More than 900'],
+      ['Automated tests', 'More than 1,000'],
     ],
     problem: {
       title: 'The problem',
@@ -177,7 +177,7 @@ export const pages = {
       title: 'Results',
       figures: [
         ['317', 'access grants for 120 made-up people, loaded and ready to review in about a minute'],
-        ['797', 'server tests pass on a real PostgreSQL database, plus 215 for the web app'],
+        ['827', 'server tests pass on a real PostgreSQL database, plus 230 for the web app'],
         ['0', 'serious accessibility problems found by axe on the 12 pages it checks'],
       ],
       caption: 'The demo company',
@@ -192,7 +192,8 @@ export const pages = {
       measured: [
         'The company is made up and loaded through the app’s own API, the way an admin would do it. “Matched” means the account was linked to a person by email.',
         'The four accounts without a person are bots and a partner’s integration. They’re in the data on purpose, because real companies have them too.',
-        'Test numbers are from the automatic run on 29 December 2026. One test tries every address of the API as seven kinds of user and checks who gets in.',
+        'Test numbers are from the automatic run on 30 December 2026. One test tries every address of the API as seven kinds of user and checks who gets in.',
+        'People can also sign in with their company account through OpenID Connect. It’s an option an admin turns on, and it was tested against a stand-in sign-in provider.',
       ],
     },
     decisions: {
