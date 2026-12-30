@@ -483,7 +483,7 @@ export const pages = {
       ['Checks', 'Users, storage, network, logs'],
       ['Based on', 'CIS AWS Foundations 5.0 and more'],
       ['Access', 'Read only, then offline'],
-      ['Automated tests', 'More than 650'],
+      ['Automated tests', 'More than 750'],
     ],
     problem: {
       title: 'The problem',
@@ -504,7 +504,7 @@ export const pages = {
       steps: [
         ['Export', 'It shows the account number and asks first. Then it only reads, and saves the settings as files.'],
         ['Check', '17 rules look at users, storage, network and logging. Each finding shows the setting that caused it.'],
-        ['Permissions', 'A small engine works out what each user can do, and follows roles that lead to other roles, up to admin.'],
+        ['Permissions', 'A small engine works out what each user can do, and follows roles that lead to other roles or to an AWS service, up to admin.'],
         ['Explain', 'A model on the same computer explains one finding at a time. Nothing goes to a cloud AI.'],
         ['Check the AI', 'Every name in its answer must be in the evidence. An answer that says “it’s safe” is refused.'],
         ['Report', 'For people, for scripts and for GitHub. A second scan shows what’s new and what’s fixed.'],
