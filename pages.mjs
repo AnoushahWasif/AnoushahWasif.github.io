@@ -283,7 +283,7 @@ export const pages = {
       ['Data', 'Fake servers, 3 days in 2019'],
       ['Plays on', 'A phone or laptop, in the browser'],
       ['Commands explained', '2,274 of 2,276'],
-      ['Automated tests', '166'],
+      ['Automated tests', '193'],
     ],
     problem: {
       title: 'The idea',
@@ -340,7 +340,7 @@ export const pages = {
         ['Nothing is invented', 'Every ghost, command and number comes from the recording. The house is made up, and the project says so.'],
         ['No countries', 'An address is usually someone’s hacked computer. A flag on it would blame the wrong people.'],
         ['Attackers’ text stays text', 'They typed it, so it could be a trap. It’s never treated as part of the page, and a test tries to break that.'],
-        ['Built in code', 'The house, the lane, the shops and their Urdu signs have no 3D models behind them. Only the brick, plaster, wood and grass are photographs.'],
+        ['Built in code', 'The house, the lane, the shops and their Urdu signs have no 3D models behind them. Only the brick, plaster, wood and grass are photographs. The animals and vehicles on the road are scans and models other people share, and each one is credited.'],
       ],
     },
   },
