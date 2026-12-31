@@ -73,6 +73,14 @@ export const projects = [
     alt: 'A tool description that tells the AI to read a private key. In a blind test the scanner caught 145 of 178 such attacks', demo: 'https://anoushahwasif.github.io/mcp-security-scanner/', demoLabel: 'Try it',
   },
   {
+    repo: 'haunted-haveli', name: 'Haunted Haveli', areas: ['security', 'web'], featured: true,
+    line: 'Real hackers broke in, and now they haunt a Lahore haveli',
+    text: 'Three days of recorded attacks, replayed as ghosts in a 3D house. Click a ghost to read what it typed, or switch on a defence and see who it would have kept out.',
+    result: { figure: '444 of 446', label: 'break-ins on Halloween 2019 that logging in with keys only would have stopped' },
+    tech: ['TypeScript', 'three.js', 'Python', 'MITRE ATT&CK'],
+    image: 'haveli-open.webp', alt: 'A brick haveli at night with ghosts at the gate and in the courtyard, a pile of purple boxes and a garden full of holes', demo: 'https://anoushahwasif.github.io/haunted-haveli/', demoLabel: 'Open the haveli',
+  },
+  {
     repo: 'islamabad-open-world', name: 'Islamabad Open World', areas: ['web', 'other'], featured: true,
     line: 'A driving game in my city, built from real map data',
     text: 'Drive from Blue Area to the Margalla Hills by day, night or rain, find postcards of eight landmarks and race three time trials. Runs in the browser, on a phone too.',
@@ -89,8 +97,10 @@ export const projects = [
     image: 'two-pots.webp', alt: 'Home screen with two drawn pots and made-up demo balances', demo: 'https://anoushahwasif.github.io/two-pots/?demo', demoLabel: 'Try the demo',
   },
   {
-    repo: 'incident-room', name: 'Incident Room', areas: ['web', 'security'],
-    text: 'A team handles a security incident together and sees every change live. In a test with 100 simulated people, nobody missed one, even when a server was killed.',
+    repo: 'incident-room', name: 'Incident Room', areas: ['web', 'security'], featured: true,
+    line: 'A live room for handling a security incident',
+    text: 'A team handles a security incident together and sees every change live. If someone’s connection drops, they get what they missed, in order.',
+    result: { figure: '0', label: 'updates missed by 100 simulated people, with 285 connections cut and a server killed' },
     tech: ['C#', 'SignalR', 'React', 'PostgreSQL'],
     alt: '285 connections cut and one server killed, with 0 updates missed',
   },
