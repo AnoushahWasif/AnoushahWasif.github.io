@@ -214,6 +214,12 @@ const islamabadDemo = () =>
     .map(([when, name, look]) => `<img src="../img/islamabad-${name}.webp" width="1040" height="650" class="scene-${when}" alt="The game on a Blue Area street ${look}" />`)
     .join('');
 
+// One minute of Halloween 2019, taken from the same spot with and without the defence.
+const haveliDemo = () =>
+  [['off', 'open', 'with no defence: ghosts in the courtyard, a pile of boxes and a garden full of holes'], ['on', 'guarded', 'with keys only: the gate is barred, a watchman stands beside it, the ghosts wait outside and the house is clean']]
+    .map(([when, name, look]) => `<img src="../img/haveli-${name}.webp" width="1040" height="650" class="scene-${when}" alt="The haveli ${look}" />`)
+    .join('');
+
 function islamabadFlow(alt) {
   const play = [['Check it', 'On every load'], ['Run the game', '60 steps a second'], ['Draw it', 'Only what’s near']];
 
@@ -804,8 +810,18 @@ const csslpFlow = pipeline({
   footLines: ['A script builds', 'the pages'],
 });
 
-export const demos = { 'agent-firewall': firewallDemo, threatlens: threatlensDemo, 'access-review': accessReviewDemo, 'mcp-security-scanner': scannerDemo, 'islamabad-open-world': islamabadDemo, 'two-pots': twoPotsDemo, 'vuln-triage': vulnTriageDemo, 'aws-misconfig-auditor': awsAuditorDemo, 'incident-room': incidentDemo, 'erpnext-invoice-mcp': invoiceDemo, 'prompt-injection-guard': promptGuardDemo, 'phishing-url-detector': phishingDemo, 'network-intrusion-detection': intrusionDemo, 'log-anomaly-detection': logAnomalyDemo, 'dns-server-python': dnsServerDemo, 'home-security-lab': homeLabDemo, 'secure-fastapi-template': secureApiDemo, 'fraud-detection-pipeline': fraudDemo, 'customer-churn-prediction': churnDemo, 'demand-forecasting': demandDemo, 'review-sentiment-insights': sentimentDemo, 'nba-match-predictor': nbaDemo, 'video-auto-editor': vidcutDemo, 'text-to-print': textPrintDemo, 'auth-system': authDemo, 'csslp-notes': csslpDemo };
-export const flows = { 'agent-firewall': firewallFlow, threatlens: threatlensFlow, 'access-review': accessReviewFlow, 'mcp-security-scanner': scannerFlow, 'islamabad-open-world': islamabadFlow, 'two-pots': twoPotsFlow, 'vuln-triage': vulnTriageFlow, 'aws-misconfig-auditor': awsAuditorFlow, 'incident-room': incidentFlow, 'erpnext-invoice-mcp': invoiceFlow, 'prompt-injection-guard': promptGuardFlow, 'phishing-url-detector': phishingFlow, 'network-intrusion-detection': intrusionFlow, 'log-anomaly-detection': logAnomalyFlow, 'dns-server-python': dnsServerFlow, 'home-security-lab': homeLabFlow, 'secure-fastapi-template': secureApiFlow, 'fraud-detection-pipeline': fraudFlow, 'customer-churn-prediction': churnFlow, 'demand-forecasting': demandFlow, 'review-sentiment-insights': sentimentFlow, 'nba-match-predictor': nbaFlow, 'video-auto-editor': vidcutFlow, 'text-to-print': textPrintFlow, 'auth-system': authFlow, 'csslp-notes': csslpFlow };
+const haveliFlow = pipeline({
+  title: 'Haunted Haveli',
+  from: ['Raw logs', 'recorded'],
+  steps: [['Rebuild', 'Each visit'], ['Sort', 'Into ghosts'], ['Defend', 'Replay each rule'], ['Draw it', 'Any minute']],
+  to: ['The house', 'or a list'],
+  side: { at: 2, name: 'Privacy check', note: 'A secret left? Stop.', short: ['Privacy', 'Secret? Stop.'] },
+  foot: 'Every ghost and number comes from the recording',
+  footLines: ['All of it from', 'the recording'],
+});
+
+export const demos = { 'agent-firewall': firewallDemo, threatlens: threatlensDemo, 'access-review': accessReviewDemo, 'mcp-security-scanner': scannerDemo, 'haunted-haveli': haveliDemo, 'islamabad-open-world': islamabadDemo, 'two-pots': twoPotsDemo, 'vuln-triage': vulnTriageDemo, 'aws-misconfig-auditor': awsAuditorDemo, 'incident-room': incidentDemo, 'erpnext-invoice-mcp': invoiceDemo, 'prompt-injection-guard': promptGuardDemo, 'phishing-url-detector': phishingDemo, 'network-intrusion-detection': intrusionDemo, 'log-anomaly-detection': logAnomalyDemo, 'dns-server-python': dnsServerDemo, 'home-security-lab': homeLabDemo, 'secure-fastapi-template': secureApiDemo, 'fraud-detection-pipeline': fraudDemo, 'customer-churn-prediction': churnDemo, 'demand-forecasting': demandDemo, 'review-sentiment-insights': sentimentDemo, 'nba-match-predictor': nbaDemo, 'video-auto-editor': vidcutDemo, 'text-to-print': textPrintDemo, 'auth-system': authDemo, 'csslp-notes': csslpDemo };
+export const flows = { 'agent-firewall': firewallFlow, threatlens: threatlensFlow, 'access-review': accessReviewFlow, 'mcp-security-scanner': scannerFlow, 'haunted-haveli': haveliFlow, 'islamabad-open-world': islamabadFlow, 'two-pots': twoPotsFlow, 'vuln-triage': vulnTriageFlow, 'aws-misconfig-auditor': awsAuditorFlow, 'incident-room': incidentFlow, 'erpnext-invoice-mcp': invoiceFlow, 'prompt-injection-guard': promptGuardFlow, 'phishing-url-detector': phishingFlow, 'network-intrusion-detection': intrusionFlow, 'log-anomaly-detection': logAnomalyFlow, 'dns-server-python': dnsServerFlow, 'home-security-lab': homeLabFlow, 'secure-fastapi-template': secureApiFlow, 'fraud-detection-pipeline': fraudFlow, 'customer-churn-prediction': churnFlow, 'demand-forecasting': demandFlow, 'review-sentiment-insights': sentimentFlow, 'nba-match-predictor': nbaFlow, 'video-auto-editor': vidcutFlow, 'text-to-print': textPrintFlow, 'auth-system': authFlow, 'csslp-notes': csslpFlow };
 
 const wide = {
   'agent-firewall': () => `

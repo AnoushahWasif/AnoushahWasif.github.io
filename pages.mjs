@@ -274,6 +274,75 @@ export const pages = {
       ],
     },
   },
+  'haunted-haveli': {
+    description: 'Three days of real recorded break-ins, replayed as ghosts in a 3D Lahore haveli. Switch on a defence and see which ones it would have stopped.',
+    tech: ['TypeScript', 'three.js', 'Vite', 'Python', 'MITRE ATT&CK', 'Vitest', 'Playwright', 'axe', 'GitHub Actions', 'Semgrep', 'Gitleaks'],
+    more: [['The design', 'docs/ARCHITECTURE.md']],
+    demo: { off: 'No defence', on: 'Keys only', caption: 'The same minute on Halloween 2019, 14:26, with the same visitors.' },
+    facts: [
+      ['Data', 'Fake servers, 3 days in 2019'],
+      ['Plays on', 'A phone or laptop, in the browser'],
+      ['Commands explained', '2,274 of 2,276'],
+      ['Automated tests', '139'],
+    ],
+    problem: {
+      title: 'The idea',
+      text: [
+        'Attack logs are thousands of lines that mean nothing to most people. I wanted anyone to see what a break-in looks like, and what would have stopped it.',
+        'So each kind of attacker became a ghost with a habit:',
+      ],
+      points: [
+        ['The Knocker', 'Tries password after password and never gets in. It stands at the gate and knocks.'],
+        ['The Locksmith', 'Gets in and changes the login, so it can come back. It swaps the lock.'],
+        ['The Digger', 'Sets up a program that makes crypto coins for someone else. It digs up the garden.'],
+      ],
+    },
+    how: {
+      title: 'How it works',
+      text: 'A Python script turns the raw recordings into one small file per night. The website reads that file and works out what the house looks like at any minute.',
+      alt: 'Recordings from fake servers go in. A script rebuilds each visit, sorts visitors into ghosts and replays the defences, and a privacy check stops the build if a secret is left in. The night is then drawn as a 3D house, and as a plain list for anyone who can’t use 3D.',
+      steps: [
+        ['Rebuild the visits', 'My honeypot project puts the raw log lines back together into visits, and tags the techniques.'],
+        ['Sort the ghosts', 'What a visitor did decides which ghost it is. The commands are explained by rules I wrote, not by AI.'],
+        ['Replay the defences', 'Each defence runs over the real password tries, in the order they came. That shows who would still have got in.'],
+        ['Remove the secrets', 'Addresses, keys and passwords the attackers set are replaced with labels. If one is left, no file is written.'],
+        ['Draw the night', 'The house depends only on the clock. You can drag it back and forth, and the numbers always agree.'],
+        ['Work for everyone', 'The guest book shows the same night as a list. It works by keyboard, and opens when a device can’t draw 3D.'],
+      ],
+    },
+    results: {
+      title: 'What would have stopped them',
+      figures: [
+        ['22%', 'kept out by blocking an address after 3 wrong passwords, which is common advice'],
+        ['55%', 'kept out by not letting anyone log in as root'],
+        ['99.6%', 'kept out by turning passwords off and using keys only'],
+      ],
+      caption: 'Halloween 2019, when 446 computers got in',
+      columns: ['Defence', 'Kept out', 'Files left behind'],
+      rows: [
+        ['None', '0', '1,313'],
+        ['Block after 3 wrong tries', '99', '204'],
+        ['No root login', '247', '7'],
+        ['Both of these', '331', '6'],
+        ['Keys only', '444', '1'],
+      ],
+      measured: [
+        'The recordings are public, from the CyberLab honeynet: fake servers that let attackers in on purpose, so more get in than at a normal server. The defences were replayed over what was recorded. Nobody can know what a blocked attacker would have tried next.',
+        'That day 1,085 computers made 73,079 password tries. The biggest group was 141 computers typing exactly the same commands.',
+        'The 2 that keys didn’t stop were already inside when the day began. The browser tests run on the live site again after every update.',
+      ],
+      link: ['All three nights and how to run it', 'the-three-nights'],
+    },
+    decisions: {
+      title: 'Decisions that mattered',
+      items: [
+        ['Nothing is invented', 'Every ghost, command and number comes from the recording. The house is made up, and the project says so.'],
+        ['No countries', 'An address is usually someone’s hacked computer. A flag on it would blame the wrong people.'],
+        ['Attackers’ text stays text', 'They typed it, so it could be a trap. It’s never treated as part of the page, and a test tries to break that.'],
+        ['No image files', 'The house, the lane, the shops and their Urdu signs are all built and painted in code.'],
+      ],
+    },
+  },
   'islamabad-open-world': {
     description: 'A driving game set in central Islamabad, built from real map data. It runs in the browser on a phone or laptop, with no install.',
     tech: ['TypeScript', 'three.js', 'Vite', 'OpenStreetMap', 'Copernicus heights', 'Vitest', 'Playwright', 'GitHub Actions', 'Semgrep', 'Gitleaks'],
