@@ -626,7 +626,7 @@ export const pages = {
     problem: {
       title: 'The question',
       text: [
-        'Many teams reach for an AI model first. It costs time, memory and money, so it should earn its place.',
+        'Many teams reach for an AI model first. It is slower than simple code, so it should earn its place.',
         'I picked one real security job: read the description of a new security hole and name the type of weakness. Then I let simple and clever tools do it side by side. To be fair, the test had to avoid three traps:',
       ],
       points: [
