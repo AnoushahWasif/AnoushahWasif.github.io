@@ -421,7 +421,7 @@ export const pages = {
       ['Made for', 'Me and my family'],
       ['Runs on', 'Phone, laptop and Android app'],
       ['Data lives in', 'A Google Sheet I own'],
-      ['Web tests', '192'],
+      ['Web tests', '219'],
     ],
     problem: {
       title: 'The problem',
@@ -445,22 +445,23 @@ export const pages = {
         ['Save it', 'The change shows at once and waits on the device if there’s no internet.'],
         ['Sync', 'Changes go to the sheet when the phone is online. If one is sent twice, it only counts once.'],
         ['Match with bank', 'I type the real balance, and the app shows if a payment is missing.'],
-        ['Look back', 'See what came in and went out between any two dates, for one pot or both.'],
+        ['Look back', 'See where money went between any two dates or over all time, by category, shop or person.'],
       ],
     },
     results: {
       title: 'Results',
       figures: [
-        ['192', 'web tests pass, on 27 December 2026'],
+        ['219', 'web tests pass, on 2 January 2027'],
         ['200', 'recent syncs the sheet remembers, so nothing is added twice after a lost reply'],
         ['0', 'servers to run or pay for'],
       ],
       caption: 'What the tests cover',
       columns: ['Part', 'Tests'],
       rows: [
-        ['Money rules and reading messages', '118'],
+        ['Money rules and reading messages', '124'],
+        ['Screens, from tap to saved entry', '34'],
         ['Sync between devices', '33'],
-        ['Screens, from tap to saved entry', '30'],
+        ['Categories, shops and statements', '28'],
       ],
       measured: [
         'The sync tests run the real sheet script against a stand-in for Google Sheets. They cover two devices, changes made offline, the same change sent twice, and rows someone edited by hand.',
