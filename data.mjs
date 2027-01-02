@@ -105,6 +105,24 @@ export const projects = [
     alt: '285 connections cut and one server killed, with 0 updates missed',
   },
   {
+    repo: 'good-enough', name: 'Good Enough', areas: ['ai', 'ml', 'security'],
+    text: 'Does this job need an AI model? Naming the weakness in 400 new security reports, a simple classifier was right 83.8% of the time and the better of two small AI models 63.5%.',
+    tech: ['Python', 'scikit-learn', 'Ollama', 'FastAPI', 'React'], alt: 'Right answers out of 400: simple classifier 335, name lookup 292, 7B AI model 254, 3B AI model 179',
+    demo: 'https://anoushahwasif.github.io/good-enough/', demoLabel: 'See every answer',
+  },
+  {
+    repo: 'which-day', name: 'Which Day', areas: ['web'],
+    text: 'A time zone converter that shows which day it is there, not only what time. Covers 7,898 cities from 1900 to 2100, clock changes included.',
+    tech: ['TypeScript', 'React', 'Vite', 'Playwright'], alt: 'Monday 18 January, 9:00 AM in Faisalabad is Sunday 17 January, 11:00 PM in New York',
+    demo: 'https://anoushahwasif.github.io/which-day/', demoLabel: 'Try it',
+  },
+  {
+    repo: 'korean-wedding-gift', name: 'Korean Wedding Gift', areas: ['web', 'other'],
+    text: 'Guests at Korean weddings give cash, and the right amount is hard to guess. Answer up to five questions and get a suggestion, with the source behind every step.',
+    tech: ['TypeScript', 'React', 'Vite', 'Playwright'], alt: 'A white envelope with yellow notes, and the suggested amount, 300,000 won',
+    demo: 'https://anoushahwasif.github.io/korean-wedding-gift/', demoLabel: 'Try it',
+  },
+  {
     repo: 'vuln-triage', name: 'Vuln Triage', areas: ['security', 'web'],
     text: 'Ranks the vulnerabilities in a lockfile or SBOM by what to fix first. On four old public projects it put the 139 most dangerous findings at the top.',
     tech: ['Python', 'FastAPI', 'React', 'Ollama'], alt: 'The 139 most dangerous findings fill rows 1 to 139; a severity sort spreads them down to row 570',
