@@ -1,0 +1,156 @@
+<!doctype html>
+<!-- Written by build.mjs from data.mjs and pages.mjs. Change those, not this file. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'" />
+    <title>Korean Wedding Gift, Anoushah Wasif</title>
+    <meta name="description" content="How much cash to give at a Korean wedding, worked out from surveys and bank data, with a source or a reason for every step." />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:title" content="Korean Wedding Gift, Anoushah Wasif" />
+    <meta property="og:description" content="How much cash to give at a Korean wedding, worked out from surveys and bank data, with a source or a reason for every step." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://anoushahwasif.github.io/projects/korean-wedding-gift.html" />
+    <meta property="og:image" content="https://anoushahwasif.github.io/img/share.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://anoushahwasif.github.io/projects/korean-wedding-gift.html" />
+    <link rel="icon" href="../img/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../styles.css" />
+    <script src="../theme.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the project</a>
+    <header class="wrap">
+      <div class="top">
+        <a class="name" href="../#top" id="top">Anoushah Wasif</a>
+        <nav aria-label="Main">
+          <a href="../#projects">Projects</a>
+          <a href="../#work">Work</a>
+          <a href="../#skills">Skills</a>
+          <a href="../#education">Education</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="theme" type="button" hidden></button>
+      </div>
+      <div class="hero">
+        <div>
+          <p class="back"><a href="../#projects">All projects</a></p>
+          <h1>Korean Wedding Gift</h1>
+          <p>Guests at Korean weddings give cash, and the right amount is hard to guess. Answer up to five questions and get a suggestion, with the source behind every step.</p>
+          <p class="actions">
+            <a class="main" href="https://anoushahwasif.github.io/korean-wedding-gift/">Try it</a><a href="https://github.com/AnoushahWasif/korean-wedding-gift">See the code</a>
+            <a href="https://github.com/AnoushahWasif/korean-wedding-gift/blob/main/docs/RESEARCH.md">The research</a>
+<a href="https://github.com/AnoushahWasif/korean-wedding-gift/blob/main/docs/ALGORITHM.md">The calculation</a>
+          </p>
+        </div>
+        <div class="demo">
+          <fieldset>
+            <legend class="hidden">Korean Wedding Gift</legend>
+            <label><input type="radio" name="demo" value="off" /> The questions</label>
+            <label><input type="radio" name="demo" value="on" checked /> The answer</label>
+          </fieldset>
+          <svg viewBox="0 0 640 380" class="visual" role="img" aria-label="A close friend marries at a Seoul hotel and you bring your partner. The page adds up the steps and suggests 300,000 won.">
+    <g class="scene-off">
+    <rect x="28" y="28" width="584" height="262" rx="12" class="panel"/>
+    <text x="52" y="78" class="soft">Who is getting married?</text><text x="588" y="78" class="end bold">A friend</text><text x="52" y="132" class="soft">How close are you?</text><text x="588" y="132" class="end bold">Close</text><text x="52" y="186" class="soft">Who comes with you?</text><text x="588" y="186" class="end bold">My partner</text><text x="52" y="240" class="soft">Where is it?</text><text x="588" y="240" class="end bold">A hotel in Seoul</text>
+    <text x="28" y="340" class="bold">How much goes in the envelope?</text></g><g class="scene-on">
+    <rect x="28" y="28" width="584" height="262" rx="12" class="panel"/>
+    <text x="52" y="74" class="soft">Close friend</text><text x="588" y="74" class="end bold">₩160,000</text><text x="52" y="118" class="soft">Hotel meal</text><text x="588" y="118" class="end bold">+ ₩21,000</text><text x="52" y="162" class="soft">One more meal</text><text x="588" y="162" class="end bold">+ ₩120,000</text>
+    <path d="M52 186L588 186" class="wire thin"/><text x="52" y="250" class="figure good">₩300,000</text><text x="588" y="246" class="end soft">rounded</text>
+    <text x="28" y="340" class="bold">₩150,000 to ₩500,000 would all be reasonable.</text></g>
+  </svg>
+          <p>The worked example from the project.</p>
+        </div>
+      </div>
+      <dl class="facts">
+        <div><dt>Made for</dt><dd>Wedding guests in Korea</dd></div>
+<div><dt>Questions</dt><dd>Up to five</dd></div>
+<div><dt>Based on</dt><dd>Korean figures, 2023 to 2026</dd></div>
+<div><dt>Automated tests</dt><dd>97</dd></div>
+      </dl>
+    </header>
+
+    <main class="wrap" id="main">
+      <section aria-labelledby="problem">
+        <h2 id="problem">The problem</h2>
+        <div class="prose"><p>At a Korean wedding, guests give cash in a white envelope. Too little can look cold, and too much can be awkward for the couple to return.</p>
+<p>The right amount depends on things people argue about:</p></div>
+        <ul class="points three">
+          <li><h3>How close you are</h3><p>A coworker you only work with and a friend you see every week are not the same.</p></li>
+<li><h3>Where it is</h3><p>A hotel meal costs more, and people disagree about whether a guest should pay for that.</p></li>
+<li><h3>Who comes along</h3><p>Bringing a partner means one more meal.</p></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="how">
+        <h2 id="how">How it works</h2>
+        <div class="prose"><p>The page starts from what people say they give in surveys, then adjusts it for your answers. You see what each answer did to the amount.</p></div>
+        <div class="flow"><svg viewBox="0 0 1144 420" class="visual across" role="img" aria-label="Your answers give a starting amount from surveys. The venue and the people you bring are added, the amount is rounded to one people really give, and the page shows a suggestion with a lower and an upper end. A past gift can change it."><rect x="196" y="28" width="752" height="364" rx="18" class="panel"/><text x="220" y="66" class="bold good">Korean Wedding Gift</text><rect x="24" y="92" width="116" height="84" rx="12" class="panel lit"/><text x="82" y="128" class="mid bold">Answers</text><text x="82" y="156" class="mid soft note">up to five</text><rect x="1004" y="92" width="116" height="84" rx="12" class="panel lit"/><text x="1062" y="128" class="mid bold">Amount</text><text x="1062" y="156" class="mid soft note">and range</text><rect x="220" y="92" width="164" height="84" rx="12" class="gate"/><text x="302" y="128" class="mid bold">Start</text><text x="302" y="156" class="mid soft note">From surveys</text><rect x="400" y="92" width="164" height="84" rx="12" class="gate"/><text x="482" y="128" class="mid bold">Adjust</text><text x="482" y="156" class="mid soft note">Then round it</text><path d="M384 134L400 134" class="wire"/><rect x="580" y="92" width="164" height="84" rx="12" class="gate"/><text x="662" y="128" class="mid bold">Look back</text><text x="662" y="156" class="mid soft note">At their gift</text><path d="M564 134L580 134" class="wire"/><rect x="760" y="92" width="164" height="84" rx="12" class="gate"/><text x="842" y="128" class="mid bold">Last checks</text><text x="842" y="156" class="mid soft note">Law and budget</text><path d="M744 134L760 134" class="wire"/><path d="M140 134L218 134" class="wire"/><path d="M210 127L218 134L210 141" class="wire"/><path d="M924 134L1002 134" class="wire"/><path d="M994 127L1002 134L994 141" class="wire"/><rect x="400" y="226" width="344" height="84" rx="12" class="panel lit"/><text x="572" y="262" class="mid bold">The venue and who you bring</text><text x="572" y="290" class="mid soft note">Each one changes the amount</text><path d="M482 226L482 178" class="wire"/><path d="M489 186L482 178L475 186" class="wire"/><path d="M220 334L924 334" class="wire thin"/><text x="572" y="370" class="mid soft">Every step shows where its number comes from</text></svg><svg viewBox="0 0 400 774" class="visual down" role="img" aria-label="Your answers give a starting amount from surveys. The venue and the people you bring are added, the amount is rounded to one people really give, and the page shows a suggestion with a lower and an upper end. A past gift can change it."><rect x="20" y="20" width="360" height="62" rx="12" class="panel lit"/><text x="200" y="58" class="mid bold">Answers up to five</text><rect x="8" y="124" width="384" height="526" rx="18" class="panel"/><text x="376" y="160" class="end bold good">Korean Wedding Gift</text><rect x="24" y="180" width="172" height="84" rx="12" class="gate"/><text x="110" y="216" class="mid bold">Start</text><text x="110" y="244" class="mid soft note">From surveys</text><rect x="24" y="282" width="172" height="84" rx="12" class="gate"/><text x="110" y="318" class="mid bold">Adjust</text><text x="110" y="346" class="mid soft note">Then round it</text><path d="M110 264L110 282" class="wire"/><rect x="24" y="384" width="172" height="84" rx="12" class="gate"/><text x="110" y="420" class="mid bold">Look back</text><text x="110" y="448" class="mid soft note">At their gift</text><path d="M110 366L110 384" class="wire"/><rect x="24" y="486" width="172" height="84" rx="12" class="gate"/><text x="110" y="522" class="mid bold">Last checks</text><text x="110" y="550" class="mid soft note">Law and budget</text><path d="M110 468L110 486" class="wire"/><path d="M110 82L110 178" class="wire"/><path d="M103 170L110 178L117 170" class="wire"/><path d="M110 570L110 690" class="wire"/><path d="M103 682L110 690L117 682" class="wire"/><rect x="216" y="282" width="160" height="84" rx="12" class="panel lit"/><text x="296" y="318" class="mid bold">Your day</text><text x="296" y="346" class="mid soft note">Venue, guests</text><path d="M216 324L198 324" class="wire"/><path d="M206 331L198 324L206 317" class="wire"/><text x="256" y="606" class="mid soft">Every step shows</text><text x="256" y="632" class="mid soft">its source</text><rect x="20" y="692" width="360" height="62" rx="12" class="panel lit"/><text x="200" y="730" class="mid bold">Amount and range</text></svg></div>
+        <ol class="points three">
+          <li><h3>Start with the relationship</h3><p>Friend, coworker or family, and how close you are.</p></li>
+<li><h3>Adjust for the day</h3><p>Coming or only sending an envelope, a hotel or a hall, alone or with others.</p></li>
+<li><h3>Round it</h3><p>To an amount people really put in an envelope, like ₩100,000 or ₩300,000.</p></li>
+<li><h3>Remember the past</h3><p>If they gave you more at your wedding, the page suggests matching it.</p></li>
+<li><h3>Respect the law</h3><p>Work-related cash gifts to public officials, teachers and journalists are limited to ₩50,000, and the page keeps to it.</p></li>
+<li><h3>Try your own amount</h3><p>Type another number, and it says whether that’s modest, typical or generous.</p></li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="results">
+        <h2 id="results">What came out</h2>
+        <ul class="figures">
+          <li><strong>16</strong> <span>sources behind the calculation, from surveys and bank data to the law on gifts</span></li>
+<li><strong>113,400</strong> <span>combinations of answers checked by one test, so the steps always add up</span></li>
+<li><strong>0</strong> <span>answers sent anywhere. They stay in your browser tab</span></li>
+        </ul>
+        <div class="measured">
+          <table>
+            <caption>A close friend, with a partner, at a Seoul hotel</caption>
+            <thead><tr><th scope="col">Step</th><th scope="col">Change</th><th scope="col">Total</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Close friend</th><td></td><td>₩160,000</td></tr>
+<tr><th scope="row">Hotel meal</th><td>+₩21,000</td><td>₩181,000</td></tr>
+<tr><th scope="row">One more meal</th><td>+₩120,000</td><td>₩301,000</td></tr>
+<tr><th scope="row">Rounded</th><td>−₩1,000</td><td>₩300,000</td></tr>
+            </tbody>
+          </table>
+          <div>
+            <h3>What was measured</h3>
+            <p>For comparison, married people aged 25 to 39 in a 2026 survey said ₩290,000 is right for a friend’s wedding.</p>
+<p>It’s a guide. Where no survey has a figure, such as how much to add for a partner, the page says the step is a judgement.</p>
+            <p><a href="https://github.com/AnoushahWasif/korean-wedding-gift#what-the-research-found">What the research found</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="decisions">
+        <h2 id="decisions">Decisions that mattered</h2>
+        <ul class="points">
+          <li><h3>Label every step</h3><p>Each one is marked as survey, worked out from data, judgement or law, so you know how far to trust it.</p></li>
+<li><h3>A range, not one number</h3><p>Families and workplaces differ, so you also get a lower and an upper end.</p></li>
+<li><h3>Check my own claims</h3><p>A second look at every source found six mistakes in the first version. They’re fixed, and all listed.</p></li>
+<li><h3>Privacy by default</h3><p>There’s no account and no tracking, because this is a private question.</p></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="built">
+        <h2 id="built">Built with</h2>
+        <ul class="tech" aria-label="Built with"><li>TypeScript</li><li>React</li><li>Vite</li><li>Vitest</li><li>Playwright</li><li>axe</li><li>GitHub Actions</li></ul>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <div class="wrap">
+        <h2>Get in touch</h2>
+        <p class="email"><a href="mailto:anoushahwasif@gmail.com">anoushahwasif@gmail.com</a></p>
+        <p class="profiles"><a href="https://github.com/AnoushahWasif">GitHub</a>
+<a href="https://www.linkedin.com/in/anoushah-wasif-42395b1b8">LinkedIn</a>
+<a href="https://www.kaggle.com/anoushah">Kaggle</a>
+        <a href="../Anoushah_Wasif_CV.pdf">CV (PDF)</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

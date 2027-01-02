@@ -1,0 +1,158 @@
+<!doctype html>
+<!-- Written by build.mjs from data.mjs and pages.mjs. Change those, not this file. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'" />
+    <title>Which Day, Anoushah Wasif</title>
+    <meta name="description" content="A time zone converter where the date is the biggest thing on the page, and the colour changes when the day does." />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:title" content="Which Day, Anoushah Wasif" />
+    <meta property="og:description" content="A time zone converter where the date is the biggest thing on the page, and the colour changes when the day does." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://anoushahwasif.github.io/projects/which-day.html" />
+    <meta property="og:image" content="https://anoushahwasif.github.io/img/share.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://anoushahwasif.github.io/projects/which-day.html" />
+    <link rel="icon" href="../img/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../styles.css" />
+    <script src="../theme.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the project</a>
+    <header class="wrap">
+      <div class="top">
+        <a class="name" href="../#top" id="top">Anoushah Wasif</a>
+        <nav aria-label="Main">
+          <a href="../#projects">Projects</a>
+          <a href="../#work">Work</a>
+          <a href="../#skills">Skills</a>
+          <a href="../#education">Education</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="theme" type="button" hidden></button>
+      </div>
+      <div class="hero">
+        <div>
+          <p class="back"><a href="../#projects">All projects</a></p>
+          <h1>Which Day</h1>
+          <p>A time zone converter that shows which day it is there, not only what time. Covers 7,898 cities from 1900 to 2100, clock changes included.</p>
+          <p class="actions">
+            <a class="main" href="https://anoushahwasif.github.io/which-day/">Try it</a><a href="https://github.com/AnoushahWasif/which-day">See the code</a>
+            <a href="https://github.com/AnoushahWasif/which-day/blob/main/docs/TIME_ZONES.md">How the time works</a>
+<a href="https://github.com/AnoushahWasif/which-day/blob/main/docs/RESEARCH.md">Other converters</a>
+          </p>
+        </div>
+        <div class="demo">
+          <fieldset>
+            <legend class="hidden">Which Day</legend>
+            <label><input type="radio" name="demo" value="off" /> Faisalabad</label>
+            <label><input type="radio" name="demo" value="on" checked /> New York</label>
+          </fieldset>
+          <svg viewBox="0 0 640 380" class="visual" role="img" aria-label="When it is 9:00 AM on Monday 18 January 2027 in Faisalabad, it is 11:00 PM on Sunday 17 January in New York.">
+    <g class="scene-off">
+    <rect x="28" y="28" width="584" height="262" rx="18" class="panel"/>
+    <text x="60" y="76" class="bold ">Faisalabad</text><text x="60" y="148" class="figure ">Monday</text><text x="60" y="196" class="bold big ">18 January 2027</text><text x="60" y="250" class="big ">9:00 AM</text>
+    <text x="28" y="340" class="bold">It’s Monday morning here.</text>
+  </g><g class="scene-on">
+    <rect x="28" y="28" width="584" height="262" rx="18" class="accent"/>
+    <text x="60" y="76" class="bold on-colour">New York</text><text x="60" y="148" class="figure on-colour">Sunday</text><text x="60" y="196" class="bold big on-colour">17 January 2027</text><text x="60" y="250" class="big on-colour">11:00 PM</text>
+    <text x="28" y="340" class="bold">← Previous day. It’s still Sunday there.</text>
+  </g>
+  </svg>
+          <p>The same moment in two cities. Switch between them.</p>
+        </div>
+      </div>
+      <dl class="facts">
+        <div><dt>Cities</dt><dd>7,898</dd></div>
+<div><dt>Dates</dt><dd>1900 to 2100</dd></div>
+<div><dt>Compares</dt><dd>Up to 20 places at once</dd></div>
+<div><dt>Automated tests</dt><dd>222</dd></div>
+      </dl>
+    </header>
+
+    <main class="wrap" id="main">
+      <section aria-labelledby="problem">
+        <h2 id="problem">The problem</h2>
+        <div class="prose"><p>Monday morning in Pakistan is still Sunday night in New York. Get that wrong and you call on the wrong day.</p>
+<p>I compared three popular converters. They all show the day, but as a detail:</p></div>
+        <ul class="points three">
+          <li><h3>Small print</h3><p>The time is big and the date is small text. With eight cities you compare eight dates yourself.</p></li>
+<li><h3>Mixed days</h3><p>Cities where it’s Sunday and cities where it’s Monday are in the same list.</p></li>
+<li><h3>Silent clock changes</h3><p>Some times happen twice in a year, and some never happen. One converter I checked didn’t say so.</p></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="how">
+        <h2 id="how">How it works</h2>
+        <div class="prose"><p>You pick a place, a date and a time. The page turns that into one exact moment, then works out the date and time everywhere else.</p></div>
+        <div class="flow"><svg viewBox="0 0 1144 420" class="visual across" role="img" aria-label="A place, date and time go in. The page finds the time zone, turns it into one exact moment, and groups the other cities by the day they are on. If a time happens twice, it asks which one you meant."><rect x="196" y="28" width="752" height="364" rx="18" class="panel"/><text x="220" y="66" class="bold good">Which Day</text><rect x="24" y="92" width="116" height="84" rx="12" class="panel lit"/><text x="82" y="128" class="mid bold">Place</text><text x="82" y="156" class="mid soft note">date, time</text><rect x="1004" y="92" width="116" height="84" rx="12" class="panel lit"/><text x="1062" y="128" class="mid bold">You see</text><text x="1062" y="156" class="mid soft note">which day</text><rect x="220" y="92" width="164" height="84" rx="12" class="gate"/><text x="302" y="128" class="mid bold">Find the zone</text><text x="302" y="156" class="mid soft note">7,898 cities</text><rect x="400" y="92" width="164" height="84" rx="12" class="gate"/><text x="482" y="128" class="mid bold">Exact moment</text><text x="482" y="156" class="mid soft note">Newest rules</text><path d="M384 134L400 134" class="wire"/><rect x="580" y="92" width="164" height="84" rx="12" class="gate"/><text x="662" y="128" class="mid bold">Each city</text><text x="662" y="156" class="mid soft note">Date and time</text><path d="M564 134L580 134" class="wire"/><rect x="760" y="92" width="164" height="84" rx="12" class="gate"/><text x="842" y="128" class="mid bold">Group by day</text><text x="842" y="156" class="mid soft note">Day comes first</text><path d="M744 134L760 134" class="wire"/><path d="M140 134L218 134" class="wire"/><path d="M210 127L218 134L210 141" class="wire"/><path d="M924 134L1002 134" class="wire"/><path d="M994 127L1002 134L994 141" class="wire"/><rect x="400" y="226" width="344" height="84" rx="12" class="tint-warn box-warn"/><text x="572" y="262" class="mid bold">Happens twice? You choose</text><text x="572" y="290" class="mid soft note">When the clocks go back</text><path d="M482 226L482 178" class="wire"/><path d="M489 186L482 178L475 186" class="wire"/><path d="M220 334L924 334" class="wire thin"/><text x="572" y="370" class="mid soft">The rules come with the page, so every device gives the same answer</text></svg><svg viewBox="0 0 400 774" class="visual down" role="img" aria-label="A place, date and time go in. The page finds the time zone, turns it into one exact moment, and groups the other cities by the day they are on. If a time happens twice, it asks which one you meant."><rect x="20" y="20" width="360" height="62" rx="12" class="panel lit"/><text x="200" y="58" class="mid bold">Place date, time</text><rect x="8" y="124" width="384" height="526" rx="18" class="panel"/><text x="376" y="160" class="end bold good">Which Day</text><rect x="24" y="180" width="172" height="84" rx="12" class="gate"/><text x="110" y="216" class="mid bold">Find the zone</text><text x="110" y="244" class="mid soft note">7,898 cities</text><rect x="24" y="282" width="172" height="84" rx="12" class="gate"/><text x="110" y="318" class="mid bold">Exact moment</text><text x="110" y="346" class="mid soft note">Newest rules</text><path d="M110 264L110 282" class="wire"/><rect x="24" y="384" width="172" height="84" rx="12" class="gate"/><text x="110" y="420" class="mid bold">Each city</text><text x="110" y="448" class="mid soft note">Date and time</text><path d="M110 366L110 384" class="wire"/><rect x="24" y="486" width="172" height="84" rx="12" class="gate"/><text x="110" y="522" class="mid bold">Group by day</text><text x="110" y="550" class="mid soft note">Day comes first</text><path d="M110 468L110 486" class="wire"/><path d="M110 82L110 178" class="wire"/><path d="M103 170L110 178L117 170" class="wire"/><path d="M110 570L110 690" class="wire"/><path d="M103 682L110 690L117 682" class="wire"/><rect x="216" y="282" width="160" height="84" rx="12" class="tint-warn box-warn"/><text x="296" y="318" class="mid bold">Twice?</text><text x="296" y="346" class="mid soft note">You choose</text><path d="M216 324L198 324" class="wire"/><path d="M206 331L198 324L206 317" class="wire"/><text x="256" y="606" class="mid soft">Same answer on</text><text x="256" y="632" class="mid soft">every device</text><rect x="20" y="692" width="360" height="62" rx="12" class="panel lit"/><text x="200" y="730" class="mid bold">You see which day</text></svg></div>
+        <ol class="points three">
+          <li><h3>Find the place</h3><p>Search by city or country. Countries with several time zones work too.</p></li>
+<li><h3>Find the moment</h3><p>The rules for that place and date turn your time into one exact moment.</p></li>
+<li><h3>Ask if it’s unclear</h3><p>When clocks go back, one hour happens twice. The page says so and lets you choose.</p></li>
+<li><h3>Show the day first</h3><p>The date is the largest text, with “Previous day”, “Same day” or “Next day” beside it.</p></li>
+<li><h3>Group the others</h3><p>Your other cities sit under the day they’re on.</p></li>
+<li><h3>Warn about changes</h3><p>It tells you when the difference between two places will next change.</p></li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="results">
+        <h2 id="results">Results</h2>
+        <ul class="figures">
+          <li><strong>486,834</strong> <span>time differences compared with the data built into Node. All match, except the newest rule changes</span></li>
+<li><strong>3</strong> <span>browser engines tested: Chromium, Firefox and WebKit</span></li>
+<li><strong>7,898</strong> <span>cities, including every one over 100,000 people</span></li>
+        </ul>
+        <div class="measured">
+          <table>
+            <caption>9:00 AM on Monday 18 January 2027 in Faisalabad</caption>
+            <thead><tr><th scope="col">City</th><th scope="col">Day</th><th scope="col">Time</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Los Angeles</th><td>Sunday</td><td>8:00 PM</td></tr>
+<tr><th scope="row">New York</th><td>Sunday</td><td>11:00 PM</td></tr>
+<tr><th scope="row">London</th><td>Monday</td><td>4:00 AM</td></tr>
+<tr><th scope="row">Seoul</th><td>Monday</td><td>1:00 PM</td></tr>
+<tr><th scope="row">Sydney</th><td>Monday</td><td>3:00 PM</td></tr>
+            </tbody>
+          </table>
+          <div>
+            <h3>What was measured</h3>
+            <p>There are 162 unit and page tests, and 60 browser tests across the three engines, with accessibility checks in light and dark.</p>
+<p>They cover month and year ends, leap years, clock changes and countries with several time zones.</p>
+            <p><a href="https://github.com/AnoushahWasif/which-day#test-results">The test results</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="decisions">
+        <h2 id="decisions">Decisions that mattered</h2>
+        <ul class="points">
+          <li><h3>Bring its own rules</h3><p>Cuba cancelled a clock change in late October 2026. Software with older rules is an hour off for Havana, so the page carries the newest ones.</p></li>
+<li><h3>The day comes first</h3><p>People can work out the hours. The day is what they get wrong.</p></li>
+<li><h3>Words as well as colour</h3><p>The colour changes with the day, and the words say it too, so nobody depends on seeing colour.</p></li>
+<li><h3>No account</h3><p>Favourites stay in your browser, and a link holds everything needed to share a result.</p></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="built">
+        <h2 id="built">Built with</h2>
+        <ul class="tech" aria-label="Built with"><li>TypeScript</li><li>React</li><li>Vite</li><li>IANA time zones</li><li>GeoNames</li><li>Vitest</li><li>Playwright</li><li>axe</li><li>GitHub Actions</li></ul>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <div class="wrap">
+        <h2>Get in touch</h2>
+        <p class="email"><a href="mailto:anoushahwasif@gmail.com">anoushahwasif@gmail.com</a></p>
+        <p class="profiles"><a href="https://github.com/AnoushahWasif">GitHub</a>
+<a href="https://www.linkedin.com/in/anoushah-wasif-42395b1b8">LinkedIn</a>
+<a href="https://www.kaggle.com/anoushah">Kaggle</a>
+        <a href="../Anoushah_Wasif_CV.pdf">CV (PDF)</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

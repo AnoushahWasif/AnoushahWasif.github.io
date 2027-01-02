@@ -378,6 +378,75 @@ function incidentDemo() {
   </svg>`;
 }
 
+// 400 test questions, one dot each.
+function goodEnoughDemo() {
+  const scene = (on, right, who, time) => `<g class="scene-${on ? 'on' : 'off'}">
+    ${text(28, 66, `${right} of 400`, `figure ${on ? 'good' : 'warn'}`)}${text(612, 44, who, 'end bold')}${text(612, 72, time, 'end soft')}
+    ${dots({ x: 36, y: 112, total: 400, columns: 32, gap: 18.3, r: 6.4, lit: right, on: on ? 'good' : 'warn' })}
+    ${text(28, 368, 'A coloured dot is a right answer.', 'soft')}
+  </g>`;
+  return `<svg viewBox="0 0 640 380" class="visual" role="img" aria-label="Out of 400 questions, the small AI model got 254 right and the simple classifier 335.">
+    ${scene(false, 254, 'AI model, 7B', 'about 3 seconds each')}${scene(true, 335, 'Simple classifier', 'a few milliseconds each')}
+  </svg>`;
+}
+
+const goodEnoughFlow = pipeline({
+  title: 'Good Enough',
+  from: ['Reports', 'all new'],
+  steps: [['Fix the rules', 'Before the test'], ['Ask everyone', 'Same questions'], ['Save answers', 'All of them'], ['Score them', 'With a range']],
+  to: ['Web page', 'every answer'],
+  side: { at: 1, name: 'Classifier, lookup, two AI models', note: 'And a mix of them', short: ['Four models', 'And mixes'] },
+  foot: 'Every score can be worked out again from the saved answers',
+  footLines: ['Every score can be', 'worked out again'],
+});
+
+function whichDayDemo() {
+  const scene = (on, city, day, date, time, note, ink = on ? 'on-colour' : '') => `<g class="scene-${on ? 'on' : 'off'}">
+    ${box(28, 28, 584, 262, on ? 'accent' : 'panel', 18)}
+    ${text(60, 76, city, `bold ${ink}`)}${text(60, 148, day, `figure ${ink}`)}${text(60, 196, date, `bold big ${ink}`)}${text(60, 250, time, `big ${ink}`)}
+    ${text(28, 340, note, 'bold')}
+  </g>`;
+  return `<svg viewBox="0 0 640 380" class="visual" role="img" aria-label="When it is 9:00 AM on Monday 18 January 2027 in Faisalabad, it is 11:00 PM on Sunday 17 January in New York.">
+    ${scene(false, 'Faisalabad', 'Monday', '18 January 2027', '9:00 AM', 'It’s Monday morning here.')}${scene(true, 'New York', 'Sunday', '17 January 2027', '11:00 PM', '← Previous day. It’s still Sunday there.')}
+  </svg>`;
+}
+
+const whichDayFlow = pipeline({
+  title: 'Which Day',
+  from: ['Place', 'date, time'],
+  steps: [['Find the zone', '7,898 cities'], ['Exact moment', 'Newest rules'], ['Each city', 'Date and time'], ['Group by day', 'Day comes first']],
+  to: ['You see', 'which day'],
+  side: { at: 1, name: 'Happens twice? You choose', note: 'When the clocks go back', short: ['Twice?', 'You choose'], person: true },
+  foot: 'The rules come with the page, so every device gives the same answer',
+  footLines: ['Same answer on', 'every device'],
+});
+
+function weddingDemo() {
+  const row = (y, name, value, look = 'bold') => `${text(52, y, name, 'soft')}${text(588, y, value, `end ${look}`)}`;
+  const off = `
+    ${box(28, 28, 584, 262)}
+    ${row(78, 'Who is getting married?', 'A friend')}${row(132, 'How close are you?', 'Close')}${row(186, 'Who comes with you?', 'My partner')}${row(240, 'Where is it?', 'A hotel in Seoul')}
+    ${text(28, 340, 'How much goes in the envelope?', 'bold')}`;
+  const on = `
+    ${box(28, 28, 584, 262)}
+    ${row(74, 'Close friend', '₩160,000')}${row(118, 'Hotel meal', '+ ₩21,000')}${row(162, 'One more meal', '+ ₩120,000')}
+    ${line(52, 186, 588, 186, 'wire thin')}${text(52, 250, '₩300,000', 'figure good')}${text(588, 246, 'rounded', 'end soft')}
+    ${text(28, 340, '₩150,000 to ₩500,000 would all be reasonable.', 'bold')}`;
+  return `<svg viewBox="0 0 640 380" class="visual" role="img" aria-label="A close friend marries at a Seoul hotel and you bring your partner. The page adds up the steps and suggests 300,000 won.">
+    <g class="scene-off">${off}</g><g class="scene-on">${on}</g>
+  </svg>`;
+}
+
+const weddingFlow = pipeline({
+  title: 'Korean Wedding Gift',
+  from: ['Answers', 'up to five'],
+  steps: [['Start', 'From surveys'], ['Adjust', 'Then round it'], ['Look back', 'At their gift'], ['Last checks', 'Law and budget']],
+  to: ['Amount', 'and range'],
+  side: { at: 1, name: 'The venue and who you bring', note: 'Each one changes the amount', short: ['Your day', 'Venue, guests'] },
+  foot: 'Every step shows where its number comes from',
+  footLines: ['Every step shows', 'its source'],
+});
+
 const incidentFlow = pipeline({
   title: 'Incident Room',
   from: ['A change', 'by anyone'],
@@ -820,8 +889,8 @@ const haveliFlow = pipeline({
   footLines: ['All of it from', 'the recording'],
 });
 
-export const demos = { 'agent-firewall': firewallDemo, threatlens: threatlensDemo, 'access-review': accessReviewDemo, 'mcp-security-scanner': scannerDemo, 'haunted-haveli': haveliDemo, 'islamabad-open-world': islamabadDemo, 'two-pots': twoPotsDemo, 'vuln-triage': vulnTriageDemo, 'aws-misconfig-auditor': awsAuditorDemo, 'incident-room': incidentDemo, 'erpnext-invoice-mcp': invoiceDemo, 'prompt-injection-guard': promptGuardDemo, 'phishing-url-detector': phishingDemo, 'network-intrusion-detection': intrusionDemo, 'log-anomaly-detection': logAnomalyDemo, 'dns-server-python': dnsServerDemo, 'home-security-lab': homeLabDemo, 'secure-fastapi-template': secureApiDemo, 'fraud-detection-pipeline': fraudDemo, 'customer-churn-prediction': churnDemo, 'demand-forecasting': demandDemo, 'review-sentiment-insights': sentimentDemo, 'nba-match-predictor': nbaDemo, 'video-auto-editor': vidcutDemo, 'text-to-print': textPrintDemo, 'auth-system': authDemo, 'csslp-notes': csslpDemo };
-export const flows = { 'agent-firewall': firewallFlow, threatlens: threatlensFlow, 'access-review': accessReviewFlow, 'mcp-security-scanner': scannerFlow, 'haunted-haveli': haveliFlow, 'islamabad-open-world': islamabadFlow, 'two-pots': twoPotsFlow, 'vuln-triage': vulnTriageFlow, 'aws-misconfig-auditor': awsAuditorFlow, 'incident-room': incidentFlow, 'erpnext-invoice-mcp': invoiceFlow, 'prompt-injection-guard': promptGuardFlow, 'phishing-url-detector': phishingFlow, 'network-intrusion-detection': intrusionFlow, 'log-anomaly-detection': logAnomalyFlow, 'dns-server-python': dnsServerFlow, 'home-security-lab': homeLabFlow, 'secure-fastapi-template': secureApiFlow, 'fraud-detection-pipeline': fraudFlow, 'customer-churn-prediction': churnFlow, 'demand-forecasting': demandFlow, 'review-sentiment-insights': sentimentFlow, 'nba-match-predictor': nbaFlow, 'video-auto-editor': vidcutFlow, 'text-to-print': textPrintFlow, 'auth-system': authFlow, 'csslp-notes': csslpFlow };
+export const demos = { 'agent-firewall': firewallDemo, threatlens: threatlensDemo, 'access-review': accessReviewDemo, 'mcp-security-scanner': scannerDemo, 'haunted-haveli': haveliDemo, 'islamabad-open-world': islamabadDemo, 'two-pots': twoPotsDemo, 'vuln-triage': vulnTriageDemo, 'aws-misconfig-auditor': awsAuditorDemo, 'incident-room': incidentDemo, 'good-enough': goodEnoughDemo, 'which-day': whichDayDemo, 'korean-wedding-gift': weddingDemo, 'erpnext-invoice-mcp': invoiceDemo, 'prompt-injection-guard': promptGuardDemo, 'phishing-url-detector': phishingDemo, 'network-intrusion-detection': intrusionDemo, 'log-anomaly-detection': logAnomalyDemo, 'dns-server-python': dnsServerDemo, 'home-security-lab': homeLabDemo, 'secure-fastapi-template': secureApiDemo, 'fraud-detection-pipeline': fraudDemo, 'customer-churn-prediction': churnDemo, 'demand-forecasting': demandDemo, 'review-sentiment-insights': sentimentDemo, 'nba-match-predictor': nbaDemo, 'video-auto-editor': vidcutDemo, 'text-to-print': textPrintDemo, 'auth-system': authDemo, 'csslp-notes': csslpDemo };
+export const flows = { 'agent-firewall': firewallFlow, threatlens: threatlensFlow, 'access-review': accessReviewFlow, 'mcp-security-scanner': scannerFlow, 'haunted-haveli': haveliFlow, 'islamabad-open-world': islamabadFlow, 'two-pots': twoPotsFlow, 'vuln-triage': vulnTriageFlow, 'aws-misconfig-auditor': awsAuditorFlow, 'incident-room': incidentFlow, 'good-enough': goodEnoughFlow, 'which-day': whichDayFlow, 'korean-wedding-gift': weddingFlow, 'erpnext-invoice-mcp': invoiceFlow, 'prompt-injection-guard': promptGuardFlow, 'phishing-url-detector': phishingFlow, 'network-intrusion-detection': intrusionFlow, 'log-anomaly-detection': logAnomalyFlow, 'dns-server-python': dnsServerFlow, 'home-security-lab': homeLabFlow, 'secure-fastapi-template': secureApiFlow, 'fraud-detection-pipeline': fraudFlow, 'customer-churn-prediction': churnFlow, 'demand-forecasting': demandFlow, 'review-sentiment-insights': sentimentFlow, 'nba-match-predictor': nbaFlow, 'video-auto-editor': vidcutFlow, 'text-to-print': textPrintFlow, 'auth-system': authFlow, 'csslp-notes': csslpFlow };
 
 const wide = {
   'agent-firewall': () => `
@@ -857,6 +926,16 @@ const wide = {
 };
 
 const small = {
+  'good-enough': () => `
+    ${text(36, 56, 'Right answers, of 400', 'soft')}
+    ${bars([['Simple classifier', 335, '335', 'good'], ['Name lookup', 292, '292'], ['AI model, 7B', 254, '254', 'warn'], ['AI model, 3B', 179, '179', 'warn']], { x: 230, y: 92, step: 62, width: 320, max: 335, height: 28 })}`,
+  'which-day': () => `
+    ${box(36, 36, 276, 288)}${text(60, 80, 'Faisalabad', 'soft')}${text(60, 148, 'Monday', 'bold big')}${text(60, 186, '18 January')}${text(60, 272, '9:00 AM', 'bold big')}
+    ${box(328, 36, 276, 288, 'accent')}${text(352, 80, 'New York', 'on-colour')}${text(352, 148, 'Sunday', 'bold big on-colour')}${text(352, 186, '17 January', 'on-colour')}${text(352, 272, '11:00 PM', 'bold big on-colour')}`,
+  'korean-wedding-gift': () => `
+    ${range(6, (i) => `<g transform="rotate(${-20 + i * 8} 150 300)">${box(90, 44, 120, 200, 'warn', 6)}</g>`)}
+    ${box(72, 122, 156, 214, 'panel lit', 4)}${text(150, 184, '축', 'mid bold big')}${text(150, 242, '결', 'mid bold big')}${text(150, 300, '혼', 'mid bold big')}
+    ${text(296, 150, 'A good amount', 'soft')}${text(296, 216, '₩300,000', 'bold big good')}${text(296, 258, 'For a close friend, with a', 'soft')}${text(296, 288, 'partner, at a Seoul hotel', 'soft')}`,
   'incident-room': () => `
     ${text(36, 56, 'What happened during the test', 'soft')}
     ${text(36, 128, '285', 'figure')}${text(200, 126, 'connections cut', 'soft')}
