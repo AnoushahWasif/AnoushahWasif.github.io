@@ -421,7 +421,7 @@ export const pages = {
       ['Made for', 'Me and my family'],
       ['Runs on', 'Phone, laptop and Android app'],
       ['Data lives in', 'A Google Sheet I own'],
-      ['Web tests', '219'],
+      ['Web tests', '231'],
     ],
     problem: {
       title: 'The problem',
@@ -451,7 +451,7 @@ export const pages = {
     results: {
       title: 'Results',
       figures: [
-        ['219', 'web tests pass, on 2 January 2027'],
+        ['231', 'web tests pass, on 2 January 2027'],
         ['200', 'recent syncs the sheet remembers, so nothing is added twice after a lost reply'],
         ['0', 'servers to run or pay for'],
       ],
@@ -462,6 +462,7 @@ export const pages = {
         ['Screens, from tap to saved entry', '34'],
         ['Sync between devices', '33'],
         ['Categories, shops and statements', '28'],
+        ['App lock', '12'],
       ],
       measured: [
         'The sync tests run the real sheet script against a stand-in for Google Sheets. They cover two devices, changes made offline, the same change sent twice, and rows someone edited by hand.',
@@ -475,6 +476,7 @@ export const pages = {
         ['A Google Sheet as the database', 'It’s free, and I can read, fix and download my data without the app. For one household, that’s enough.'],
         ['The sums can’t drift', 'Money is counted in whole paisa, and a move between pots that doesn’t add up to zero is refused.'],
         ['Old payments don’t change today', 'Adding a payment from last month goes into the history. Today’s balance stays what the bank says.'],
+        ['A lock on the door', 'The app can ask for a fingerprint, face or PIN when it opens, and again after a minute away. It keeps other people out of the app on a shared or borrowed phone.'],
         ['The app holds no secrets', 'The code is public and has no keys in it. Each device gets its key once, and one change locks out a lost phone.'],
       ],
     },
